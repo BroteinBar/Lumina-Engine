@@ -1,0 +1,66 @@
+# A horizontal slash: the blade is drawn back to the striking side and swept flat through the
+# target to the other side. In the swing plane (tilted almost flat) 90 = out to the striking side,
+# 0 = straight ahead, negative = across to the far side.
+id: blade_horizontal_slash
+kind: attack
+reference: slash                # reference measurements to check the body mechanics against
+striker: weapon
+params:
+  plane_tilt: {range: [8, 22], by: flourish}
+  plane_yaw: [-6, 6]
+  target_distance: 1.7
+  strike_direction: -1
+  stance_depth: [0.4, 0.5]
+  steps: {lead: [0.3, 0.05]}
+  step_lift: 0.08
+  foot_pivot: 0.45
+initial: {swing: 35, extend: 0.5, cock: 20, crouch: 0.05, coil: -5}
+contact: {phase: strike, at: 0.55}
+phases:
+  - name: windup
+    duration: [0.22, 0.5]
+    ease: in_out
+    commit: {swing: [0.75, 1.0], cock: [1.3, 1.0]}
+    keys:
+      swing: [100, 118]
+      extend: [0.5, 0.65]
+      cock: [25, 40]
+      coil: [-38, -44]
+      yaw: [-15, -20]
+      lean: [-2, -4]
+      crouch: 0.09
+  - name: hold
+    duration: {range: [0.0, 0.1], by: weight}
+    ease: hold
+  - name: strike
+    duration: [0.05, 0.09]
+    ease: snap
+    keys:
+      swing: [-38, -48]
+      extend: [0.92, 1.0]
+      cock: {range: [-10, 5], by: -precision}
+      coil: [38, 46]
+      yaw: [16, 22]
+      lean: [10, 14]
+      crouch: [0.18, 0.22]
+      lunge: [0.25, 0.32]
+      step_lead: 1
+  - name: follow
+    duration: [0.1, 0.2]
+    ease: out
+    commit: {swing: [0.8, 1.0]}
+    keys:
+      swing: {range: [-75, -100], by: flourish}
+      cock: {range: [-15, -30], by: flourish}
+      coil: [42, 48]
+  - name: recover
+    duration: [0.22, 0.42]
+    ease: in_out
+    keys:
+      swing: 35
+      extend: 0.5
+      cock: 20
+      coil: -5
+      yaw: 0
+      lean: 0
+      crouch: 0.05

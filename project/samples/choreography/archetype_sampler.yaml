@@ -1,0 +1,98 @@
+# Lumina choreography: commercial-safe motion archetype sampler
+# A 1v1 showcase that plays every clip of the CC0 motion library in sequence on the two role
+# slots: the caster cycles 1H slash -> 2H greatsword cleave -> polearm thrust -> staff cast ->
+# ranged shot -> unarmed strike -> victory pose, while the target guards, takes the authored hit
+# reactions (hit_light / hit_heavy / ko) and is finished by the KO. Every clip below is compiled
+# from KayKit Character Animations (CC0-1.0) — `lumina-compile validate-choreography
+# archetype_sampler.yaml --commercial-only --motions-dir project/samples` passes, and the same
+# YAML is rejected as soon as one clip may not be used commercially.
+# Ticks are 60Hz integers. Pose keyframes are STICKY per bone: bones not listed in a keyframe
+# keep their previously keyed value.
+version: 1
+id: archetype_sampler
+duration_ticks: 550
+default_pose_fps: 60
+caster: left_0
+target: right_0
+# Props: the caster starts with the 1H sword, and the weapon track's `weapon:` switches the held
+# bundle per segment so every archetype reads with its own prop — greatsword (two hands), spear
+# (two hands down the shaft), KayKit staff, recurve bow (held in the LEFT hand, string drawn live
+# by the right), bare fists for the unarmed strike, and the sword again for the victory pose.
+# Switches are seek-deterministic: seeking before t=140 puts the sword back in hand.
+caster_weapon: anime_sword_1h
+
+tracks:
+  timing:
+    - {t: 0,   pose_fps: 60}
+    - {t: 82,  pose_fps: 60, hitstop_ticks: 4}
+    - {t: 172, pose_fps: 60, hitstop_ticks: 6}
+    - {t: 262, pose_fps: 60, hitstop_ticks: 4}
+    - {t: 410, pose_fps: 60, hitstop_ticks: 6}
+
+  pose:
+    # Battle-idle stance keys: every actor is posed from tick 0 (the target has no active clip
+    # until t=8, and an unkeyed actor would otherwise stand in the raw rest pose).
+    - {t: 0, actor: left_0, root: [0.0, 0.0, 0.0], open: 1.0}
+    - t: 0
+      actor: right_0
+      root: [0.0, 0.0, 0.0]
+      bones:
+        hips: [0, 0, 0]
+        spine: [4, 0, 0]
+        chest: [2, 0, 0]
+        head: [0, 0, 0]
+        rightUpperArm: [0, 20, 66]
+        rightLowerArm: [0, 40, 0]
+        leftUpperArm: [0, -20, 66]
+        leftLowerArm: [0, -40, 0]
+        leftUpperLeg: [-8, 0, -3]
+        leftLowerLeg: [14, 0, 0]
+        rightUpperLeg: [8, 0, 3]
+        rightLowerLeg: [12, 0, 0]
+
+  weapon:
+    - {t: 140, actor: left_0, weapon: anime_greatsword_2h}
+    - {t: 240, actor: left_0, weapon: lumina_spear}
+    - {t: 288, actor: left_0, weapon: kaykit_staff}
+    # the bow arm rises (aim), the right hand draws to the anchor, looses at t=372 and lowers
+    - {t: 340, actor: left_0, weapon: lumina_recurve_bow, aim: 0.0, draw: 0.0}
+    - {t: 344, actor: left_0, aim: 0.5, draw: 0.0}
+    - {t: 348, actor: left_0, aim: 1.0, draw: 0.3}
+    - {t: 354, actor: left_0, aim: 1.0, draw: 0.7}
+    - {t: 360, actor: left_0, aim: 1.0, draw: 1.0}
+    - {t: 372, actor: left_0, aim: 1.0, draw: 0.0}
+    - {t: 380, actor: left_0, aim: 0.5, draw: 0.0}
+    - {t: 384, actor: left_0, aim: 0.0, draw: 0.0}
+    - {t: 388, actor: left_0, weapon: none, finger_preset: fist}
+    - {t: 444, actor: left_0, weapon: anime_sword_1h, finger_preset: sword_grip}
+
+  clips:
+    # ---------------- caster (left_0): the archetype showcase ----------------
+    - {t: 0,   actor: left_0, clip: idle_ready,          duration: 60,  from: 0.0,  to: 0.95, blend_ticks: 6}
+    - {t: 64,  actor: left_0, clip: 1h_sword_slash,      duration: 40,  from: 0.05, to: 0.95, blend_ticks: 4}
+    - {t: 144, actor: left_0, clip: 2h_greatsword_cleave, duration: 56, from: 0.05, to: 0.95, blend_ticks: 4}
+    - {t: 244, actor: left_0, clip: polearm_thrust,      duration: 40,  from: 0.05, to: 0.95, blend_ticks: 4}
+    - {t: 292, actor: left_0, clip: staff_cast,          duration: 44,  from: 0.05, to: 0.95, blend_ticks: 4}
+    - {t: 344, actor: left_0, clip: ranged_shoot,        duration: 40,  from: 0.05, to: 0.95, blend_ticks: 4}
+    - {t: 392, actor: left_0, clip: unarmed_strike,      duration: 44,  from: 0.05, to: 0.95, blend_ticks: 4}
+    - {t: 448, actor: left_0, clip: victory_pose,        duration: 96,  from: 0.0,  to: 0.9,  blend_ticks: 8}
+    # ---------------- target (right_0): guard, reactions, KO ----------------
+    - {t: 8,   actor: right_0, clip: guard_block,        duration: 44,  from: 0.0,  to: 0.92, blend_ticks: 6}
+    - {t: 112, actor: right_0, clip: idle_ready,         duration: 26,  from: 0.0,  to: 0.9,  blend_ticks: 4}
+    - {t: 208, actor: right_0, clip: idle_ready,         duration: 30,  from: 0.0,  to: 0.9,  blend_ticks: 4}
+    - {t: 424, actor: right_0, clip: ko_fall,            duration: 40,  from: 0.0,  to: 0.95, blend_ticks: 2,
+       root_scale: 0.4}
+
+  events:
+    - {t: 82,  type: hit_frame, id: hit_1h,    source: caster, target: target, hit_index: 1, strength: 1.0,
+       hitstop_ticks: 4, target_reaction: hit_light, target_slots: [right_0], tags: [slash, sampler]}
+    - {t: 172, type: hit_frame, id: hit_2h,    source: caster, target: target, hit_index: 2, strength: 1.6,
+       hitstop_ticks: 6, target_reaction: hit_heavy, target_slots: [right_0], tags: [cleave, sampler]}
+    - {t: 262, type: hit_frame, id: hit_thrust, source: caster, target: target, hit_index: 3, strength: 1.0,
+       hitstop_ticks: 4, target_reaction: hit_light, target_slots: [right_0], tags: [thrust, sampler]}
+    - {t: 410, type: hit_frame, id: hit_ko,    source: caster, target: target, hit_index: 4, strength: 2.2,
+       hitstop_ticks: 6, target_reaction: ko, target_slots: [right_0], tags: [finisher, sampler]}
+    - {t: 84,  type: sfx_cue, cue: slash_light, actor: left_0}
+    - {t: 174, type: sfx_cue, cue: cleave_heavy, actor: left_0}
+    - {t: 264, type: sfx_cue, cue: slash_light, actor: left_0}
+    - {t: 412, type: sfx_cue, cue: finisher, actor: left_0}

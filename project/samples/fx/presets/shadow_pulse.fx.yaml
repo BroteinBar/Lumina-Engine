@@ -1,0 +1,12 @@
+# Shadow / ink pulse: dark violet expanding wave, rune decal and impact burst for wraiths and casters.
+version: 1
+id: shadow_pulse
+description: Dark violet shockwave, ground rune and impact burst for shadow or ink pulse casts.
+params:
+  color: {type: color, default: [0.52, 0.22, 0.85, 1.0]}
+  scale: {type: number, default: 1.0}
+layers:
+  - {at: 0, type: decal, style: rune_ring, at_anchor: "@target.root", radius: "$scale*1.5", glow: 0.75, glow_color: "$color", duration: 60, grow_ticks: 4, fade_ticks: 18}
+  - {at: 0, type: vfx_burst, name: "@id_shadow", at_anchor: "@target.chest", style: dust_wave, scale: "$scale*1.3", duration: 24}
+  - {at: 1, type: hit_impact, at_anchor: "@target.chest", strength: "$scale*1.3", color: "$color", duration: 16}
+  - {at: 0, type: sfx, cue: shadow_pulse, actor: "@target"}

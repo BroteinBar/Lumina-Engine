@@ -1,0 +1,39 @@
+# Winged hover idle: looping wing-beat cycle with matching vertical lift and subtle tail sway.
+version: 1
+id: winged_hover_idle
+kind: idle
+loop: true
+striker: wing
+params:
+  target_distance: 2.5
+  wave_freq: 1.0
+  look: 0.7
+initial: {rise: 0.35, flap: -18, curl: 8, pitch: 6, wave: 6}
+phases:
+  - name: upstroke
+    duration: [0.3, 0.45]
+    ease: in_out
+    keys:
+      rise: 0.25
+      flap: 34
+      curl: 18
+      pitch: 10
+      wave: 6
+  - name: downstroke
+    duration: [0.28, 0.42]
+    ease: in_out
+    keys:
+      rise: 0.46
+      flap: -24
+      curl: 4
+      pitch: 4
+      wave: 6
+  - name: glide
+    duration: [0.16, 0.26]
+    ease: in_out
+    keys:
+      rise: 0.35
+      flap: -18
+      curl: 8
+      pitch: 6
+      wave: 6

@@ -1,0 +1,46 @@
+# A front (push) kick: the knee drives up in front, the foot snaps straight out at the target and
+# the body leans back behind it. The kick's plane is vertical: 0 = straight ahead at hip height,
+# negative = down toward the floor.
+id: kick_front
+kind: attack
+reference: kick                # reference measurements to check the body mechanics against
+striker: foot
+params:
+  target_distance: 1.05
+  plane_tilt: 88
+  stance_depth: [0.35, 0.45]
+  foot_pivot: 0.2
+initial: {lift: 0, extend: 0, swing: -60, guard: 0.85, crouch: 0.05}
+contact: {phase: strike, at: 0.8}
+phases:
+  - name: chamber
+    duration: [0.12, 0.3]
+    ease: in_out
+    keys:
+      lift: 1
+      extend: 0.2
+      swing: [-15, -25]
+      lean: [-4, -8]
+      crouch: 0.08
+  - name: strike
+    duration: [0.04, 0.08]
+    ease: snap
+    keys:
+      extend: 1.0
+      swing: {range: [-12, 8], by: flourish}
+      lean: [-14, -18]
+      lunge: [0.12, 0.18]
+  - name: follow
+    duration: [0.06, 0.14]
+    ease: out
+    keys:
+      lean: [-16, -20]
+  - name: recover
+    duration: [0.22, 0.38]
+    ease: in_out
+    keys:
+      lift: 0
+      extend: 0
+      swing: -60
+      lean: 0
+      crouch: 0.05

@@ -1,0 +1,34 @@
+# Mock host example — turn 1 & 3: left_0's sword slash (CC0 KayKit mocap, commercial-safe).
+# Two hit frames per turn; the host turns each into one point of damage.
+version: 1
+id: host_left_turn
+duration_ticks: 110
+default_pose_fps: 60
+caster: left_0
+target: right_0
+tracks:
+  clips:
+    - {t: 0, actor: left_0, clip: 1h_sword_slash, duration: 48, from: 0.05, to: 0.95, blend_ticks: 4}
+  pose:
+    # battle-idle stance for the target so it is posed from tick 0 (no clip of its own here)
+    - t: 0
+      actor: right_0
+      root: [0.0, 0.0, 0.0]
+      bones:
+        hips: [0, 0, 0]
+        spine: [4, 0, 0]
+        chest: [2, 0, 0]
+        head: [0, 0, 0]
+        rightUpperArm: [0, 20, 66]
+        rightLowerArm: [0, 40, 0]
+        leftUpperArm: [0, -20, 66]
+        leftLowerArm: [0, -40, 0]
+        leftUpperLeg: [-8, 0, -3]
+        leftLowerLeg: [14, 0, 0]
+        rightUpperLeg: [8, 0, 3]
+        rightLowerLeg: [12, 0, 0]
+  events:
+    - {t: 22, type: hit_frame, id: left_hit_1, source: caster, target: target, hit_index: 1,
+       strength: 1.0, hitstop_ticks: 4, target_reaction: hit_light, target_slots: [right_0]}
+    - {t: 38, type: hit_frame, id: left_hit_2, source: caster, target: target, hit_index: 2,
+       strength: 1.2, hitstop_ticks: 5, target_reaction: hit_heavy, target_slots: [right_0]}

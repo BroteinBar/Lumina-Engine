@@ -1,0 +1,28 @@
+# The battle idle with empty hands, looping: fists up, the body breathing and shifting.
+id: idle_unarmed
+kind: idle
+striker: none
+loop: true
+params:
+  target_distance: 0.9
+  stance_depth: [0.35, 0.45]
+  foot_pivot: 0.3
+  look: 0.5
+initial: {guard: 0.85, crouch: 0.07, coil: -10, lean: 3}
+phases:
+  - name: inhale
+    duration: [0.9, 1.4]
+    ease: in_out
+    keys:
+      guard: [0.88, 0.92]
+      crouch: 0.05
+      lean: 1.5
+      coil: -8
+  - name: exhale
+    duration: [0.9, 1.4]
+    ease: in_out
+    keys:
+      guard: 0.85
+      crouch: 0.07
+      lean: 3
+      coil: -10

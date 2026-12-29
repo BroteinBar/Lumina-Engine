@@ -1,0 +1,58 @@
+# A thrust: the grip is drawn back to the hip, then driven straight out at the target point-first,
+# the body loading and firing behind it. A light fighter extends the arms; a heavy one lunges.
+id: blade_thrust
+kind: attack
+reference: thrust                # reference measurements to check the body mechanics against
+striker: weapon
+path: line
+params:
+  target_distance: 1.9
+  thrust_height: [0.8, 0.9]           # of chest height: the fighter drops into the lunge
+  stance_depth: [0.45, 0.55]
+  steps: {lead: [0.45, 0.0]}
+  step_lift: 0.08
+  foot_pivot: 0.5
+initial: {extend: 0.35, cock: 4, crouch: 0.06, coil: -8}
+contact: {phase: strike, at: 0.8}
+phases:
+  - name: windup
+    duration: [0.16, 0.42]
+    ease: in_out
+    keys:
+      extend: 0.0
+      cock: [6, 12]
+      coil: [-28, -34]
+      yaw: [-12, -16]
+      lean: -3
+      crouch: [0.08, 0.1]
+      lunge: -0.05
+  - name: hold
+    duration: {range: [0.0, 0.08], by: weight}
+    ease: hold
+  - name: strike
+    duration: [0.04, 0.08]
+    ease: snap
+    keys:
+      extend: 1.0
+      cock: {range: [-4, 4], by: -precision}
+      coil: [18, 24]
+      yaw: [10, 14]
+      lean: [14, 18]
+      crouch: [0.12, 0.14]
+      lunge: [0.28, 0.32]
+      step_lead: 1
+  - name: follow
+    duration: [0.08, 0.16]
+    ease: out
+    keys:
+      lean: [16, 20]
+  - name: recover
+    duration: [0.22, 0.4]
+    ease: in_out
+    keys:
+      extend: 0.35
+      cock: 4
+      coil: -8
+      yaw: 0
+      lean: 0
+      crouch: 0.06

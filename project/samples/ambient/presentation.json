@@ -1,0 +1,13 @@
+{
+  "actor": "left_0",
+  "beats": [
+    {"mode":"inspect","ticks":60},
+    {"mode":"reveal","ticks":100,"speech":[
+      {"tick":0,"mix":{"happy":0.7,"aa":0.6}},
+      {"tick":42,"mix":{"happy":0.7,"oh":0.8}},
+      {"tick":78,"mix":{"happy":0.6}}
+    ]},
+    {"mode":"offer","ticks":80,"drink":"cup"},
+    {"mode":"offer","ticks":80,"handoff":"cup","receiver":"right_0"}
+  ]
+}

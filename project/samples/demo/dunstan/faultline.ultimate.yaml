@@ -1,0 +1,71 @@
+# Faultline: one long swing. The maul goes up, breaks the floor in front of the enemy, is dragged round through its own rubble and comes back level at the ribs.
+# One continuous clip (faultline.attack.yaml, 30 pictures a second) from the guard back into the guard; 60 ticks a second. `curve` only bends the time in it:
+# a breath at the top, a fast fall, a slow start out of the crack. Contacts are read off the movement; read them again when it changes.
+version: 1
+id: dunstan_faultline
+name: Faultline
+look: dunstan_atk.look.yaml
+distance: 2.2
+faces:
+  grim: {brow.angry: 0.55, eye.angry: 0.2}
+  strain: {brow.angry: 1.0, eye.angry: 0.5}
+scenes:
+- name: guard
+  ticks: 22
+  caster: {clip: dunstan_faultline_ready, frames: [0, 15], at: home, turn: 0}
+  shot: {follow: world, eye: [-0.55, 1.15, 5.0], aim: [-0.1, 1.05, 0], fov: 34, drift: [0.0, -0.1, -0.2]}
+  face: [{t: 0, expression: grim, weight: 1.0, look_at: target}]
+- name: haul                            # one heave, quicker all the way up: he is stronger than it is heavy
+  ticks: 38
+  dim: 0.25
+  caster: {clip: dunstan_faultline_ready, frames: [15, 46], curve: [[0, 15], [12, 21], [22, 30], [32, 41], [38, 46]], at: home, turn: 0}
+  shot: {follow: world, eye: [-0.35, 0.6, 4.7], aim: [-0.15, 1.50, 0], fov: 43, blend: 20, drift: [0.1, -0.05, 0]}
+  face: [{t: 12, expression: strain, weight: 1.0, look_at: target}]
+- name: fall                            # hardly a breath at the top, then ever faster
+  ticks: 38
+  dim: 0.45
+  caster: {clip: dunstan_faultline_ready, frames: [46, 72], curve: [[0, 46], [6, 48.5], [11, 53], [16, 59.5], [20, 65], [26, 66.5], [38, 72]], at: home, turn: 0}
+  target: {at: 0, to: -0.3, over: [20, 34]}                     # the floor goes from under him: he staggers back, to where the second blow finds him
+  shot: {follow: world, eye: [-0.1, 0.6, 4.7], aim: [0.0, 1.45, 0], fov: 45, blend: 10, zoom: 37, drift: [0.2, 0.1, -0.1], drift_aim: [0.05, -0.55, 0], ease: ease_in_out}
+  blades: {over: [7, 26], hand: right}
+  show:
+  - {what: slam, t: 20, at: target.root, offset: [-0.35, 0, 0.55]}
+  hits:
+  - {t: 20, strength: 0.8, hitstop: 7, knockback: 0.0, reaction: hit_heavy, id: slam, share: 0.4, attack: 1, tags: [blunt]}
+  shake: {t: 20, amp: 0.034, decay: 14}
+  face: [{t: 19, actor: target, expression: surprised, weight: 0.9, blend_ticks: 1}]
+- name: drag                            # out of the crack and round, the head low behind him
+  ticks: 17
+  caster: {clip: dunstan_faultline_ready, frames: [72, 84], curve: [[0, 72], [9, 77], [17, 84]], at: home, turn: 0}
+  shot: {follow: world, eye: [0.2, 0.75, 4.7], aim: [0.1, 0.95, 0], fov: 37, blend: 12}
+  blades: {over: [0, 17], hand: right}
+- name: whirl
+  ticks: 36
+  dim: 0.55
+  caster: {clip: dunstan_faultline_ready, frames: [84, 113], curve: [[0, 84], [8, 91], [17, 103], [22, 107], [36, 113]], at: home, turn: 0}
+  shot: {follow: world, eye: [0.25, 0.85, 4.8], aim: [0.2, 0.98, 0], fov: 37, blend: 10}
+  blades: {over: [0, 30], hand: right}
+  show:
+  - {what: sweep, t: 15, at: target.chest, offset: [-0.1, -0.1, 0.25]}
+  - {what: break, t: 17, at: target.root}
+  hits:
+  - {t: 16, strength: 1.0, hitstop: 8, knockback: 0.5, reaction: knockdown, id: whirl, share: 0.6, attack: 1, tags: [blunt]}
+  shake: {t: 16, amp: 0.036, decay: 14}
+  face: [{t: 16, actor: target, expression: surprised, weight: 1.0, blend_ticks: 1}]
+- name: carry
+  ticks: 24
+  dim: 0.3
+  caster: {clip: dunstan_faultline_ready, frames: [113, 134], at: home, turn: 0}
+  shot: {follow: world, eye: [0.2, 1.0, 5.2], aim: [0.15, 0.95, 0], fov: 36, blend: 20}
+- name: home
+  ticks: 72
+  dim: 0.0
+  caster: {clip: dunstan_faultline_ready, frames: [134, 182], at: home, turn: 0}
+  shot: {follow: world, eye: [-0.2, 1.15, 5.3], aim: [0.0, 1.0, 0], fov: 35, blend: 30}
+  face: [{t: 30, expression: grim, weight: 1.0, look_at: target}]
+- name: guard_again
+  ticks: 26
+  caster: {clip: dunstan_faultline_ready, frames: [182, 195], at: home, turn: 0}
+- name: settle
+  ticks: 40
+  caster: {clip: dunstan_faultline_ready, frames: [195, 196], at: home, turn: 0, idle: planted}

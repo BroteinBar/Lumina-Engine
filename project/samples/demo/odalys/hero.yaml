@@ -1,0 +1,52 @@
+version: 1
+id: odalys
+display_name: Odalys
+base_body: ../../raw/vroid/Sendagaya_Shino.vrm
+license: CC0
+proportions:
+  height_m: 1.66
+  shoulder_scale: 0.9244
+  chest_scale: 0.8861
+  waist_scale: 0.8598
+  hip_scale: 0.9774
+  upper_arm_thickness_scale: 1.1983
+  lower_arm_thickness_scale: 1.1816
+  upper_leg_thickness_scale: 1.1031
+  lower_leg_thickness_scale: 1.0975
+  leg_length_scale: 1.012
+  arm_length_scale: 1.0871
+  head_scale: 0.929
+  bust_volume_scale: 1.3774
+  seat_scale: 1.1025
+  deltoid_scale: 1.0991
+  hand_scale: 1.0726
+material_profiles:
+- match: (?i)brow|lash|eyeline
+  profile: eyebrow_lash
+- match: (?i)eye(?!brow|lash|line)|iris|highlight
+  profile: eye
+- match: (?i)face|skin_face
+  profile: face
+- match: (?i)hair.*front|bang|fringe
+  profile: hair_front
+- match: (?i)hair
+  profile: hair
+- match: (?i)body|skin
+  profile: skin
+- match: (?i)cloth|dress|shirt|skirt|uniform|shoe|boot|tops|bottoms
+  profile: cloth
+bake:
+  face_sdf: true
+  inner_ink: true
+  smooth_normals: true
+  outline_width: 1.0
+  face_sides: true
+hide_materials: (?i)tops|bottoms|shoes|accessory|hair
+face_portrait:
+  image: portrait/portrait.png
+  landmarks: bare/face_portrait.json
+drawn_garments:
+- outfit/outfit.glb
+attachments:
+- slot: hair
+  bundle: hair3/hair_bundle

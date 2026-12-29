@@ -1,0 +1,6 @@
+version: 1
+id: default
+type: palette
+display_name: Default
+# Empty overrides: use the materials' authored palette from the VRM.
+material_overrides: {}

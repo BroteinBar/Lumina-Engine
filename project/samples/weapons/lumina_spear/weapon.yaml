@@ -1,0 +1,23 @@
+version: 1
+id: lumina_spear
+display_name: Spear (polearm)
+archetype: polearm
+# Original Lumina sample prop (lumina_compiler.sample_props, CC0): ash shaft, gold collar, leaf head.
+source: ../../raw/weapons/lumina_spear.glb
+output: ../compiled/weapons/lumina_spear
+finger_preset: polearm_grip
+default_grip_mode: two_handed
+sockets:
+  primary_grip:            # the leading hand
+    pos: [0.0, 0.0, 0.0]
+    rot_deg: [0.0, 0.0, 0.0]
+  secondary_grip:          # the rear hand, down the shaft (a braced thrust stance)
+    pos: [0.0, -0.55, 0.0]
+    rot_deg: [0.0, 0.0, 0.0]
+  blade_base:
+    pos: [0.0, 1.12, 0.0]
+  blade_tip:
+    pos: [0.0, 1.5, 0.0]
+trail:
+  color: [0.75, 0.9, 1.0, 1.0]
+  width: 0.18

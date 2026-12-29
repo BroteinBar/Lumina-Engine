@@ -1,0 +1,14 @@
+# Luminous arcane orb: projectile from caster to target followed by a golden/cyan burst on arrival.
+version: 1
+id: arcane_orb
+description: Luminous projectile with arrival burst and flash for floating spirits and casters.
+params:
+  color: {type: color, default: [1.0, 0.85, 0.42, 1.0]}
+  scale: {type: number, default: 1.0}
+  flight_ticks: {type: number, default: 14}
+layers:
+  - {at: 0, type: projectile, id: "@id_orb", from: "@caster.chest", to: "@target.chest", color: "$color", radius: "$scale*0.28", duration: "$flight_ticks"}
+  - {at: 14, type: hit_impact, at_anchor: "@target.chest", strength: "$scale*1.25", color: "$color", duration: 15}
+  - {at: 14, type: flash, color: "$color", strength: 0.15, duration: 6}
+  - {at: 0, type: sfx, cue: arcane_cast, actor: "@caster"}
+  - {at: 14, type: sfx, cue: arcane_hit, actor: "@target"}

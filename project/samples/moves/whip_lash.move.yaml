@@ -1,0 +1,63 @@
+# A lash with a flexible weapon: the hand winds back and high, then snaps forward and stops short;
+# the weapon's chain carries on past it and cracks through the target after the hand has stopped.
+# Only the hand's path is generated — the chain's trailing and snap come from the weapon's own
+# `chain` part at runtime, so this move works for any weapon with one (a whip blade, a flail).
+version: 1
+id: whip_lash
+kind: attack
+striker: weapon
+reference: slash
+params:
+  plane_tilt: {range: [60, 80], by: -flourish}
+  plane_yaw: [-10, 0]
+  target_distance: 2.4
+  strike_direction: -1
+  stance_depth: [0.35, 0.45]
+  steps: {lead: [0.2, 0.0]}
+  step_lift: 0.06
+  foot_pivot: 0.4
+initial: {swing: 10, extend: 0.45, cock: 0, crouch: 0.05, coil: -6, guard: 0.6}
+contact: {phase: follow, at: 0.45}
+phases:
+  - name: windup
+    duration: [0.18, 0.4]
+    ease: in_out
+    commit: {swing: [0.8, 1.0]}
+    keys:
+      swing: [110, 125]
+      extend: [0.55, 0.7]
+      cock: [10, 20]
+      coil: [-25, -32]
+      yaw: [-10, -14]
+      lean: [-4, -6]
+      crouch: 0.07
+  - name: strike
+    duration: [0.05, 0.08]
+    ease: snap
+    keys:
+      swing: [-12, -20]
+      extend: [0.95, 1.0]
+      cock: [-5, 5]
+      coil: [18, 24]
+      yaw: [8, 12]
+      lean: [8, 12]
+      crouch: 0.12
+      lunge: [0.12, 0.16]
+      step_lead: 1
+  - name: follow
+    duration: [0.14, 0.24]
+    ease: out
+    keys:
+      swing: [-22, -30]
+      extend: 0.9
+  - name: recover
+    duration: [0.28, 0.45]
+    ease: in_out
+    keys:
+      swing: 10
+      extend: 0.45
+      cock: 0
+      coil: -6
+      yaw: 0
+      lean: 0
+      crouch: 0.05

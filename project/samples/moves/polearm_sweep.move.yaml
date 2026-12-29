@@ -1,0 +1,60 @@
+# A low two-handed sweep with a long weapon: drawn back across the body, swept flat and low through
+# the target's legs, the body dropping into it.
+id: polearm_sweep
+kind: attack
+reference: heavy_slash                # reference measurements to check the body mechanics against
+striker: weapon
+params:
+  plane_tilt: {range: [4, 14], by: flourish}
+  plane_yaw: [-4, 4]
+  target_distance: 2.2
+  strike_direction: -1
+  stance_depth: [0.5, 0.6]
+  foot_pivot: 0.5
+initial: {swing: 20, extend: 0.5, cock: -10, crouch: 0.06, coil: -5}
+contact: {phase: strike, at: 0.5}
+phases:
+  - name: windup
+    duration: [0.24, 0.5]
+    ease: in_out
+    commit: {swing: [0.7, 1.0]}
+    keys:
+      swing: [105, 120]
+      extend: [0.55, 0.65]
+      cock: [10, 25]
+      coil: [-55, -65]
+      yaw: [-18, -24]
+      lean: [4, 8]
+      crouch: [0.14, 0.18]
+  - name: hold
+    duration: {range: [0.0, 0.1], by: weight}
+    ease: hold
+  - name: strike
+    duration: [0.06, 0.11]
+    ease: snap
+    keys:
+      swing: [-55, -65]
+      extend: [0.95, 1.0]
+      cock: [-25, -35]
+      coil: [42, 50]
+      yaw: [20, 26]
+      lean: [16, 22]
+      crouch: [0.28, 0.34]
+  - name: follow
+    duration: [0.12, 0.24]
+    ease: out
+    commit: {swing: [0.8, 1.0]}
+    keys:
+      swing: {range: [-90, -115], by: flourish}
+      coil: [52, 60]
+  - name: recover
+    duration: [0.25, 0.45]
+    ease: in_out
+    keys:
+      swing: 20
+      extend: 0.5
+      cock: -10
+      coil: -5
+      yaw: 0
+      lean: 0
+      crouch: 0.06

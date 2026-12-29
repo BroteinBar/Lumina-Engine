@@ -1,0 +1,45 @@
+# Lumina choreography: a whip blade lash in a 4v4 skill — the extensibility test. The weapon, its
+# chain and this move are all data; the engine has no code for whips. left_1 steps in to its lash's
+# reach, lashes, and the hit lands on the move's contact tick (after the hand stops, as the chain
+# catches up).
+version: 1
+id: move_whip_4v4
+duration_ticks: 140
+default_pose_fps: 24
+caster: left_1
+target: right_0
+caster_weapon: lumina_whip_blade
+formation: diamond_4v4
+fx_paths: ["../fx/presets"]            # the sample presets (Effekseer effects with built-in fallbacks)
+
+approach:
+  actor: caster
+  toward: target
+  ticks: 16
+  arc: 0.2
+  gap: move
+  afterimage: true
+  dust: true
+return:
+  actor: caster
+  ticks: 14
+  arc: 0.25
+
+tracks:
+  weapon:
+    - {t: 0, actor: caster, grip_mode: one_handed, blade_follow: hand, blade_trail: true}
+
+  moves:
+    - t: 18
+      actor: caster
+      move: whip_lash
+      hit: {id: lash, target: target, strength: 1.2, hitstop_ticks: 4, target_reaction: hit_light, tags: [slash, lash]}
+      fx:
+        - {at: contact, fx: toon_hit_burst}                      # on the lash's contact tick
+        - {at: strike, type: effekseer, effect: res://samples/fx/effekseer/00_Version16/Aura01.efkefc,
+           anchor: "socket:blade_tip", follow: true, scale: 0.08, duration: 30}   # rides the whip's tip
+
+  camera:
+    - {t: 0,   space: neutral_25d, pitch_deg: -19.0, distance: 11.1, height: 1.0, fov: 23.0, z_flatten: 0.32, ease: linear}
+    - {t: 24,  space: neutral_25d, pitch_deg: -17.0, distance: 9.4, height: 0.95, fov: 23.0, z_flatten: 0.32, ease: ease_in_out, blend_ticks: 20}
+    - {t: 110, space: neutral_25d, pitch_deg: -19.0, distance: 11.1, height: 1.0, fov: 23.0, z_flatten: 0.32, ease: ease_out, blend_ticks: 30}

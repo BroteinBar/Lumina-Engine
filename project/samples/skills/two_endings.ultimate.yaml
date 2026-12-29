@@ -1,0 +1,42 @@
+# An ultimate in scenes, with one ending for a target that lives and one for a target that falls. Stage it with
+#   lumina-compile stage-ultimate two_endings.ultimate.yaml --motions <folder with the clips> --out <folder>
+# The clips named here (dash, turn, slam, struck) are yours to make with draw-attack. Every field: docs/MAKING_ATTACKS.md
+# A finished one with every clip in the repository: project/samples/demo/skarn/hunt.ultimate.yaml
+version: 1
+id: two_endings
+name: Two Endings
+look: looks/fire.look.yaml
+distance: 2.2
+scenes:
+  - name: calm                        # close, and nothing happens yet: what follows is fast only beside something slow
+    ticks: 40
+    dim: 0.8
+    caster: {idle: true, at: home}
+    shot: {follow: caster, eye: [1.0, 1.55, 0.8], aim: [0.0, 1.5, 0.0], fov: 26, drift: [-0.1, 0.0, -0.1], ease: ease_out}
+    face: [{t: 0, expression: neutral, look_at: forward}]
+  - name: through                     # past the target
+    ticks: 22
+    caster: {clip: dash, frames: [14, 34], at: -1.9, to: 1.05, over: [4, 13], turn: 0, vanish: 4}
+    shot: {follow: world, eye: [1.0, 1.1, 5.4], aim: [1.0, 1.0, 0.0], fov: 28}
+    show: [{what: cut, t: 5, at: target.chest}]
+    hit: {t: 7, strength: 0.6, hitstop: 2, knockback: 0.03}
+    shake: {t: 7, amp: 0.014, decay: 7}
+    blades: {over: [1, 18], hand: right}
+  - name: back again                  # from the other side, lower
+    ticks: 20
+    caster: {clip: turn, frames: [14, 34], at: 1.75, to: -1.05, over: [3, 12], turn: 180, appear: 2}
+    shot: {follow: target, eye: [-2.5, 0.5, 3.3], aim: [0.0, 1.0, 0.0], fov: 32, roll: -5}
+    show: [{what: cut, t: 4, at: target.chest, turned: [66, 180, 0]}, {what: wound, t: 6}]
+    hit: {t: 6, strength: 0.7, hitstop: 2, knockback: 0.03}
+    blades: {over: [1, 16], hand: right}
+endings:
+  survives:
+    - {name: walks away, ticks: 50, caster: {idle: true, at: home, appear: 4}}
+  falls:
+    - name: slam
+      ticks: 60
+      caster: {clip: slam, at: -1.0, turn: 0}
+      shot: {follow: target, eye: [1.8, 0.4, 3.4], aim: [-0.2, 0.9, 0.0], fov: 36}
+      show: [{what: finish, t: 16}]
+      hit: {t: 18, reaction: ko, strength: 1.6, hitstop: 6}
+      shake: {t: 18, amp: 0.03, decay: 14}

@@ -1,0 +1,7 @@
+{
+ "cols": 4,
+ "frames": 16,
+ "generator": "scripts/make_fx_sheets.py",
+ "loops": false,
+ "rows": 4
+}

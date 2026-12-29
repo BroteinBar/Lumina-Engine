@@ -1,0 +1,23 @@
+# Noonbell: she conducts a small sun with her whole body. She sinks and scoops the light up out of the ground, rises with it onto her toes, leads it once around herself, and brings it
+# down with a step and both arms. Every beat starts from the hips; the hands arrive last.
+version: 1
+id: odalys
+name: Noonbell
+hero: {stance: art/front.png, turned: 0, collar: 14}      # her neck gives that far: a dancer throws her head back until her face is gone
+moves:
+  noonbell:
+    said:
+      - {name: stand, kind: hold, seconds: 0.5, to: [0, 0], lean: 0.1, takes: 24, say: "A queen stands tall with her shoulders back and her arms relaxed at her sides."}
+      - {name: gather, kind: load, hand: both, seconds: 0.75, to: [0, -0.08], facing: [[0.7, -25]], bow: 0.22, stand: 0.85, takes: 72, say: ["A dancer softly bends her knees and sweeps both arms low to her right side, winding up.", "A woman winds her upper body to the right with soft knees, drawing both hands low past her right hip.", "A tai chi master shifts weight onto the back leg and gathers both hands low at the right hip."]}
+      - {name: lift, kind: load, hand: both, seconds: 0.95, to: [0, 0], facing: [[0.9, 0]], high: 0.25, bow: 0.2, stand: 0.95, takes: 96, say: ["A ballet dancer rises onto her toes and sweeps both arms up high above her head, looking up.", "A woman stretches up tall, both arms sweeping up high above her head, leaning back.", "A tall dancer straightens up and raises both arms high overhead, looking at the sky."]}
+      - {name: round, kind: load, hand: right, seconds: 1.0, to: [0, 0.1], facing: [[0.3, 100], [0.65, 250], [0.95, 360]], high: 0.1, bow: 0.2, stand: 0.93, takes: 96, say: ["A ballet dancer turns once around on her toes with both arms raised high above her head.", "A dancer stands tall and spins around in one full turn, her right arm stretched high overhead.", "A standing woman twirls around once gracefully with her arms raised."]}
+      - {name: toll, kind: blow, hand: right, seconds: 0.6, to: [0, 0.45], facing: [[0.55, 0]], bow: 0.25, stand: 0.84, takes: 128, say: ["A woman steps forward and throws her right arm down in front of her, standing upright with a straight back.", "A conductor steps forward and brings his right arm down sharply in front of him, his back straight.", "A sorceress steps forward into a lunge and thrusts her right palm out in front of her, her chest up.", "A fencer lunges forward with a straight back, stretching the right arm out in front."]}
+      - {name: linger, kind: hold, seconds: 0.7, to: [0, 0.45], lean: 0.2, bow: 0.25, stand: 0.85, takes: 48, say: ["A woman holds a shallow lunge with a straight back, her right arm stretched out in front of her.", "A dancer stands proudly in her final pose with her right arm stretched forward."]}
+      - {name: home, kind: exit, seconds: 1.4, to: [0, 0], stand: 0.94, takes: 48, say: ["A queen steps back gracefully and lowers both hands to her sides, standing tall.", "A woman walks backward two calm steps and stands upright with her arms at her sides."]}
+  idle:
+    said:
+      - {name: wait, kind: hold, seconds: 3.6, to: [0, 0], begins: {move: noonbell}, loop: true, takes: 24, say: "A queen stands tall and calm with her shoulders back, breathing slowly, her arms relaxed at her sides."}
+  noonbell_ready:
+    after: {move: noonbell}
+    said:
+      - {name: ready, kind: hold, seconds: 0.9, to: [0, 0], into: {move: noonbell}, takes: 24, say: "A queen stands tall with her shoulders back and her arms relaxed at her sides."}

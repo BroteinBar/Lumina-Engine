@@ -1,0 +1,6 @@
+# Fire's look in a deep purple flame, for a dark hero. Nothing is copied: the same effects, recoloured while they play.
+version: 1
+like: fire.look.yaml
+recolor: {core: [1.5, 0.55, 2.8], body: [0.02, 0.004, 0.05], edge: [0.42, 0.06, 1.35], deep: [0.07, 0.01, 0.30], glow: 1.0}
+backdrop_dim: 0.85                    # a dark flame gives off little light of its own: over a bright sky it looks weak, so the sky goes
+backdrop_tint: [0.012, 0.006, 0.040]

@@ -1,0 +1,15 @@
+# A caster's volley: a rune ring under the caster while it gathers, then one cel bolt per target in
+# the invocation's `targets` list, each landing on its own impact flash. Projectiles fire their
+# hit reaction on arrival (`reaction`), so a 4v4 volley staggers the whole back line.
+version: 1
+id: arcane_volley
+description: Rune ring charge, then a bolt to every target with impact flashes.
+params:
+  color: {type: color, default: [0.6, 0.8, 1.0, 1.0]}
+  reaction: {type: string, default: hit_light}
+  scale: {type: number, default: 1.0}
+layers:
+  - {at: 0, type: decal, style: rune_ring, at_anchor: "@caster.root", radius: 1.0, glow: 0.8, glow_color: "$color", spin: 0.05, duration: 30, grow_ticks: 6, fade_ticks: 8}
+  - {at: 0, type: sfx, cue: arcane_charge, actor: "@caster"}
+  - {at: 10, type: projectile, actor: "@caster", id: "@id", kind: bolt, target_slots: "@targets", travel_ticks: 14, hit_reaction: "$reaction", color: "$color", scale: "$scale"}
+  - {at: 10, type: sfx, cue: arcane_release, actor: "@caster"}

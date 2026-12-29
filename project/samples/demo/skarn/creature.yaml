@@ -1,0 +1,18 @@
+# Skarn: draw-creature's body with its moves
+version: 1
+id: skarn
+display_name: Skarn
+base_rig: body/skarn.glb
+rest_height: 1.05
+scale_class: heavy
+style: ../../styles/heavy_deliberate.style.yaml
+moves:
+- ../../moves/creature_idle.move.yaml
+- ../../moves/creature_react_hit.move.yaml
+- ../../moves/creature_death.move.yaml
+- ../../moves/creature_bite_lunge.move.yaml
+- ../../moves/creature_claw_swipe.move.yaml
+- ../../moves/creature_pounce.move.yaml
+- ../../moves/creature_charge.move.yaml
+- ../../moves/creature_roar.move.yaml
+- ../../moves/creature_tail_whip.move.yaml

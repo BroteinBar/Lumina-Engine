@@ -1,0 +1,53 @@
+# A roundhouse kick with the rear leg: the knee chambers up and out to the side, the hips turn
+# over on the support foot, and the shin whips round through the target. In the kick's plane
+# (almost flat, tipped up toward the kicking side) 90 = out to that side, 0 = straight ahead.
+id: kick_roundhouse
+kind: attack
+reference: kick                # reference measurements to check the body mechanics against
+striker: foot
+params:
+  target_distance: 1.0
+  plane_tilt: {range: [18, 32], by: flourish}
+  stance_depth: [0.35, 0.45]
+  foot_pivot: 0.8
+initial: {lift: 0, extend: 0, swing: 70, guard: 0.85, crouch: 0.05}
+contact: {phase: strike, at: 0.7}
+phases:
+  - name: chamber
+    duration: [0.14, 0.32]
+    ease: in_out
+    keys:
+      lift: 1
+      extend: 0.25
+      swing: [75, 90]
+      yaw: [25, 32]
+      lean: [-6, -10]
+      tilt: [12, 18]
+      guard: 0.95
+  - name: strike
+    duration: [0.05, 0.09]
+    ease: snap
+    keys:
+      extend: 1.0
+      swing: [-5, 5]
+      yaw: [55, 65]
+      lean: [-14, -18]
+      tilt: [22, 28]
+  - name: follow
+    duration: [0.08, 0.16]
+    ease: out
+    commit: {swing: [0.6, 1.0]}
+    keys:
+      swing: {range: [-25, -45], by: flourish}
+      yaw: [65, 75]
+  - name: recover
+    duration: [0.25, 0.42]
+    ease: in_out
+    keys:
+      lift: 0
+      extend: 0
+      swing: 70
+      yaw: 0
+      lean: 0
+      tilt: 0
+      guard: 0.85

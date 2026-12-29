@@ -1,0 +1,9 @@
+version: 1
+face_shape:
+  face_length: -0.035
+  face_width: 0.025
+  cheek_fullness: 0.05
+  chin_length: -0.035
+face_art:
+  eye_template: rounded
+  brow_template: arched

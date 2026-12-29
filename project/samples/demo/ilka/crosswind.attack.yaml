@@ -1,0 +1,59 @@
+# The owner's choreography: rush, stab with one and slice with the other; a back flip with a twist, both blades out; land, gather herself; a leap into a deep overhead cut.
+# She stands as "a proud swordsman": the word fighter gives a boxer's hunched back. The model flips but never twists: `twist`, `air` and `spread` are laid over its flip
+version: 1
+id: ilka
+name: Crosswind
+hero: {stance: art/front.png, turned: 0}
+weapon: {length: 0.43, hand: right, pair: true}
+moves:
+  crosswind:
+    said:
+      - {name: guard, kind: hold, seconds: 0.5, to: [0, 0], facing: [[0.45, -30]], lean: 0.10, clear: 0.42, takes: 24, say: ["A proud swordsman stands tall with the chest out, one foot forward, holding two short swords low at the sides."]}
+      - {name: rush, kind: load, seconds: 0.75, to: [0.1, 1.15], facing: [[0.7, -30]], clear: 0.35, takes: 36, say: ["An aggressive person runs forward fast to attack.", "A swordsman charges forward at full speed, right arm pulled back.", "An angry swordsman rushes at an enemy to strike."]}
+      - {name: stab, kind: blow, seconds: 0.6, hand: right, to: [0.12, 1.45], facing: [[0.55, 25]], clear: 0.30, takes: 40, say: ["A fighter lunges forward and stabs hard with the right hand.", "A swordsman lunges forward and stabs straight ahead with the right arm."]}
+      - {name: slice, kind: blow, seconds: 0.65, hand: left, to: [0.12, 1.55], facing: [[0.6, -10]], clear: 0.30, takes: 40, say: ["An angry person steps in and slashes across with the left arm with full force.", "A swordsman slashes hard across with the left arm, turning the whole body."]}
+      - {name: flip, kind: exit, seconds: 1.3, flip: -360, hand: both, air: 0.9, twist: 360, spread: 0.9, facing: [[1.25, 0]], takes: 60, say: ["An acrobat does a backflip with a twist.", "A martial artist does a backflip kick and lands on both feet.", "A person does a backflip."]}
+      - {name: gather, kind: hold, seconds: 0.8, facing: [[0.75, -20]], lean: 0.18, clear: 0.35, takes: 28, say: ["A proud swordsman rises from a crouch and stands tall, looking ahead.", "A swordsman straightens up slowly, one foot forward, arms low at the sides."]}
+      - {name: dash, kind: load, seconds: 0.55, to: [0.1, 0.9], facing: [[0.5, -20]], clear: 0.30, takes: 36, say: ["A swordsman charges forward at full speed, both arms pulled back.", "An aggressive person lunges forward fast, both arms swept back behind."]}
+      - {name: cross, kind: blow, seconds: 0.8, hand: both, to: [0.12, 1.6], facing: [[0.75, -10]], takes: 48, say: ["A swordsman lunges forward and slashes down hard with both hands.", "An angry fighter lunges forward and swings both arms down and across with full force.", "A fighter leaps forward and slashes down with both hands."]}
+      - {name: away, kind: exit, seconds: 1.3, to: [0.0, 0.0], facing: [[0.9, -25], [1.25, -30]], lean: 0.20, takes: 32, say: ["A fighter jumps far backward and lands in a low stance.", "A person does a quick jump backward and lands on bent knees."]}
+  idle:
+    pose_offsets:
+      rightUpperArm: {degrees: [0, 12, 47]}
+      rightLowerArm: {degrees: [0, 26, 0]}
+    said:
+      - {name: wait, kind: hold, seconds: 3.6, to: [0, 0], begins: {move: crosswind, turned: 42}, loop: true, takes: 32, say: ["A proud swordsman stands tall with the chest out, one foot forward, breathing calmly, two short swords low at the sides."]}
+  crosswind_ready:
+    after: {move: crosswind}
+    said:
+      - {name: ready, kind: hold, seconds: 0.8, into: {move: crosswind}, facing: [[0.75, -30]], lean: 0.12, clear: 0.40, takes: 28, say: ["A proud swordsman straightens up and stands tall, one foot forward, arms low.", "A person takes a small step and stands upright, hands at waist height."]}
+  over:                                          # the same rush, stab and slice; from there on again, this time with a place to land: 1.35 m further back
+    after: {move: crosswind, second: 2.4}
+    said:
+      - {name: flip, kind: exit, seconds: 1.3, to: [0.05, 0.18], flip: -360, hand: both, air: 0.9, twist: 360, spread: 0.9, takes: 60, say: ["An acrobat does a backflip with a twist.", "A martial artist does a backflip kick and lands on both feet.", "A person does a backflip."]}
+      - {name: gather, kind: hold, seconds: 1.0, to: [0.05, 0.18], facing: [[0.95, -20]], lean: 0.18, clear: 0.35, takes: 32, say: ["A proud swordsman rises from a crouch and stands tall, looking ahead.", "A swordsman straightens up slowly, one foot forward, arms low at the sides."]}
+      - {name: dash, kind: load, seconds: 0.6, to: [0.1, 1.05], facing: [[0.55, -25]], clear: 0.30, takes: 40, say: ["A swordsman charges forward at full speed, both arms pulled back.", "An aggressive person lunges forward fast, both arms swept back behind."]}
+      - {name: cross, kind: blow, seconds: 0.8, hand: both, to: [0.12, 1.65], facing: [[0.75, -10]], takes: 60, say: ["A fighter lunges forward and slashes hard across with both arms.", "An angry fighter lunges forward and swings both arms down and across with full force.", "A fighter leaps forward and slashes down with both hands."]}
+      - {name: away, kind: exit, seconds: 1.3, to: [0.0, 0.0], facing: [[0.9, -25], [1.25, -30]], lean: 0.20, takes: 32, say: ["A fighter jumps far backward and lands in a low stance.", "A person does a quick jump backward and lands on bent knees."]}
+      - {name: ready, kind: hold, seconds: 0.8, into: {move: crosswind}, facing: [[0.75, -30]], lean: 0.12, clear: 0.40, takes: 28, say: ["A proud swordsman straightens up and stands tall, one foot forward, arms low.", "A person takes a small step and stands upright, hands at waist height."]}
+  finish:                                        # from the landing on: in `over` she gathered herself standing on air
+    after: {move: over, second: 4.03}
+    said:
+      - {name: gather, kind: hold, seconds: 1.0, to: [0.05, 0.16], facing: [[0.95, -20]], lean: 0.20, clear: 0.35, takes: 48, say: ["A person slowly stands up from a crouch and looks ahead.", "A swordsman straightens up slowly, one foot forward, arms low at the sides.", "A person crouches low, both feet on the ground, then rises slowly."]}
+      - {name: dash, kind: load, seconds: 0.6, to: [0.1, 1.0], facing: [[0.55, -25]], clear: 0.30, takes: 48, say: ["A swordsman charges forward at full speed, both arms pulled back.", "An aggressive person lunges forward fast, both arms swept back behind.", "A person sprints forward at full speed, leaning far forward with both arms swept back behind."]}
+      - {name: cross, kind: blow, seconds: 0.8, hand: both, to: [0.12, 1.65], facing: [[0.75, -10]], takes: 60, say: ["An angry fighter lunges forward and swings both arms down and across with full force.", "A fighter lunges forward and slashes hard across with both arms."]}
+      - {name: away, kind: exit, seconds: 1.3, to: [0.0, 0.0], facing: [[0.9, -25], [1.25, -30]], lean: 0.20, takes: 32, say: ["A fighter jumps far backward and lands in a low stance.", "A person does a quick jump backward and lands on bent knees."]}
+      - {name: ready, kind: hold, seconds: 0.8, into: {move: crosswind}, facing: [[0.75, -30]], lean: 0.12, clear: 0.40, takes: 28, say: ["A proud swordsman straightens up and stands tall, one foot forward, arms low.", "A person takes a small step and stands upright, hands at waist height."]}
+  finale:                                        # the owner's corrections: the slice carries her down into the flip, a short deep landing, a leap into the overhead cut, a calm way home
+    pose_offsets:
+      rightUpperArm: {degrees: [0, 12, 47], release: [0, 14]}
+      rightLowerArm: {degrees: [0, 26, 0], release: [0, 14]}
+    after: {move: crosswind, second: 1.85}
+    said:
+      - {name: sweep, kind: blow, seconds: 0.75, hand: left, to: [0.12, 1.5], facing: [[0.7, -10]], takes: 48, say: ["A fighter slashes hard across with the left arm and sinks into a deep crouch.", "An angry person steps in and slashes low across with the left arm, bending the knees deeply.", "A swordsman swings the left arm down and across with full force, ending in a low crouch."]}
+      - {name: flip, kind: exit, seconds: 1.25, to: [0.05, 0.2], flip: -360, hand: both, air: 0.9, twist: 360, spread: 0.9, takes: 64, say: ["An acrobat does a backflip with a twist.", "A martial artist does a backflip kick and lands on both feet.", "A person jumps up out of a crouch and does a backflip."]}
+      - {name: land, kind: hold, seconds: 0.5, to: [0.05, 0.12], facing: [[0.45, -10]], lean: 0.42, takes: 48, say: ["A person lands in a deep crouch with both feet flat on the ground.", "A person squats down low, both feet flat on the ground, body tucked.", "A fighter lands and sinks into a very low crouch, arms pulled in to the chest."]}
+      - {name: burst, kind: leap, seconds: 1.0, hand: both, to: [0.12, 1.6], facing: [[0.95, -10]], air: 0.6, takes: 60, say: ["A fighter leaps far forward out of a deep crouch and slashes down with both hands.", "A person jumps far forward out of a crouch and swings both arms down hard.", "An angry fighter leaps forward and slashes down with both hands with full force."]}
+      - {name: after, kind: hold, seconds: 0.5, to: [0.12, 1.62], facing: [[0.45, -10]], lean: 0.35, takes: 24, say: ["A swordsman holds a low lunge, both arms down, looking ahead."]}
+      - {name: back, kind: exit, seconds: 1.2, to: [0.0, 0.05], facing: [[1.1, -25]], lean: 0.15, clear: 0.35, takes: 40, say: ["A person takes a quick jump backward and lands lightly on both feet.", "A swordsman steps back quickly and stands up straight.", "A person walks backward quickly with a straight back."]}
+      - {name: ready, kind: hold, seconds: 1.0, to: [0, 0], into: {move: crosswind}, facing: [[0.95, -30]], lean: 0.10, clear: 0.40, takes: 32, say: ["A proud swordsman straightens up and stands tall, one foot forward, arms low.", "A person takes a small step and stands upright, hands at waist height."]}

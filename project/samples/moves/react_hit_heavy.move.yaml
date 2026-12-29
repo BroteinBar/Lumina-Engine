@@ -1,0 +1,32 @@
+# Taking a heavy hit: the body folds back from the blow, twisting and dropping, the head thrown
+# back, before it gathers itself. A heavy body gives far less than a light one.
+id: react_hit_heavy
+kind: reaction
+striker: none
+params: {target_distance: 1.2, look: 0.6}
+initial: {guard: 0.7, crouch: 0.05}
+phases:
+  - name: impact
+    duration: [0.05, 0.08]
+    ease: snap
+    commit: {lean: [1.5, 0.55], coil: [1.5, 0.55], crouch: [1.3, 0.7], look_lift: [1.4, 0.6]}
+    keys:
+      lean: -20
+      coil: -24
+      tilt: -6
+      look_lift: 24
+      crouch: 0.14
+      guard: 0.35
+  - name: hold
+    duration: {range: [0.06, 0.14], by: weight}
+    ease: hold
+  - name: recover
+    duration: [0.3, 0.5]
+    ease: in_out
+    keys:
+      lean: 0
+      coil: 0
+      tilt: 0
+      look_lift: 0
+      crouch: 0.05
+      guard: 0.7

@@ -1,0 +1,116 @@
+{
+  "archetype": "staff",
+  "blade_length": 0.275,
+  "default_grip_mode": "one_handed",
+  "display_name": "Mage Staff (KayKit, CC0)",
+  "finger_preset": "staff_grip",
+  "generator": "lumina-compiler 0.1.0",
+  "materials": [
+    {
+      "albedo_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "albedo_luma": 0.18436,
+      "albedo_mean": [
+        0.2835,
+        0.16029,
+        0.1308,
+        1.0
+      ],
+      "albedo_texture": "textures/mage_texture_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "OPAQUE",
+      "double_sided": true,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/mage_texture_ilm.png",
+      "ink_color": [
+        0.02469,
+        0.00535,
+        0.00612,
+        1.0
+      ],
+      "inner_ink_strength": 0.85,
+      "name": "mage_texture",
+      "outline_width": 1.0,
+      "profile": "cloth",
+      "rim_color": [
+        0.50652,
+        0.20181,
+        0.21262,
+        1.0
+      ],
+      "rim_strength": 0.5,
+      "rim_width": 2.0,
+      "shadow_color": [
+        0.11635,
+        0.03668,
+        0.03698,
+        1.0
+      ],
+      "shadow_feather": 0.012,
+      "shadow_threshold": 0.7,
+      "slug": "mage_texture",
+      "terminator_color": [
+        0.26327,
+        0.02318,
+        0.02371,
+        1.0
+      ]
+    }
+  ],
+  "model_file": "weapon.glb",
+  "parts": [],
+  "primary_hand": "right",
+  "schema_version": 2,
+  "sockets": {
+    "blade_base": {
+      "pos": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "blade_tip": {
+      "pos": [
+        0.0,
+        0.775,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "primary_grip": {
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "trail": {
+    "color": [
+      0.75,
+      0.6,
+      1.0,
+      1.0
+    ],
+    "width": 0.12
+  },
+  "weapon_id": "kaykit_staff"
+}

@@ -1,0 +1,22 @@
+# A weighty finishing cut: a wide ink-edged crescent on the swing, then on contact a layered impact,
+# a ground crack web under the target, a kicked-up dust ring, a black & white Sakuga frame and a
+# heavy hit cue. Retune with overrides (colour, scale, strength); the timing assumes the blade
+# reaches the target `contact` ticks after the invocation.
+version: 1
+id: heavy_slash
+description: Wide crescent slash with a heavy layered impact, ground crack and dust ring.
+params:
+  color: {type: color, default: [1.0, 0.55, 0.65, 1.0]}
+  edge_color: {type: color, default: [0.9, 0.12, 0.35, 1.0]}
+  ink_color: {type: color, default: [0.22, 0.02, 0.1, 1.0]}
+  scale: {type: number, default: 1.0}
+  strength: {type: number, default: 2.2}
+layers:
+  - {at: 0, type: slash_arc, actor: "@caster", color: "$color", edge_color: "$edge_color", ink_color: "$ink_color", width: "$scale*0.48", duration: 12, dissolve_ticks: 14, intensity: 2.0}
+  - {at: 0, type: sfx, cue: slash_heavy, actor: "@caster"}
+  - {at: 4, type: hit_impact, at_anchor: "@target.chest", strength: "$strength", color: "$color", ink_color: "$ink_color", duration: 18}
+  - {at: 4, type: flipbook, sheet: ink_burst, at_anchor: "@target.chest", size: [1.25, 1.25], orient: billboard, fps: 30, duration: 16, color: "$color", glow: 0.8}
+  - {at: 4, type: decal, style: crack, at_anchor: "@target.root", radius: "$scale*1.5", glow: 0.6, glow_color: "$color", duration: 70, grow_ticks: 4, fade_ticks: 18}
+  - {at: 4, type: impact_frame, mode: bw_ink, duration: 2}
+  - {at: 4, type: sfx, cue: impact_heavy, actor: "@target"}
+  - {at: 6, type: vfx_burst, name: "@id_dust", at_anchor: "@target.root", style: dust_wave, scale: "$scale*1.3", duration: 24}

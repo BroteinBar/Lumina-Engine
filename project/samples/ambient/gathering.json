@@ -1,0 +1,11 @@
+{
+  "seed": 14,
+  "first_ticks": [150, 360],
+  "gap_ticks": [150, 480],
+  "rest_ticks": [360, 840],
+  "max_active": 2,
+  "actors": {
+    "left_0": ["raise_hand"],
+    "right_0": ["present_palm"]
+  }
+}

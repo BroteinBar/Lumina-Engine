@@ -1,0 +1,41 @@
+# A tail whip for any body with a tail: the body turns away, the tail swings wide and lashes back
+# across the target, the body unwinding after it.
+id: creature_tail_whip
+kind: attack
+striker: tail
+params:
+  target_distance: 1.4
+  tail_lift: {range: [5, 25], by: flourish}
+  foot_pivot: 0.3
+initial: {swing: 0, extend: 0.5}
+contact: {phase: strike, at: 0.6}
+phases:
+  - name: windup
+    duration: [0.25, 0.5]
+    ease: in_out
+    keys:
+      yaw: {range: [25, 50], by: weight}
+      swing: {range: [-70, -110], by: flourish}
+      crouch: {range: [0.04, 0.1], by: weight}
+      extend: 0.3
+  - name: strike
+    duration: [0.08, 0.14]
+    ease: snap
+    keys:
+      yaw: {range: [-20, -40], by: aggression}
+      swing: {range: [90, 130], by: flourish}
+      extend: 1.0
+  - name: follow
+    duration: [0.12, 0.24]
+    ease: out
+    keys:
+      swing: {range: [110, 150], by: flourish}
+      yaw: {range: [-30, -50], by: aggression}
+  - name: recover
+    duration: [0.3, 0.5]
+    ease: in_out
+    keys:
+      yaw: 0
+      swing: 0
+      extend: 0.5
+      crouch: 0

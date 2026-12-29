@@ -1,0 +1,16 @@
+version: 1
+proportions:
+  height_m: 1.78
+  head_scale: 1
+  shoulder_scale: 1
+  chest_scale: 1
+  waist_scale: 1
+  hip_scale: 1
+  arm_thickness_scale: 1
+  leg_thickness_scale: 1
+  torso_taper_scale: 1.11
+  neck_scale: 1
+  trapezius_scale: 1
+  deltoid_scale: 1
+  bust_scale: 1
+  seat_scale: 1

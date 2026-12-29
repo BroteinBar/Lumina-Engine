@@ -1,0 +1,13 @@
+# Elemental fire breath / ember blast: warm flash, layered flame impact, scorch decal and cue.
+version: 1
+id: fire_breath
+description: Flame impact burst, ground scorch ring and ember flash for fiery breath or boss blasts.
+params:
+  color: {type: color, default: [1.0, 0.45, 0.12, 1.0]}
+  scale: {type: number, default: 1.0}
+layers:
+  - {at: 0, type: flash, color: "$color", strength: 0.22, duration: 8}
+  - {at: 0, type: hit_impact, at_anchor: "@target.chest", strength: "$scale*1.5", color: "$color", duration: 18}
+  - {at: 0, type: vfx_burst, name: "@id_flame", at_anchor: "@target.chest", style: spark_burst, scale: "$scale*1.4", duration: 24}
+  - {at: 1, type: decal, style: scorch, at_anchor: "@target.root", radius: "$scale*1.6", glow: 0.85, glow_color: "$color", duration: 72, grow_ticks: 4, fade_ticks: 20}
+  - {at: 0, type: sfx, cue: fire_blast, actor: "@target"}

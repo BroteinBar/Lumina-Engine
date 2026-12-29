@@ -1,0 +1,32 @@
+# The battle idle with a weapon in hand, looping: the guard held while the body breathes and
+# shifts. Commitment sets how low and wide the fighter sits; the breath itself stays small.
+id: idle_stance
+kind: idle
+striker: weapon
+loop: true
+params:
+  plane_tilt: 80
+  target_distance: 1.75
+  stance_depth: [0.4, 0.5]
+  foot_pivot: 0.3
+  look: 0.5
+initial: {swing: 35, extend: 0.5, cock: 20, crouch: 0.07, coil: -6, lean: 2}
+phases:
+  - name: inhale
+    duration: [1.0, 1.5]
+    ease: in_out
+    keys:
+      crouch: 0.05
+      lean: 0.5
+      coil: -4
+      swing: [37, 40]
+      cock: [21, 24]
+  - name: exhale
+    duration: [1.0, 1.5]
+    ease: in_out
+    keys:
+      crouch: 0.07
+      lean: 2
+      coil: -6
+      swing: 35
+      cock: 20

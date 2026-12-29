@@ -1,0 +1,8 @@
+# Skarn's body: input of draw-creature
+version: 1
+id: skarn
+art: {quarter: art/quarter.png, left: art/front.png, front: art/head_on.png, back: art/behind.png, top: art/above.png}
+words: "a sturdy four-legged beast with smooth slate blue hide, a pale sand coloured belly and throat, small orange eyes, three rows of blunt grey stone plates with green moss between them along the back, and dark claws"
+length: 2.6
+seeds: 4
+mouth: {line: [[60, 495], [80, 495], [100, 491], [135, 480], [165, 478], [198, 471]], teeth: 7}

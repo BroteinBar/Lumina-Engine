@@ -1,0 +1,14 @@
+version: 1
+id: quarry_maul
+display_name: Quarry Maul
+archetype: 2h_greatsword
+source: maul.glb
+finger_preset: greatsword_grip
+default_grip_mode: two_handed
+sockets:
+  primary_grip: {pos: [0, 0, 0], rot_deg: [0, 0, 0]}
+  secondary_grip: {pos: [0, -0.32, 0], rot_deg: [0, 0, 0]}
+  blade_base: {pos: [0, 0.81, 0]}
+  blade_tip: {pos: [0, 1.14, 0]}
+trail: {color: [1, 0.67, 0.27, 1], width: 0.34}
+heavy_head: [0.977, [0.147, 0.17, 0.302]]      # a block, half its width, height along the shaft and length: it comes to rest on the floor and is dragged over it

@@ -1,0 +1,4 @@
+version: 1
+flags: [legs, fitted, keep_layer]
+fit_gap: 0.018
+clear: 0.012

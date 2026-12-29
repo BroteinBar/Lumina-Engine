@@ -1,0 +1,12 @@
+# lumina-compile pack-hero hero.pack.yaml --out dunstan.zip
+version: 1
+id: dunstan
+name: Dunstan
+pack: 1
+license: ../LICENSE.md
+character: hero
+weapon: weapon
+style: heavy_deliberate
+idle: {move: dunstan_idle, after_action: true}
+skills:
+  faultline: {play: staged/end.yaml, motions: attack/motions}

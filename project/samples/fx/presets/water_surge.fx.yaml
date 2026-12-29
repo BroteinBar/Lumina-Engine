@@ -1,0 +1,13 @@
+# A toon water surge rising under the target (Effekseer "ToonWater", CC0, by Tktk).
+version: 1
+id: water_surge
+description: Toon water splash and column under the target (Effekseer).
+params:
+  scale: {type: number, default: 0.3}
+layers:
+  - at: 0
+    type: effekseer
+    effect: res://samples/fx/effekseer/02_Tktk03/ToonWater.efkefc
+    at_anchor: "@target.root"
+    scale: "$scale"
+    fallback: {type: vfx_burst, name: "@id_splash", style: dust_wave, scale: 1.2, duration: 24}

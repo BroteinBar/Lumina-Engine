@@ -1,0 +1,34 @@
+# An attack that stays in sight: one movement through several poses, with things happening on cue. See docs/MAKING_ATTACKS.md
+# one small light, tossed like a pebble. It goes off before the arm is down, and nobody is more surprised than the caster.
+version: 1
+id: tossed_spark
+name: Tossed Spark
+hero:
+  stance: my_hero_standing.png
+  turned: 20
+weapon: {words: "She holds a slender black wand in her right hand", length: 0.5, hand: right}
+look: looks/spark.look.yaml
+poses:
+  wind: "She is winding up a playful little throw, both boots flat on the ground and shoulder width apart, weight back on her right leg with that knee bent, left leg straight in front, hips turned a little away, right arm cocked back beside her ear with the wand pointing back over her shoulder, left arm stretched out in front with an open palm for aim, chest open, cheeky grin."
+  flick: "She has just flicked her wand forward like tossing a pebble, both boots flat on the ground in the same wide stance, weight shifted onto her bent left leg in front, right leg straight behind with its boot still on the ground, whole upper body leaning far forward, right arm stretched out in front at shoulder height with a loose wrist and the wand pointing ahead, left arm swung back, delighted open smile."
+  startled: {gaze: as_drawn, words: "She recoils in surprise from a bang in front of her, both boots still flat on the ground in the same wide stance, knees bent, weight thrown onto her right back leg, upper body leaning far backward away from the right edge, shoulders hunched up, left hand clamped on top of her hat to hold it down, right arm with the wand pulled in tight against her chest, eyes huge, mouth wide open."}
+moves:
+  toss:
+    words: "A girl with her feet planted winds up, flicks her right hand forward like tossing a pebble, then flinches and leans back in surprise with a hand on her head. Her feet stay on the ground."
+    plant: right
+    sequence:                       # pose, second it is reached, seconds it is held
+      - [wind, 0.38, 0.12]
+      - [flick, 0.68, 0.34]
+      - [startled, 1.20, 0.50]
+beats:
+  - do: perform
+    move: toss
+    heading: 50                         # drawn half turned to her left; measured with aim_check.gd
+    watch: 0.6                          # eyes on the spark, face still to be seen
+    cues:
+      - {at: 0.0, face: happy, weight: 0.6}
+      - {at: flick, plus: -4, show: flick, where: "socket:blade_tip"}
+      - {at: flick, plus: -3, throw: mote, lands: 1.02, hops: 2, height: 0.30}
+      - {at: 1.02, show: pop, hit: {reaction: hit_heavy, strength: 1.4, knockback: 0.3}, shake: 0.02}
+      - {at: 1.02, face: surprised, of: target, weight: 1.0}
+      - {at: 1.05, face: surprised, weight: 1.0}

@@ -1,0 +1,58 @@
+# A pounce for any four-legged body: gather low, spring forward off all four feet, land on the
+# target jaws first. The body's rise and lunge carry it; every support steps through the leap.
+id: creature_pounce
+kind: attack
+striker: head
+params:
+  target_distance: [3.0, 3.4]
+  steps: {leg_fl: [1.0, 0.0], leg_fr: [0.95, 0.0], leg_bl: [0.8, 0.0], leg_br: [0.78, 0.0]}
+  step_lift: 0.35
+  foot_pivot: 0.0
+  look: 1.0
+initial: {crouch: 0.0, jaw: 0, extend: 0}
+contact: {phase: land, at: 0.3}
+phases:
+  - name: gather
+    duration: [0.2, 0.45]
+    ease: in_out
+    keys:
+      crouch: [0.2, 0.24]
+      lunge: [-0.12, -0.16]
+      pitch: [-6, -9]
+      jaw: [10, 16]
+  - name: leap
+    duration: [0.12, 0.2]
+    ease: out
+    keys:
+      rise: [0.35, 0.45]
+      crouch: 0
+      lunge: [0.55, 0.65]
+      pitch: [4, 7]
+      jaw: [32, 40]
+      extend: 0.6
+      step_leg_fl: 0.5
+      step_leg_fr: 0.5
+      step_leg_bl: 0.5
+      step_leg_br: 0.5
+  - name: land
+    duration: [0.1, 0.16]
+    ease: in
+    keys:
+      rise: 0
+      crouch: [0.12, 0.16]
+      lunge: [1.05, 1.2]
+      pitch: [6, 9]
+      jaw: 0
+      extend: 1.0
+      step_leg_fl: 1
+      step_leg_fr: 1
+      step_leg_bl: 1
+      step_leg_br: 1
+  - name: recover
+    duration: [0.3, 0.5]
+    ease: in_out
+    keys:
+      crouch: 0.02
+      pitch: 0
+      extend: 0
+      jaw: 0

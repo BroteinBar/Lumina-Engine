@@ -1,0 +1,8 @@
+# Ilka: the dual-wielding fighter. Layers, fitted gloves, two short blades, quick on her feet.
+version: 1
+id: ilka
+who: "a lean athletic adult woman of about twenty-five with light brown skin, a sharp jaw, teal green eyes and short choppy ash blonde hair, longer on her left side, tucked behind the right ear"
+wears: "a fitted dark teal sleeveless wrap top with a high collar, over it a short open cropped jacket of sand coloured canvas with bright orange edging and rolled sleeves that end at the elbow, slim charcoal trousers, a wide brown leather belt with a brass buckle, a bright orange cloth sash knotted over the belt at her left hip with two short hanging ends, fitted dark brown leather gloves that reach the middle of the forearm, and mid-calf brown leather boots with a folded cuff"
+back: "The jacket is plain at the back with one straight seam down the middle and ends above the belt."
+side: "The jacket is open in front and ends above the belt."
+face: "A calm, alert look, mouth closed with the hint of a smile."

@@ -1,0 +1,12 @@
+# Recipe fragment every character drafted on this base starts from (edit freely).
+base_body: ../../../raw/vroid/Sendagaya_Shino.vrm
+license: CC0
+material_profiles:
+- {match: '(?i)brow|lash|eyeline', profile: eyebrow_lash}
+- {match: '(?i)eye(?!brow|lash|line)|iris|highlight', profile: eye}
+- {match: '(?i)face|skin_face', profile: face}
+- {match: '(?i)hair.*front|bang|fringe', profile: hair_front}
+- {match: '(?i)hair', profile: hair}
+- {match: '(?i)body|skin', profile: skin}
+- {match: '(?i)cloth|dress|shirt|skirt|uniform|shoe|boot|tops|bottoms', profile: cloth}
+bake: {face_sdf: true, inner_ink: true, smooth_normals: true, outline_width: 1.0}

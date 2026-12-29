@@ -1,0 +1,448 @@
+diff --git a/Dev/Cpp/src/EffekseerEmitter3D.cpp b/Dev/Cpp/src/EffekseerEmitter3D.cpp
+index 3bdcbea..2545cea 100644
+--- a/Dev/Cpp/src/EffekseerEmitter3D.cpp
++++ b/Dev/Cpp/src/EffekseerEmitter3D.cpp
+@@ -22,6 +22,12 @@ void EffekseerEmitter3D::_bind_methods()
+ 	GDBIND_METHOD(EffekseerEmitter3D, set_dynamic_input, "input_index", "value");
+ 	GDBIND_METHOD(EffekseerEmitter3D, send_trigger, "trigger_index");
+ 	GDBIND_METHOD(EffekseerEmitter3D, set_editor_mode);
++	GDBIND_METHOD(EffekseerEmitter3D, advance, "frames");
++	GDBIND_METHOD(EffekseerEmitter3D, seek, "frame");
++	GDBIND_METHOD(EffekseerEmitter3D, get_frame);
++	GDBIND_PROPERTY_SET_IS(EffekseerEmitter3D, manual_update, Variant::BOOL);
++	GDBIND_PROPERTY_SET_GET(EffekseerEmitter3D, random_seed, Variant::INT);
++	GDBIND_PROPERTY_SET_GET(EffekseerEmitter3D, recolor, Variant::PACKED_VECTOR3_ARRAY);
+ 
+ 	GDBIND_PROPERTY_SET_GET(EffekseerEmitter3D, effect, Variant::OBJECT);
+ 	GDBIND_PROPERTY_SET_IS(EffekseerEmitter3D, autoplay, Variant::BOOL);
+@@ -132,8 +138,64 @@ void EffekseerEmitter3D::_remove_handle(Effekseer::Handle handle)
+ 	}
+ }
+ 
++void EffekseerEmitter3D::_hold_for_manual(Effekseer::Handle handle)
++{
++	// the system's per-frame Update() moves every effect by the frame clock; at speed 0 it moves
++	// this one by nothing, and advance() / seek() run it at its real speed for exactly the frames asked
++	auto manager = EffekseerSystem::get_singleton_manager();
++	if (manager != nullptr) {
++		manager->SetSpeed(handle, 0.0f);
++	}
++}
++
++void EffekseerEmitter3D::set_manual_update(bool manual)
++{
++	m_manual_update = manual;
++	auto manager = EffekseerSystem::get_singleton_manager();
++	if (manager == nullptr) return;
++	for (int i = 0; i < m_handles.size(); i++) {
++		manager->SetSpeed(m_handles[i], manual ? 0.0f : m_speed);
++	}
++}
++
++void EffekseerEmitter3D::advance(float frames)
++{
++	auto manager = EffekseerSystem::get_singleton_manager();
++	if (manager == nullptr || !m_manual_update || frames <= 0.0f) return;
++	manager->BeginUpdate();
++	for (int i = 0; i < m_handles.size(); i++) {
++		Effekseer::Handle h = m_handles[i];
++		manager->SetSpeed(h, m_speed);
++		manager->UpdateHandle(h, frames);
++		manager->SetSpeed(h, 0.0f);
++	}
++	manager->EndUpdate();
++	m_frame += frames;
++}
++
++void EffekseerEmitter3D::seek(float frame)
++{
++	auto manager = EffekseerSystem::get_singleton_manager();
++	if (manager == nullptr || !m_manual_update) return;
++	// back in time: start over from a fresh play (same seed). Then step forward exactly as advance()
++	// does, one frame per update: stepping and seeking then run the same calls and land on the same
++	// frame (Effekseer's own move-to-frame batches frames into one update, and some effects' child
++	// emitters come out differently from a stepped run when it does)
++	if (frame < m_frame || m_handles.is_empty()) {
++		stop();
++		play();
++	}
++	while (m_frame + 1.0f <= frame + 1e-4f) {
++		advance(1.0f);
++	}
++	if (frame - m_frame > 1e-4f) {
++		advance(frame - m_frame);
++	}
++}
++
+ void EffekseerEmitter3D::play()
+ {
++	m_frame = 0.0f;
+ 	auto manager = EffekseerSystem::get_singleton_manager();
+ 	if (manager == nullptr) return;
+ 
+@@ -145,6 +207,9 @@ void EffekseerEmitter3D::play()
+ 			manager->SetLayer(handle, m_editor_mode ? EffekseerSystem::LAYER_EDITOR_3D : m_layer);
+ 			manager->SetMatrix(handle, EffekseerGodot::ToEfkMatrix43(get_global_transform()));
+ 			manager->SetUserData(handle, this);
++			if (m_random_seed >= 0) {
++				manager->SetRandomSeed(handle, m_random_seed);
++			}
+ 			manager->SetRemovingCallback(handle, [](Effekseer::Manager* manager, Effekseer::Handle handle, bool isRemovingManager){
+ 				if (!isRemovingManager) {
+ 					EffekseerEmitter3D* emitter = static_cast<EffekseerEmitter3D*>(manager->GetUserData(handle));
+@@ -163,6 +228,9 @@ void EffekseerEmitter3D::play()
+ 			if (m_speed != 1.0f) {
+ 				manager->SetSpeed(handle, m_speed);
+ 			}
++			if (m_manual_update) {
++				_hold_for_manual(handle);
++			}
+ 			if (m_color != Effekseer::Color(255, 255, 255, 255)) {
+ 				manager->SetAllColor(handle, m_color);
+ 			}
+@@ -219,7 +287,7 @@ void EffekseerEmitter3D::set_speed(float speed)
+ 	m_speed = speed;
+ 
+ 	auto manager = EffekseerSystem::get_singleton_manager();
+-	if (manager == nullptr) return;
++	if (manager == nullptr || m_manual_update) return;     // manual: applied inside advance() / seek()
+ 
+ 	for (int i = 0; i < m_handles.size(); i++) {
+ 		manager->SetSpeed(m_handles[i], speed);
+diff --git a/Dev/Cpp/src/EffekseerEmitter3D.h b/Dev/Cpp/src/EffekseerEmitter3D.h
+index 1926fd5..7dc6d49 100644
+--- a/Dev/Cpp/src/EffekseerEmitter3D.h
++++ b/Dev/Cpp/src/EffekseerEmitter3D.h
+@@ -83,7 +83,34 @@ public:
+ 
+ 	RID get_scenario() const { return m_scenario; }
+ 
++	// Manual update (deterministic hosts): the emitter's effects stop following the engine's frame
++	// clock and move only when advance() / seek() are called, in frames of 1/60 s.
++	void set_manual_update(bool manual);
++
++	bool is_manual_update() const { return m_manual_update; }
++
++	void advance(float frames);
++
++	void seek(float frame);
++
++	float get_frame() const { return m_frame; }
++
++	// The random seed each play() starts from (-1: Effekseer's own random seed), so a deterministic
++	// host gets the same particles every time it plays, steps or seeks the effect.
++	void set_random_seed(int seed) { m_random_seed = seed; }
++
++	int get_random_seed() const { return m_random_seed; }
++
++	// The effect in other colours: ten entries, colours 0..1 as in the editor (above 1 is brighter). Four from cool to hot for the
++	// layers that add light, four for the layers that cover, one tint for greys, and
++	// in x of the last how much of the soft added light to keep. Any other count: the effect's own colours.
++	void set_recolor(PackedVector3Array colors) { m_recolor = colors; }
++
++	PackedVector3Array get_recolor() const { return m_recolor; }
++
+ private:
++	void _hold_for_manual(Effekseer::Handle handle);
++
+ 	Ref<EffekseerEffect> m_effect;
+ 	int32_t m_layer = -1;
+ 	bool m_autoplay = true;
+@@ -96,6 +123,10 @@ private:
+ 	int m_base_render_priority = 0;
+ 	bool m_editor_mode = false;
+ 	RID m_scenario;
++	bool m_manual_update = false;
++	float m_frame = 0.0f;
++	int m_random_seed = -1;
++	PackedVector3Array m_recolor;
+ };
+ 
+ }
+diff --git a/Dev/Cpp/src/EffekseerSystem.cpp b/Dev/Cpp/src/EffekseerSystem.cpp
+index bb36dd1..395f395 100644
+--- a/Dev/Cpp/src/EffekseerSystem.cpp
++++ b/Dev/Cpp/src/EffekseerSystem.cpp
+@@ -46,6 +46,10 @@ void EffekseerSystem::_bind_methods()
+ 	GDBIND_METHOD(EffekseerSystem, get_total_draw_vertex_count);
+ 	GDBIND_METHOD(EffekseerSystem, set_editor3d_camera_transform, "transform");
+ 	GDBIND_METHOD(EffekseerSystem, set_editor2d_camera_transform, "transform");
++	GDBIND_METHOD(EffekseerSystem, set_manual_time, "manual");
++	GDBIND_METHOD(EffekseerSystem, is_manual_time);
++	GDBIND_METHOD(EffekseerSystem, set_time, "seconds");
++	GDBIND_METHOD(EffekseerSystem, get_time);
+ }
+ 
+ EffekseerSystem::EffekseerSystem()
+@@ -198,7 +202,13 @@ void EffekseerSystem::_update_pre_draw()
+ 		m_manager->Update(advance);
+ 		m_manager->Compute();
+ 	}
+-	m_renderer->SetTime(m_renderer->GetTime() + (float)delta);
++	// the shader clock (scrolling / distorting materials): the engine's frame time, or under manual
++	// time whatever the host last set, so a deterministic host renders the same frame for the same tick
++	if (m_manual_time) {
++		m_renderer->SetTime(m_time);
++	} else {
++		m_renderer->SetTime(m_renderer->GetTime() + (float)delta);
++	}
+ 
+ 	// Shader loading process
+ 	_process_shader_loader();
+diff --git a/Dev/Cpp/src/EffekseerSystem.h b/Dev/Cpp/src/EffekseerSystem.h
+index 57eecdd..49cd604 100644
+--- a/Dev/Cpp/src/EffekseerSystem.h
++++ b/Dev/Cpp/src/EffekseerSystem.h
+@@ -38,6 +38,14 @@ public:
+ 
+ 	static EffekseerSystem* get_singleton() { return s_singleton; }
+ 
++	void set_manual_time(bool manual) { m_manual_time = manual; }
++
++	bool is_manual_time() const { return m_manual_time; }
++
++	void set_time(float seconds) { m_time = seconds; }
++
++	float get_time() const { return m_time; }
++
+ 	static Effekseer::ManagerRef get_singleton_manager() { return s_singleton ? s_singleton->get_manager() : nullptr; }
+ 
+ 	EffekseerSystem();
+@@ -110,6 +118,8 @@ private:
+ 
+ 	Effekseer::ManagerRef m_manager;
+ 	EffekseerGodot::RendererRef m_renderer;
++	bool m_manual_time = false;
++	float m_time = 0.0f;
+ 	Node* m_internal_node = nullptr;
+ 
+ 	struct RenderLayer {
+diff --git a/Dev/Cpp/src/RendererGodot/EffekseerGodot.Renderer.cpp b/Dev/Cpp/src/RendererGodot/EffekseerGodot.Renderer.cpp
+index 2b643c9..2ed5558 100644
+--- a/Dev/Cpp/src/RendererGodot/EffekseerGodot.Renderer.cpp
++++ b/Dev/Cpp/src/RendererGodot/EffekseerGodot.Renderer.cpp
+@@ -414,6 +414,20 @@ void Renderer::SetLayout(Shader* shader)
+ //----------------------------------------------------------------------------------
+ //
+ //----------------------------------------------------------------------------------
++// Materials are pooled between emitters, so an emitter without a recolor has to switch it off again.
++static void ApplyRecolor(godot::RenderingServer* rs, godot::RID material, const godot::PackedVector3Array& colors)
++{
++	const bool on = colors.size() == 10;
++	rs->material_set_param(material, "RecolorMode", on ? 1 : 0);
++	if (on)
++	{
++		rs->material_set_param(material, "RecolorLight", colors.slice(0, 4));
++		rs->material_set_param(material, "RecolorCover", colors.slice(4, 8));
++		rs->material_set_param(material, "RecolorGrey", colors[8]);
++		rs->material_set_param(material, "RecolorGlow", colors[9].x);
++	}
++}
++
+ void Renderer::DrawSprites(int32_t spriteCount, int32_t vertexOffset)
+ {
+ 	assert(m_currentShader != nullptr);
+@@ -449,6 +463,7 @@ void Renderer::DrawSprites(int32_t spriteCount, int32_t vertexOffset)
+ 		ApplyParametersToMaterial(command.GetMaterial(), renderingHandle->GetShader3D(), m_currentShader->GetParamDecls3D());
+ 
+ 		rs->material_set_param(command.GetMaterial(), "LinearColorMode", m_linearColorMode);
++		ApplyRecolor(rs, command.GetMaterial(), emitter->get_recolor());
+ 
+ 		m_renderCount3D++;
+ 		impl->drawcallCount++;
+@@ -538,6 +553,7 @@ void Renderer::DrawPolygonInstanced(int32_t vertexCount, int32_t indexCount, int
+ 		ApplyParametersToMaterial(command.GetMaterial(), renderingHandle->GetShader3D(), m_currentShader->GetParamDecls3D());
+ 
+ 		rs->material_set_param(command.GetMaterial(), "LinearColorMode", m_linearColorMode);
++		ApplyRecolor(rs, command.GetMaterial(), emitter->get_recolor());
+ 
+ 		m_renderCount3D++;
+ 		impl->drawcallCount++;
+diff --git a/Dev/Cpp/src/RendererGodot/Shaders/BuiltinShader.cpp b/Dev/Cpp/src/RendererGodot/Shaders/BuiltinShader.cpp
+index 5251f41..ca9ca98 100644
+--- a/Dev/Cpp/src/RendererGodot/Shaders/BuiltinShader.cpp
++++ b/Dev/Cpp/src/RendererGodot/Shaders/BuiltinShader.cpp
+@@ -199,6 +199,20 @@ float SoftParticle(vec4 texel, float fragZ, vec4 params, vec4 reconstruct1, vec4
+ }
+ )";
+ 
++// Without the depth of what is behind: only the fade close to the camera is left.
++static const char uniform_SoftParticle_NoScene[] =
++R"(
++uniform vec4 SoftParticleParams;
++uniform vec4 SoftParticleReco;
++)";
++
++static const char fragment_SoftParticle_NoScene[] =
++R"(
++	float softZ = FRAGCOORD.z * SoftParticleReco.x + SoftParticleReco.y;
++	float softDepth = (softZ * PROJECTION_MATRIX[3][3] - PROJECTION_MATRIX[3][2]) / (PROJECTION_MATRIX[2][2] - softZ * PROJECTION_MATRIX[2][3]);
++	color.a *= clamp((-SoftParticleParams.z - softDepth) / SoftParticleParams.y, 0.0, 1.0);
++)";
++
+ static const char fragment_SoftParticle[] =
+ R"(
+ 	vec4 reconstruct2 = vec4(PROJECTION_MATRIX[2][2], PROJECTION_MATRIX[3][2], PROJECTION_MATRIX[2][3], PROJECTION_MATRIX[3][3]);
+@@ -456,12 +470,46 @@ R"(
+ 	}
+ )";
+ 
++// The effect in other colours (EffekseerEmitter3D.recolor). What a pixel's colour says is how hot it is: paler is hotter, a
++// pure hue is cool; the new colour is read off a ramp by that and keeps the old brightness. Layers that add light and layers
++// that cover have a ramp each, because a dark flame's black can only come from the covering ones. Greys are only tinted.
++static const char func_Recolor[] =
++R"(
++uniform int RecolorMode = 0;
++uniform vec3 RecolorLight[4];
++uniform vec3 RecolorCover[4];
++uniform vec3 RecolorGrey = vec3(1.0);
++uniform float RecolorGlow = 1.0;
++vec3 RecolorRamp(vec3 a, vec3 b, vec3 c, vec3 d, float t) {
++	return t < 0.333 ? mix(a, b, t * 3.0) : (t < 0.667 ? mix(b, c, t * 3.0 - 1.0) : mix(c, d, min(t * 3.0 - 2.0, 1.0)));
++}
++vec3 Recolor(vec3 c, bool cover) {
++	float top = max(c.r, max(c.g, c.b));
++	if (RecolorMode == 0 || top < 0.0001) return c;
++	float low = min(c.r, min(c.g, c.b));
++	float mid = c.r + c.g + c.b - top - low;
++	float heat = 0.75 * mid / top + 0.25 * low / top;
++	vec3 ramp = cover ? RecolorRamp(RecolorCover[0], RecolorCover[1], RecolorCover[2], RecolorCover[3], heat)
++		: RecolorRamp(RecolorLight[0], RecolorLight[1], RecolorLight[2], RecolorLight[3], heat);
++	vec3 grey = cover ? c * RecolorGrey : c * RecolorLight[3];
++	return mix(grey, ramp * top, smoothstep(0.10, 0.30, (top - low) / top));
++}
++// Added light: its soft, cooler part can be held back so that a dark body shows; what is hot (a slash, a spark's head) stays.
++vec3 RecolorAdded(vec3 c) {
++	if (RecolorMode == 0) return c;
++	float top = max(max(c.r, max(c.g, c.b)), 0.0001);
++	float low = min(c.r, min(c.g, c.b));
++	float heat = (0.75 * (c.r + c.g + c.b - top - low) + 0.25 * low) / top;
++	return Recolor(c, false) * mix(RecolorGlow, 1.0, smoothstep(0.55, 0.85, heat));
++}
++)";
++
+ static const char fragment_EdgeColor[] =
+ R"(
+ 	if (color.a <= max(0.0, v_fbRateAlphaThr.y)) {
+ 		discard;
+ 	}
+-	color.rgb = mix(EdgeColor.rgb * EdgeParam.y, color.rgb, ceil((color.a - v_fbRateAlphaThr.y) - EdgeParam.x));
++	color.rgb = mix(Recolor(EdgeColor.rgb * EdgeParam.y, false), color.rgb, ceil((color.a - v_fbRateAlphaThr.y) - EdgeParam.x));
+ )";
+ 
+ void GeneratePredefined(std::string& code, BuiltinShader::Settings settings)
+@@ -496,6 +544,7 @@ void GeneratePredefined(std::string& code, BuiltinShader::Settings settings)
+ 	}
+ 
+ 	code += src_common_to_linear;
++	code += func_Recolor;
+ 
+ 	if (settings.IsUsingAdvanced()) {
+ 		AppendFormat(code, uniform_Advanced,
+@@ -521,8 +570,13 @@ void GeneratePredefined(std::string& code, BuiltinShader::Settings settings)
+ 	}
+ 
+ 	if (settings.IsUsingSoftParticle()) {
+-		code += uniform_SoftParticle;
+-		code += func_SoftParticle;
++		if (CanReadScene()) {
++			code += uniform_SoftParticle;
++			code += func_SoftParticle;
++		}
++		else {
++			code += uniform_SoftParticle_NoScene;
++		}
+ 	}
+ 
+ 	if (settings.IsModel()) {
+@@ -646,6 +700,8 @@ void GenerateFragmentCode(std::string& code, BuiltinShader::Settings settings)
+ 		}
+ 
+ 		code += fragment_EmissiveScale;
++		// 2 is additive blending: everything else covers what is behind it
++		code += settings.renderSettings.blendType == 2 ? "\tcolor.rgb = RecolorAdded(color.rgb);\n" : "\tcolor.rgb = Recolor(color.rgb, true);\n";
+ 	}
+ 
+ 	if (settings.IsUsingAdvanced()) {
+@@ -653,7 +709,7 @@ void GenerateFragmentCode(std::string& code, BuiltinShader::Settings settings)
+ 	}
+ 
+ 	if (settings.IsUsingSoftParticle()) {
+-		code += fragment_SoftParticle;
++		code += CanReadScene() ? fragment_SoftParticle : fragment_SoftParticle_NoScene;
+ 	}
+ 
+ 	if (settings.IsNode3D()) {
+@@ -829,6 +885,14 @@ godot::RID BuiltinShader::GenerateShader(Settings settings)
+ 
+ 	std::string code;
+ 
++	// A distortion is nothing but the picture behind it, moved: without that picture there is nothing to draw.
++	if (settings.shaderType == BuiltinShaderType::Distortion && !CanReadScene()) {
++		if (settings.IsNode3D()) {
++			return AddCode(settings.value, "shader_type spatial;\nrender_mode unshaded, depth_draw_never;\nvoid vertex() { VERTEX = vec3(0.0); }\nvoid fragment() { discard; }\n");
++		}
++		return AddCode(settings.value, "shader_type canvas_item;\nvoid fragment() { discard; }\n");
++	}
++
+ 	bool unshaded = settings.shaderType != BuiltinShaderType::Lighting;
+ 
+ 	GenerateHeader(code, settings.nodeType, settings.renderSettings, unshaded);
+diff --git a/Dev/Cpp/src/RendererGodot/Shaders/MaterialShader.cpp b/Dev/Cpp/src/RendererGodot/Shaders/MaterialShader.cpp
+index 5edd8da..f2e6969 100644
+--- a/Dev/Cpp/src/RendererGodot/Shaders/MaterialShader.cpp
++++ b/Dev/Cpp/src/RendererGodot/Shaders/MaterialShader.cpp
+@@ -525,6 +525,8 @@ void GenerateShaderCode(std::string& code, const Effekseer::MaterialFile& materi
+ 	if (nodeType == NodeType::Node3D) {
+ 		if (Contains(baseCode, "CalcDepthFade(")) {
+ 			code += src_common_calcdepthfade;
++			// the fade itself is always 1.0 here; asking for the depth picture is what does the harm
++			if (!CanReadScene()) Replace(code, "hint_depth_texture", "hint_default_white");
+ 		}
+ 	}
+ 
+diff --git a/Dev/Cpp/src/RendererGodot/Shaders/ShaderBase.cpp b/Dev/Cpp/src/RendererGodot/Shaders/ShaderBase.cpp
+index 4551a8f..f0d2f3a 100644
+--- a/Dev/Cpp/src/RendererGodot/Shaders/ShaderBase.cpp
++++ b/Dev/Cpp/src/RendererGodot/Shaders/ShaderBase.cpp
+@@ -34,6 +34,12 @@ static const char* GodotShading[] = {
+ 	"render_mode unshaded;\n",
+ };
+ 
++bool CanReadScene()
++{
++	static const bool can = godot::RenderingServer::get_singleton()->get_current_rendering_method() != "gl_compatibility";
++	return can;
++}
++
+ void Shader::GenerateHeader(std::string& code, NodeType nodeType, RenderSettings renderSettings, bool unshaded)
+ {
+ 	code += GodotShaderType[static_cast<size_t>(nodeType)];
+diff --git a/Dev/Cpp/src/RendererGodot/Shaders/ShaderBase.h b/Dev/Cpp/src/RendererGodot/Shaders/ShaderBase.h
+index 649b76f..d728b0c 100644
+--- a/Dev/Cpp/src/RendererGodot/Shaders/ShaderBase.h
++++ b/Dev/Cpp/src/RendererGodot/Shaders/ShaderBase.h
+@@ -51,6 +51,11 @@ struct ParamDecl
+ 	uint16_t offset;
+ };
+ 
++// Whether effects may read the picture drawn so far, its colour or its depth. On OpenGL they may not: many phones
++// lose the depth of an edge-smoothed picture the moment it is copied for a shader, and everything drawn after it
++// (floor, bodies) goes missing; and the copied colours come out too bright.
++bool CanReadScene();
++
+ class Shader : public ::EffekseerRenderer::ShaderBase
+ {
+ public:
+diff --git a/Dev/Effekseer/Dev/Cpp/Effekseer/Effekseer/Effekseer.Manager.cpp b/Dev/Effekseer/Dev/Cpp/Effekseer/Effekseer/Effekseer.Manager.cpp
+index 8e51be6..3acb303 100644
+--- a/Dev/Effekseer/Dev/Cpp/Effekseer/Effekseer/Effekseer.Manager.cpp
++++ b/Dev/Effekseer/Dev/Cpp/Effekseer/Effekseer/Effekseer.Manager.cpp
+@@ -1484,6 +1484,7 @@ void ManagerImplemented::SetRandomSeed(Handle handle, int32_t seed)
+ 		auto& drawSet = drawSets_[handle];
+ 		auto pGlobal = drawSet.GlobalPointer;
+ 		pGlobal->GetRandObject().SetSeed(seed);
++		drawSet.RandomSeed = seed;   // a restart (UpdateHandleToMoveToFrame back in time) reuses this seed
+ 	}
+ }
+ 

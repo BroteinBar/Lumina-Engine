@@ -1,0 +1,27 @@
+diff --git a/drivers/gles3/storage/render_scene_buffers_gles3.cpp b/drivers/gles3/storage/render_scene_buffers_gles3.cpp
+index 9119c7a..c9c794d 100644
+--- a/drivers/gles3/storage/render_scene_buffers_gles3.cpp
++++ b/drivers/gles3/storage/render_scene_buffers_gles3.cpp
+@@ -210,9 +210,12 @@ void RenderSceneBuffersGLES3::_check_render_buffers() {
+ 
+ 	if (!use_internal_buffer && internal3d.color != 0) {
+ 		_clear_intermediate_buffers();
++		// With render to texture MSAA, our MSAA FBO renders straight into the textures we just freed, so it can't outlive them.
++		_clear_msaa3d_buffers();
+ 	}
+ 
+-	if ((!use_internal_buffer || internal3d.color != 0) && (msaa3d.mode == RS::VIEWPORT_MSAA_DISABLED || msaa3d.color != 0)) {
++	// Check the FBO, not the color buffer: with render to texture MSAA the driver owns the samples and we never have a color buffer.
++	if ((!use_internal_buffer || internal3d.color != 0) && (msaa3d.mode == RS::VIEWPORT_MSAA_DISABLED || msaa3d.fbo != 0)) {
+ 		// already setup!
+ 		return;
+ 	}
+@@ -282,7 +285,7 @@ void RenderSceneBuffersGLES3::_check_render_buffers() {
+ 		glBindFramebuffer(GL_FRAMEBUFFER, GLES3::TextureStorage::system_fbo);
+ 	}
+ 
+-	if (msaa3d.mode != RS::VIEWPORT_MSAA_DISABLED && msaa3d.color == 0) {
++	if (msaa3d.mode != RS::VIEWPORT_MSAA_DISABLED && msaa3d.fbo == 0) {
+ 		// Setup MSAA.
+ 		const GLsizei samples[] = { 1, 2, 4, 8 };
+ 		msaa3d.samples = samples[msaa3d.mode];

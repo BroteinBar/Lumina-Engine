@@ -1,0 +1,32 @@
+version: 2
+id: lumina_recurve_bow
+display_name: Recurve Bow
+archetype: bow
+# Original Lumina sample prop (lumina_compiler.sample_props, CC0). The bow is held in the LEFT hand
+# (`primary_hand: left`) and its string is a part: a `string` runs from the top limb tip through the
+# nock to the bottom tip (not modelled — drawn live by the runtime), and the weapon track's `draw`
+# (0..1) pulls the nock back by up to `draw_length` metres with the drawing hand on it.
+source: ../../raw/weapons/lumina_recurve_bow.glb
+output: ../compiled/weapons/lumina_recurve_bow
+finger_preset: bow_grip
+default_grip_mode: one_handed
+primary_hand: left
+sockets:
+  primary_grip:            # the riser, where the bow hand closes
+    pos: [0.14, 0.0, 0.0]
+    rot_deg: [0.0, 0.0, 0.0]
+  blade_base:              # the limb tips double as the "blade" for trails
+    pos: [0.05, -0.62, 0.0]
+  blade_tip:
+    pos: [0.05, 0.62, 0.0]
+parts:
+  - name: string
+    role: string
+    top: [0.05, 0.62, 0.0]
+    bottom: [0.05, -0.62, 0.0]
+    nock: [0.05, 0.0, 0.0]
+    draw_length: 0.55
+    drawn_by: right
+trail:
+  color: [0.9, 0.85, 0.6, 1.0]
+  width: 0.08

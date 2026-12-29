@@ -1,0 +1,15 @@
+# A swirling aura around the target (Effekseer "Aura01", CC0, Effekseer 1.6 samples).
+version: 1
+id: aura_buff
+description: Swirling aura on the target (Effekseer).
+params:
+  color: {type: color, default: [1.0, 1.0, 1.0, 1.0]}
+  scale: {type: number, default: 0.3}
+layers:
+  - at: 0
+    type: effekseer
+    effect: res://samples/fx/effekseer/00_Version16/Aura01.efkefc
+    at_anchor: "@target.root"
+    scale: "$scale"
+    color: "$color"
+    duration: 90

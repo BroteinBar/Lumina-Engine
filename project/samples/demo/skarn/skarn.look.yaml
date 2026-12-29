@@ -1,0 +1,14 @@
+# Skarn fights with earth and stone. Effects: fx_recipes/VFX_Stone_*.py
+version: 1
+kick:
+- {type: vfx_burst, name: skarn_kick, style: dust, scale: 0.45, duration: 26}
+roar:
+- {effect: "res://samples/fx/effekseer/stone/VFX_Stone_Roar.efkefc"}
+slam:
+- {effect: "res://samples/fx/effekseer/stone/VFX_Stone_Slam.efkefc"}
+claw:
+- {effect: "res://samples/fx/effekseer/stone/VFX_Stone_Claw.efkefc"}
+bite:
+- {effect: "res://samples/fx/effekseer/stone/VFX_Stone_Bite.efkefc"}
+whip:
+- {effect: "res://samples/fx/effekseer/stone/VFX_Stone_Whip.efkefc"}

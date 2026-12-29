@@ -1,0 +1,11 @@
+# lumina-compile pack-hero hero.pack.yaml --out odalys.zip
+version: 1
+id: odalys
+name: Odalys
+pack: 1
+license: ../LICENSE.md
+character: hero
+style: light_quick
+idle: {move: odalys_idle, after_action: true}
+skills:
+  noonbell: {play: noonbell.yaml, motions: attack/motions}

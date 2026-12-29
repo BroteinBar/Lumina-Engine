@@ -1,0 +1,70 @@
+# A two-handed overhead cleave: the blade is raised, held, and brought down through the target in a
+# few frames. Swing angles are in the swing plane (0 = forward at shoulder height, 90 = straight up,
+# negative = below); `swing` places the hands and `cock` is how far the blade's own angle runs ahead
+# of (+) or behind the hands. Body and torso values are full commitment: a heavy fighter drops,
+# twists and steps in behind the blade, a light one moves the blade with arms and wrist.
+id: blade_overhead_cleave
+kind: attack
+reference: heavy_slash                # reference measurements to check the body mechanics against
+striker: weapon
+params:
+  plane_tilt: {range: [72, 88], by: -flourish}
+  plane_yaw: [-8, 8]
+  target_distance: 1.75
+  strike_direction: -1
+  stance_depth: [0.4, 0.5]
+  steps: {lead: [0.4, 0.0], rear: [0.18, 0.0]}    # a committed lunge drags the rear foot in behind it
+  step_lift: 0.1
+  foot_pivot: 0.4
+initial: {swing: 35, extend: 0.5, cock: 20, crouch: 0.05, coil: -5}
+contact: {phase: strike, at: 0.5}
+phases:
+  - name: windup
+    duration: [0.28, 0.6]
+    ease: in_out
+    commit: {swing: [0.55, 1.0], cock: [1.25, 1.0]}   # light: a short raise and more wrist
+    keys:
+      swing: [100, 116]
+      extend: [0.45, 0.6]
+      cock: [40, 60]
+      coil: [-50, -60]
+      yaw: [-18, -22]
+      lean: [-6, -10]
+      crouch: 0.08
+      lunge: -0.06
+  - name: hold
+    duration: {range: [0.02, 0.14], by: weight}
+    ease: hold
+  - name: strike
+    duration: [0.05, 0.1]
+    ease: snap
+    keys:
+      swing: [-28, -38]
+      extend: [0.88, 1.0]
+      cock: {range: [-8, 8], by: -precision}
+      coil: [32, 40]
+      yaw: [13, 17]
+      lean: [26, 32]
+      crouch: [0.17, 0.2]
+      lunge: [0.38, 0.44]
+      step_lead: 1
+      step_rear: 1
+  - name: follow
+    duration: [0.1, 0.22]
+    ease: out
+    commit: {swing: [0.75, 1.0]}
+    keys:
+      swing: {range: [-55, -75], by: flourish}
+      cock: {range: [-12, -28], by: flourish}
+      lean: [30, 36]
+  - name: recover
+    duration: [0.25, 0.45]
+    ease: in_out
+    keys:
+      swing: 35
+      extend: 0.5
+      cock: 20
+      coil: -5
+      yaw: 0
+      lean: 0
+      crouch: 0.05

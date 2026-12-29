@@ -1,0 +1,4 @@
+# Sample part library. Compiled attachment and weapon bundles live with the other samples; the
+# matcher scans them from here too.
+attachments_dirs: [../attachments]
+weapons_dirs: [../compiled/weapons]

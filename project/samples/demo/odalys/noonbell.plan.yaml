@@ -1,0 +1,16 @@
+# What the seven beats of `noonbell.attack.yaml` are for. One light from the first tick to the last; every beat starts from the hips.
+version: 1
+id: odalys_noonbell
+name: Noonbell
+intent: Odalys gathers a small sun out of the ground with her whole body, rises with it, leads it once around herself and throws it over the target. It hangs there like noon until her arm comes down, and then it rings.
+only_him: The sun echoes the brass disc on her hat. Her robe and hair arrive after her hands.
+studied: {skill: Crosswind, teaches: Give the release a distinct anticipation and a quiet recovery.}
+hand: right
+beats:
+  - {name: gather, kind: load, seconds: 0.6, sees: "She sinks and turns away; a spark grows between her hands.", push: rear foot, weight: [0.5, 0.35], chest: [0, -25], blade: [low right, low front], movement: {said: "She winds up low past her right hip."}, camera: waist up from her side, effects: [a growing sun]}
+  - {name: lift, kind: load, seconds: 0.75, sees: "She rises with both arms and the full light stands over her.", push: front foot, weight: [0.35, 0.5], chest: [-25, 0], blade: [low front, high front], movement: {said: "She stretches up tall, both arms high."}, camera: sinks and looks up, effects: [one ring as the sun is whole]}
+  - {name: round, kind: load, seconds: 0.85, sees: "The sun goes once around her on her right hand.", push: rear foot, weight: [0.5, 0.5], chest: [0, 0], blade: [high front, high right], movement: {said: "She turns once on the spot."}, camera: low and wide with the target in front, effects: none}
+  - {name: toll, kind: blow, seconds: 0.35, sees: "She lunges and throws the light up over the target.", push: rear foot, weight: [0.4, 0.75], chest: [0, 10], blade: [high right, high front], movement: {said: "She lunges and throws her right arm up and forward."}, camera: goes back with the light, effects: [the sun in flight]}
+  - {name: linger, kind: hold, seconds: 0.6, sees: "It hangs there. The circle marks the ground.", push: front foot, weight: [0.75, 0.75], chest: [10, 10], blade: [high front, high front], movement: {said: "She holds the lunge with her arm out."}, camera: rises a little, effects: [the circle]}
+  - {name: ring, kind: blow, seconds: 0.2, sees: "Her arm comes down and the light falls.", push: front foot, weight: [0.75, 0.6], chest: [10, 0], blade: [high front, low front], movement: {said: "Her right arm comes down."}, camera: shakes once, effects: [shaft of light, flare, ground ring], hits: 1}
+  - {name: home, kind: exit, seconds: 1.3, sees: "She steps back and stands; the sun shrinks to nothing.", push: front foot, weight: [0.6, 0.5], chest: [0, 0], blade: [low front, low right], movement: {said: "She steps back and lowers both hands."}, camera: back to the battle view, effects: none, because: The robe and the hair settle.}

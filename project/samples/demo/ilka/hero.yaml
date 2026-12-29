@@ -1,0 +1,53 @@
+version: 1
+id: ilka
+display_name: Ilka
+base_body: ../../raw/vroid/Sendagaya_Shino.vrm
+license: CC0
+proportions:
+  height_m: 1.7
+  shoulder_scale: 0.9867
+  chest_scale: 1.0276
+  waist_scale: 0.9457
+  hip_scale: 1.0048
+  upper_arm_thickness_scale: 1.2359
+  lower_arm_thickness_scale: 1.1117
+  upper_leg_thickness_scale: 1.1069
+  lower_leg_thickness_scale: 1.1751
+  leg_length_scale: 1.0096
+  arm_length_scale: 1.0594
+  head_scale: 0.9378
+  bust_volume_scale: 0.75
+  seat_scale: 0.7
+  deltoid_scale: 1.1179
+  hand_scale: 1.0447
+material_profiles:
+- match: (?i)brow|lash|eyeline
+  profile: eyebrow_lash
+- match: (?i)eye(?!brow|lash|line)|iris|highlight
+  profile: eye
+- match: (?i)face|skin_face
+  profile: face
+- match: (?i)hair.*front|bang|fringe
+  profile: hair_front
+- match: (?i)hair
+  profile: hair
+- match: (?i)body|skin
+  profile: skin
+- match: (?i)cloth|dress|shirt|skirt|uniform|shoe|boot|tops|bottoms
+  profile: cloth
+bake:
+  face_sdf: true
+  inner_ink: true
+  smooth_normals: true
+  outline_width: 1.0
+  face_sides: true
+hide_materials: (?i)tops|bottoms|shoes|accessory|hair
+face_portrait:
+  image: portrait/portrait.png
+  landmarks: bare/face_portrait.json
+drawn_garments:
+- outfit/outfit.glb
+skin_shade: skin/skin_shade.png
+attachments:
+- slot: hair
+  bundle: hair_spikes/hair_bundle

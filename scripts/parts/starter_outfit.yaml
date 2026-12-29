@@ -1,0 +1,6 @@
+# Fitting blocks for a T-pose humanoid. Remove entries to export individual parts.
+trousers: {fit: 0.85, ease: 1.08, cuff: 0.22, color: '#896c54'}
+shirt: {fit: 0.9, ease: 1.0, color: '#437a6b'}
+sleeves: {fit: 0.9, length: 0.72, color: '#437a6b'}
+belt: {fit: 0.9, color: '#583722'}
+boots: {color: '#593f31'}

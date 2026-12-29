@@ -1,0 +1,211 @@
+# Lumina choreography: Ultimate S3 (2H greatsword)
+# charge -> 3D face close-up cut-in -> orbital camera sweep -> dash -> 2-frame B&W impact frame
+# -> massive finisher slash + shockwave -> smooth return to 2.5D side-view neutral.
+# See SCHEMA.md for field reference. Ticks are 60Hz integers; pose bones are STICKY Euler degrees (YXZ).
+# In TWO_HANDED grip mode the off-hand (leftUpperArm/LowerArm/Hand) is solved by analytical IK onto the
+# weapon's secondary_grip every tick, so only the primary (right) arm + torso/legs are authored here.
+version: 1
+id: ultimate_s3_2h
+duration_ticks: 130
+default_pose_fps: 24
+caster: left_0
+target: right_0
+caster_weapon: anime_greatsword_2h
+tracks:
+  timing:
+    - {t: 0,   pose_fps: 12}
+    - {t: 12,  pose_fps: 12, hold_ticks: 6}
+    - {t: 24,  pose_fps: 15}
+    - {t: 50,  pose_fps: 12, hold_ticks: 10}
+    - {t: 62,  pose_fps: 24}
+    - {t: 66,  pose_fps: 60}
+    - {t: 72,  pose_fps: 24}
+    - {t: 74,  pose_fps: 24, hitstop_ticks: 10}
+    - {t: 84,  pose_fps: 15}
+    - {t: 100, pose_fps: 12}
+
+  pose:
+    # ---------------- caster ----------------
+    # Body motion: retargeted mocap (clips track); these keys are additive on top: the leaping dash
+    # forward (62-74), smear, and the 3/4 camera-open amount.
+    - {t: 0,   actor: caster, root: [0.0, 0.0, 0.0], open: 1.0}
+    - {t: 24,  actor: caster, ease: ease_out, open: 0.85}
+    - {t: 62,  actor: caster, ease: linear, root: [0.0, 0.05, 0.0], open: 0.6}
+    - {t: 66,  actor: caster, ease: ease_in, smear: 0.8, root: [0.3, 0.15, 0.0], open: 0.4}
+    - {t: 74,  actor: caster, ease: ease_in, smear: 1.0, root: [1.0, 0.0, 0.0], open: 0.25}
+    - {t: 84,  actor: caster, ease: linear, root: [1.0, 0.0, 0.0]}
+    - {t: 110, actor: caster, ease: ease_out, root: [1.0, 0.0, 0.0], open: 1.0}
+
+    # ---------------- target ----------------
+    - t: 0
+      actor: target
+      root: [0.0, 0.0, 0.0]
+      bones:
+        hips: [0, 0, 0]
+        spine: [4, 0, 0]
+        chest: [2, 0, 0]
+        head: [0, 0, 0]
+        rightUpperArm: [0, 20, 66]
+        rightLowerArm: [0, 40, 0]
+        leftUpperArm: [0, -20, 66]
+        leftLowerArm: [0, -40, 0]
+        leftUpperLeg: [-8, 0, -3]
+        leftLowerLeg: [14, 0, 0]
+        rightUpperLeg: [8, 0, 3]
+        rightLowerLeg: [12, 0, 0]
+    # guard up as the ultimate starts
+    - t: 30
+      actor: target
+      ease: ease_out
+      root: [0.0, -0.05, 0.0]
+      bones:
+        spine: [12, 0, 0]
+        chest: [6, 0, 0]
+        head: [-4, 0, 0]
+        rightUpperArm: [-60, 20, 40]
+        rightLowerArm: [0, 110, 0]
+        leftUpperArm: [-60, -20, 40]
+        leftLowerArm: [0, -110, 0]
+        leftLowerLeg: [35, 0, 0]
+        rightLowerLeg: [32, 0, 0]
+    - t: 66
+      actor: target
+      ease: linear
+      root: [0.0, -0.05, 0.0]
+    # blasted back by the finisher
+    - t: 74
+      actor: target
+      ease: step
+      root: [-0.1, 0.0, 0.0]
+      bones:
+        spine: [-26, 0, 0]
+        chest: [-18, 0, 0]
+        head: [24, 0, 0]
+        rightUpperArm: [-20, 40, 50]
+        leftUpperArm: [-20, -40, 50]
+    - t: 84
+      actor: target
+      ease: ease_out
+      root: [-0.6, 0.6, 0.0]
+    - t: 96
+      actor: target
+      ease: ease_in
+      root: [-2.4, 0.4, 0.0]
+      bones:
+        hips: [-30, 0, 0]
+        spine: [-10, 0, 0]
+        leftUpperLeg: [-40, 0, -3]
+        rightUpperLeg: [-20, 0, 3]
+    - t: 104
+      actor: target
+      ease: ease_in
+      root: [-2.8, -0.1, 0.0]
+    - t: 118
+      actor: target
+      ease: ease_out
+      root: [-2.8, -0.35, 0.0]
+      bones:
+        hips: [0, 0, 0]
+        spine: [30, 0, 0]
+        chest: [18, 0, 0]
+        head: [-14, 0, 0]
+        leftUpperLeg: [-70, 0, -3]
+        rightUpperLeg: [-70, 0, 3]
+        leftLowerLeg: [80, 0, 0]
+        rightLowerLeg: [80, 0, 0]
+        rightUpperArm: [0, 20, 70]
+        leftUpperArm: [0, -20, 70]
+        rightLowerArm: [0, 40, 0]
+        leftLowerArm: [0, -40, 0]
+
+  clips:
+    # A two-handed spin from the KayKit character animations (Kay Lousberg, CC0), time-remapped
+    # around the cut-in so the clip's impact frame lands on tick 74.
+    - {t: 0,  actor: caster, clip: sword_ready, duration: 12}
+    - {t: 12, actor: caster, clip: sword_finisher, duration: 72, from: 0.0, to: 0.735, blend_ticks: 6, speed_curve: [[0.0, 0.0], [0.53, 0.4], [0.69, 0.46], [0.806, 0.58], [0.861, 0.683], [0.99, 0.72], [1.0, 0.8]]}
+    - {t: 96, actor: caster, clip: sword_ready, duration: 20, blend_ticks: 14}
+
+  weapon:
+    - {t: 0,  actor: caster, grip_mode: two_handed, finger_preset: greatsword_grip, secondary_ik_weight: 1.0, blade_trail: false, blade_follow: forearm, blade_tilt_deg: 25}
+    - {t: 62, actor: caster, blade_trail: true}
+    - {t: 90, actor: caster, blade_trail: false}
+
+  face:
+    - {t: 0,  actor: caster, expression: neutral, look_at: target, blink: auto}
+    - {t: 12, actor: caster, expression: angry, weight: 0.6, blend_ticks: 6, look_at: target, blink: off}
+    - {t: 24, actor: caster, expression: angry, weight: 1.0, blend_ticks: 6, look_at: camera, blink: off}
+    - {t: 50, actor: caster, expression: angry, weight: 1.0, blend_ticks: 4, look_at: target, blink: off}
+    - {t: 100, actor: caster, expression: relaxed, weight: 0.7, blend_ticks: 14, look_at: target, blink: auto}
+    - {t: 0,  actor: target, expression: neutral, look_at: caster, blink: auto}
+    - {t: 30, actor: target, expression: surprised, weight: 0.6, blend_ticks: 6, look_at: caster, blink: auto}
+    - {t: 74, actor: target, expression: surprised, weight: 1.0, blend_ticks: 1, look_at: forward, blink: off}
+    - {t: 108, actor: target, expression: sad, weight: 0.8, blend_ticks: 12, look_at: caster, blink: auto}
+
+  camera:
+    - {t: 0,  space: neutral_25d, distance: 8.0, height: 1.15, fov: 22, z_flatten: 0.5, roll_deg: 0}
+    # begin 3D orbit: 2.5D side view -> low-angle hero orbit
+    - {t: 12, space: midpoint, orbit: {yaw_deg: 0, pitch_deg: 4, distance: 7.0, height: 1.1}, fov: 28, z_flatten: 0.2, blend_ticks: 12, ease: ease_in_out}
+    - {t: 24, space: midpoint, orbit: {yaw_deg: 38, pitch_deg: -8, distance: 5.2, height: 1.0}, fov: 36, z_flatten: 0.0, blend_ticks: 26, ease: ease_in_out}
+    - {t: 50, space: midpoint, orbit: {yaw_deg: -55, pitch_deg: 16, distance: 6.0, height: 1.4}, fov: 40, z_flatten: 0.0, blend_ticks: 14, ease: ease_in_out}
+    - {t: 66, space: midpoint, orbit: {yaw_deg: 10, pitch_deg: -4, distance: 4.4, height: 1.2}, fov: 26, z_flatten: 0.0, blend_ticks: 8, ease: ease_in}
+    # impact: hard cut, dutch tilt, heavy shake
+    - {t: 74, space: midpoint, orbit: {yaw_deg: 0, pitch_deg: 0, distance: 3.6, height: 1.2}, fov: 20, roll_deg: -8, cut: true, shake: {amp: 0.08, decay_ticks: 22, freq: 30}}
+    - {t: 78, orbit: {yaw_deg: 6, pitch_deg: 2, distance: 3.8, height: 1.25}, roll_deg: -6, blend_ticks: 12, ease: ease_out}
+    - {t: 90, space: midpoint, orbit: {yaw_deg: -22, pitch_deg: 10, distance: 7.0, height: 1.3}, fov: 28, roll_deg: 0, blend_ticks: 18, ease: ease_in_out}
+    # smooth return to 2.5D side-view neutral
+    - {t: 108, space: neutral_25d, distance: 8.0, height: 1.15, fov: 22, z_flatten: 0.5, roll_deg: 0, blend_ticks: 20, ease: ease_in_out}
+
+  lighting:
+    - {t: 0,  hero_light_yaw_deg: 35, backdrop_dim: 0.0}
+    - {t: 12, hero_light_yaw_deg: 25, backdrop_dim: 0.65, backdrop_tint: [0.12, 0.04, 0.2], blend_ticks: 10, ease: ease_out}
+    - {t: 50, hero_light_yaw_deg: 60, backdrop_dim: 0.8, backdrop_tint: [0.2, 0.02, 0.08], blend_ticks: 10, ease: ease_in_out}
+    - {t: 74, hero_light_yaw_deg: 15, backdrop_dim: 0.9, backdrop_tint: [0.0, 0.0, 0.0], blend_ticks: 1}
+    - {t: 90, hero_light_yaw_deg: 35, backdrop_dim: 0.0, blend_ticks: 24, ease: ease_in_out}
+
+  vfx:
+    - {t: 8,  type: letterbox, amount: 0.12, duration: 112, ease_in_ticks: 10, ease_out_ticks: 14}
+    - {t: 12, type: vfx_burst, name: charge_aura, at: caster.root, style: aura, color: [1.0, 0.25, 0.4, 1.0], scale: 1.5, duration: 50}
+    - {t: 24, type: speedlines, style: radial, color: [1.0, 1.0, 1.0, 0.85], intensity: 0.9, duration: 26}
+    - {t: 62, type: afterimage, actor: caster, interval: 2, duration: 12, color: [1.0, 0.45, 0.6, 1.0]}
+    - {t: 66, type: speedlines, style: linear, color: [1.0, 1.0, 1.0, 0.8], intensity: 0.8, direction_deg: 0, duration: 8}
+    - {t: 70, type: slash_arc, actor: caster, color: [1.0, 0.55, 0.65, 1.0], edge_color: [0.9, 0.12, 0.35, 1.0], ink_color: [0.22, 0.02, 0.1, 1.0], width: 0.48, duration: 12, dissolve_ticks: 14, intensity: 2.0}
+    - {t: 74, type: impact_frame, mode: bw_ink, duration: 2}
+    - {t: 74, type: hit_impact, at: target.chest, strength: 1.4, color: [1.0, 0.55, 0.65, 1.0], ink_color: [0.22, 0.02, 0.1, 1.0], duration: 14}
+    - {t: 76, type: flash, color: [1.0, 1.0, 1.0, 1.0], alpha: 0.5, duration: 3}
+    - {t: 76, type: speedlines, style: radial, color: [1.0, 0.85, 0.9, 0.9], intensity: 1.0, duration: 10}
+    - {t: 84, type: vfx_burst, name: debris_burst, at: target.root, style: dust_wave, scale: 1.6, duration: 30}
+
+  cutin:
+    - t: 24
+      duration: 26
+      actor: caster
+      style: slash_banner
+      anchor: left
+      skew_deg: -12
+      slide_in_ticks: 5
+      slide_out_ticks: 5
+      banner_color: [0.55, 0.04, 0.18, 0.92]
+      border_color: [1.0, 1.0, 1.0, 1.0]
+      title: "Crimson Moon Slash"
+      # name: defaults to the caster's display name
+      face_camera:
+        distance: 0.7
+        height_offset: 0.0
+        side_offset: 0.04
+        fov: 20
+        look_at: camera
+      speedlines: {style: radial, color: [1.0, 1.0, 1.0, 0.9], intensity: 0.9}
+
+  events:
+    - {t: 12,  type: sfx_cue, cue: charge_loop, actor: caster}
+    - {t: 24,  type: sfx_cue, cue: cutin_sting, actor: caster}
+    - {t: 24,  type: vfx_event, name: cutin_start, actor: caster}
+    - {t: 50,  type: vfx_event, name: cutin_end, actor: caster}
+    - {t: 62,  type: sfx_cue, cue: sword_raise, actor: caster}
+    - {t: 66,  type: sfx_cue, cue: dash_whoosh_heavy, actor: caster}
+    - {t: 74,  type: vfx_event, name: impact_frame, actor: caster}
+    - {t: 74,  type: hit_frame, id: ultimate_hit, source: caster, target: target, hit_index: 1, strength: 5.0, hitstop_ticks: 10, tags: [slash, finisher, ultimate, knockback]}
+    - {t: 74,  type: sfx_cue, cue: impact_ultimate, actor: target}
+    - {t: 76,  type: vfx_event, name: shockwave, actor: target}
+    - {t: 84,  type: sfx_cue, cue: debris_rumble, actor: target}
+    - {t: 118, type: sfx_cue, cue: outro_sting, actor: caster}

@@ -1,0 +1,35 @@
+version: 2
+id: lumina_whip_blade
+display_name: Whip Blade
+# A segmented blade on a chain: the extensibility test case. Everything that makes it a whip is
+# here as data — a skinned model (lumina_compiler.sample_props, CC0), a label the engine has no
+# defaults for, the grip it is held with, and a `chain` part that lets the blade trail and snap
+# behind the hand. No engine code knows what a whip is.
+archetype: whip_blade
+source: ../../raw/weapons/lumina_whip_blade.glb
+output: ../compiled/weapons/lumina_whip_blade
+default_grip_mode: one_handed
+fingers:                    # a firm one-handed grip on a thin handle
+  Thumb: [30, 38, 32]
+  Index: [70, 84, 60]
+  Middle: [82, 94, 66]
+  Ring: [86, 96, 66]
+  Little: [88, 96, 66]
+sockets:
+  primary_grip:
+    pos: [0.0, 0.0, 0.0]
+  blade_base:
+    pos: [0.0, 0.14, 0.0]
+  blade_tip:                # rides the chain's end bone, so trails and effects follow the tip
+    pos: [0.0, 0.0, 0.0]
+    bone: seg_tip
+parts:
+  - name: blade
+    role: chain
+    joints: [seg_00, seg_01, seg_02, seg_03, seg_04, seg_05, seg_06, seg_07, seg_08, seg_09, seg_tip]
+    stiffness: 2.6          # springy enough to straighten out along the lash, not droop
+    drag: 0.22
+    gravity_power: 0.05
+trail:
+  color: [0.75, 0.9, 1.0, 1.0]
+  width: 0.06

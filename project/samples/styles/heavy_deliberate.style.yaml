@@ -1,0 +1,8 @@
+# A heavy, deliberate fighter: long wind-ups and holds, big body involvement, little flourish.
+id: heavy_deliberate
+seed: 11
+lead_side: right
+stance: 0.8
+elbow_flare: 0.25
+lead_s: 0.06
+traits: {tempo: 0.2, weight: 0.9, flourish: 0.15, aggression: 0.7, precision: 0.6}

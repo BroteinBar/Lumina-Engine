@@ -1,0 +1,14 @@
+# A hexagon barrier dome over the target (Effekseer "Barrior01", CC0, Effekseer 1.6 samples).
+version: 1
+id: barrier_dome
+description: Hex barrier dome on the target (Effekseer).
+params:
+  scale: {type: number, default: 0.22}
+  duration: {type: number, default: 90}
+layers:
+  - at: 0
+    type: effekseer
+    effect: res://samples/fx/effekseer/00_Version16/Barrior01.efkefc
+    at_anchor: "@target.root"
+    scale: "$scale"
+    duration: "$duration"

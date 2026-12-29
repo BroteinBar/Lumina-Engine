@@ -1,0 +1,42 @@
+# Lumina choreography: a generated move in a 4v4 skill. left_1 dashes in to exactly the reach of
+# its cleave (approach gap: move), plays the fighter's own generated `blade_overhead_cleave` in its
+# style, and the hit, hitstop and target reaction land on the move's contact tick, wherever that
+# falls for the style (a heavy fighter's long wind-up puts it later than a light one's). The style
+# comes from the fighter (LuminaActor.style / the rig's `style`) or play_choreography's `styles`.
+version: 1
+id: move_cleave_4v4
+duration_ticks: 150
+default_pose_fps: 24
+caster: left_1
+target: right_0
+caster_weapon: anime_greatsword_2h
+formation: diamond_4v4
+
+approach:
+  actor: caster
+  toward: target
+  ticks: 16
+  arc: 0.2
+  gap: move
+  afterimage: true
+  dust: true
+return:
+  actor: caster
+  ticks: 14
+  arc: 0.25
+  afterimage: true
+
+tracks:
+  weapon:
+    - {t: 0, actor: caster, grip_mode: two_handed, finger_preset: greatsword_grip, blade_follow: hand, blade_trail: false}
+
+  moves:
+    - t: 18
+      actor: caster
+      move: blade_overhead_cleave
+      hit: {id: cleave, target: target, strength: 1.6, hitstop_ticks: 6, target_reaction: hit_heavy, tags: [slash, cleave]}
+
+  camera:
+    - {t: 0,   space: neutral_25d, pitch_deg: -19.0, distance: 11.1, height: 1.0, fov: 23.0, z_flatten: 0.32, ease: linear}
+    - {t: 24,  space: neutral_25d, pitch_deg: -17.0, distance: 9.4, height: 0.95, fov: 23.0, z_flatten: 0.32, ease: ease_in_out, blend_ticks: 20}
+    - {t: 110, space: neutral_25d, pitch_deg: -19.0, distance: 11.1, height: 1.0, fov: 23.0, z_flatten: 0.32, ease: ease_out, blend_ticks: 30}

@@ -1,0 +1,11 @@
+# One small light, and what it turns out to be. Names here are what a recipe's cues `show` or `throw`.
+version: 1
+backdrop_dim: 0.35
+flick:
+  - {effect: "res://samples/fx/effekseer/fire/VFX_Spark_Flick.efkefc", at: "socket:blade_tip"}
+mote:
+  - {effect: "res://samples/fx/effekseer/fire/VFX_Spark_Mote.efkefc"}
+fizzle:
+  - {effect: "res://samples/fx/effekseer/fire/VFX_Spark_Fizzle.efkefc", offset: [0, 0, 0.3]}
+pop:
+  - {effect: "res://samples/fx/effekseer/fire/VFX_Spark_Pop.efkefc", offset: [0.1, -0.1, 0.25]}

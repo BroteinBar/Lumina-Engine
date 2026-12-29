@@ -1,0 +1,23 @@
+version: 1
+id: kaykit_staff
+display_name: Mage Staff (KayKit, CC0)
+archetype: staff
+# KayKit : Adventurers Character Pack 1.0 by Kay Lousberg (CC0-1.0) — see samples/raw/README.md.
+# Modelled at KayKit's scale; baked down to fit a ~1.65 m anime fighter.
+source: ../../raw/weapons/kaykit_adventurers/staff.gltf
+output: ../compiled/weapons/kaykit_staff
+finger_preset: staff_grip
+default_grip_mode: one_handed
+source_transform:
+  scale: 0.62
+sockets:
+  primary_grip:
+    pos: [0.0, 0.0, 0.0]
+    rot_deg: [0.0, 0.0, 0.0]
+  blade_base:              # the staff head (focus for casting effects)
+    pos: [0.0, 0.5, 0.0]
+  blade_tip:
+    pos: [0.0, 0.775, 0.0]
+trail:
+  color: [0.75, 0.6, 1.0, 1.0]
+  width: 0.12

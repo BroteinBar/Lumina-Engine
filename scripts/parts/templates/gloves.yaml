@@ -1,0 +1,3 @@
+version: 1
+flags: [pair, along_arm]
+clear: 0.008

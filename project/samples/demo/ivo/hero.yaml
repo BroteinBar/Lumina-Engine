@@ -1,0 +1,52 @@
+version: 1
+id: ivo
+display_name: Ivo
+base_body: ../../raw/vroid/Sakurada_Fumiriya.vrm
+license: CC0
+proportions:
+  height_m: 1.83
+  shoulder_scale: 1.2328
+  chest_scale: 1.128
+  waist_scale: 1.0814
+  hip_scale: 1.149
+  upper_arm_thickness_scale: 1.3095
+  lower_arm_thickness_scale: 1.3678
+  upper_leg_thickness_scale: 1.2199
+  lower_leg_thickness_scale: 1.1979
+  leg_length_scale: 0.9559
+  arm_length_scale: 1.1
+  head_scale: 1.0386
+  bust_volume_scale: 1.373
+  seat_scale: 1.08
+  deltoid_scale: 1.1547
+  hand_scale: 1.1471
+material_profiles:
+- match: (?i)brow|lash|eyeline
+  profile: eyebrow_lash
+- match: (?i)eye(?!brow|lash|line)|iris|highlight
+  profile: eye
+- match: (?i)face|skin_face
+  profile: face
+- match: (?i)hair.*front|bang|fringe
+  profile: hair_front
+- match: (?i)hair
+  profile: hair
+- match: (?i)body|skin
+  profile: skin
+- match: (?i)cloth|dress|shirt|skirt|uniform|shoe|boot|tops|bottoms
+  profile: cloth
+bake:
+  face_sdf: true
+  inner_ink: true
+  smooth_normals: true
+  outline_width: 1.0
+  face_sides: true
+hide_materials: (?i)tops|bottoms|shoes|accessory|hair
+face_portrait:
+  image: portrait/portrait.png
+  landmarks: bare/face_portrait.json
+drawn_garments:
+- outfit/outfit.glb
+attachments:
+- slot: hair
+  bundle: hair/hair_bundle

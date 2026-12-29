@@ -1,0 +1,43 @@
+# Quadruped death / collapse: stagger back from the blow, forelegs buckle, body drops onto the
+# floor with a side roll and slack jaw, and remains down.
+version: 1
+id: creature_death
+kind: reaction
+striker: none
+params:
+  target_distance: 2.0
+  steps: {leg_fl: [-0.2, 0.0], leg_fr: [-0.22, 0.0]}
+  step_lift: 0.06
+  foot_pivot: 0.0
+  look: 0.15
+initial: {crouch: 0.0, pitch: 0, tilt: 0, lunge: 0, jaw: 0}
+contact: {phase: collapse, at: 0.85}
+phases:
+  - name: stagger
+    duration: [0.1, 0.16]
+    ease: snap
+    commit: {lunge: [1.1, 0.85], pitch: [1.1, 0.85], crouch: [1.0, 0.9]}
+    keys:
+      lunge: -0.18
+      crouch: 0.16
+      pitch: -14
+      coil: -14
+      jaw: [18, 26]
+      step_leg_fl: 0.5
+      step_leg_fr: 0.5
+  - name: collapse
+    duration: [0.24, 0.36]
+    ease: in
+    commit: {crouch: [1.02, 0.95], pitch: [1.02, 0.95], tilt: [1.05, 0.9], lunge: [1.05, 0.9]}
+    keys:
+      lunge: -0.34
+      crouch: 0.72
+      pitch: 18
+      tilt: [24, 34]
+      coil: -8
+      jaw: [22, 30]
+      step_leg_fl: 1
+      step_leg_fr: 1
+  - name: settle
+    duration: [0.25, 0.35]
+    ease: hold

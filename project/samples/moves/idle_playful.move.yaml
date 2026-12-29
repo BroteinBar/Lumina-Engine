@@ -1,0 +1,35 @@
+# Light on her feet and pleased with herself, looping: the weight on one leg, a hand up by the brim of
+# a hat, the other at ease. For tricksters, mages and lobby stands.
+id: idle_playful
+kind: idle
+striker: none
+loop: true
+params:
+  target_distance: 1.2
+  stance_width: 0.30          # leg lengths between the ankles
+  stance_depth: 0.16
+  toe_out: 14
+  hands_rest: {left: [0.46, 0.52, 0.34], right: [0.36, -0.84, 0.10]}
+  palms: {left: [-1.0, 0.0, -0.3]}      # the raised hand holds the brim: its palm is toward the head
+  foot_pivot: 0.0
+  look: 0.6
+initial: {guard: 0.0, crouch: 0.02, shift: 0.115, tilt: 8, coil: -6, lean: -2}
+phases:
+  - name: inhale
+    duration: [1.0, 1.4]
+    ease: in_out
+    keys:
+      crouch: 0.012
+      shift: 0.125
+      tilt: 9
+      lean: -3
+      coil: -4
+  - name: exhale
+    duration: [1.1, 1.5]
+    ease: in_out
+    keys:
+      crouch: 0.02
+      shift: 0.115
+      tilt: 8
+      lean: -2
+      coil: -6

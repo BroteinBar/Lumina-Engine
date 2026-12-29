@@ -1,0 +1,19 @@
+# What an attack made of fire looks like at each moment. Copy it to make another element.
+# Fields are those of a choreography `vfx` entry; `delay` shifts it in ticks, `lasts` is a wound's length at speed 1.
+version: 1
+backdrop_dim: 0.55
+vanish:
+  - {effect: "res://samples/fx/effekseer/fire/VFX_Fire_Vanish.efkefc"}
+appear:
+  - {effect: "res://samples/fx/effekseer/fire/VFX_Fire_Vanish.efkefc", scale: 0.7, offset: [0, 0, -0.35]}
+dash:
+  - {type: afterimage, style: fire, interval: 2, ghost_life: 12, color: [1.0, 0.12, 0.01, 1.0]}
+blade:
+  - {effect: "res://samples/fx/effekseer/fire/VFX_Blade_Fire.efkefc", at: "socket:blade_tip"}
+  - {effect: "res://samples/fx/effekseer/fire/VFX_Blade_Fire.efkefc", at: "socket:blade_base", scale: 1.15}
+cut:
+  - {effect: "res://samples/fx/effekseer/fire/VFX_Fire_Cut.efkefc"}
+wound:
+  - {effect: "res://samples/fx/effekseer/fire/VFX_Fire_Wound.efkefc", lasts: 56}
+finish:
+  - {effect: "res://samples/fx/effekseer/fire/VFX_Fire_Ignite.efkefc", offset: [0, 0, 0.12], start_frame: 3, delay: 2}

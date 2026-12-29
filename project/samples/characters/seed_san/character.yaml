@@ -1,0 +1,42 @@
+version: 1
+id: seed_san
+display_name: Seed-san
+# Raw source: the official VRM 1.0 sample avatar, fetched by scripts/fetch_sample_assets.py.
+# Licence is the VRM Public License 1.0 (redistribution/modification/commercial allowed, credit
+# "VirtualCast, Inc." required) as stated in the model's own VRMC_vrm.meta -- not CC0.
+source: ../../raw/characters/Seed-san.vrm
+source_format: vrm
+license: VRM-Public-License-1.0
+# Compiled bundle output (relative to project/samples/)
+output: ../compiled/characters/seed_san
+scale: 1.0
+default_skin: default
+skins:
+  default: skins/default.yaml
+  moonlight_crimson: skins/moonlight_crimson.yaml
+# Material profile classification overrides (by regex on material name).
+# Unmatched materials fall back to automatic classification.
+material_profiles:
+  - match: "(?i)face|skin_face"
+    profile: face
+  - match: "(?i)eye(?!brow|lash)|iris|highlight"
+    profile: eye
+  - match: "(?i)brow|lash"
+    profile: eyebrow_lash
+  - match: "(?i)hair.*front|bang|fringe"
+    profile: hair_front
+  - match: "(?i)hair"
+    profile: hair
+  - match: "(?i)body|skin"
+    profile: skin
+  - match: "(?i)cloth|dress|shirt|skirt|uniform|shoe|boot"
+    profile: cloth
+bake:
+  face_sdf: true
+  inner_ink: true
+  smooth_normals: true
+  outline_width: 1.0
+# Silhouette clean-up for battle staging: the backpack's robot arm (a separate mesh driven by
+# VRMC_node_constraint) dominates the fighter's outline, so it is hidden. Its bones and constraints
+# are still compiled and evaluated; delete this line to show it again.
+hide_nodes: [robo_arm]

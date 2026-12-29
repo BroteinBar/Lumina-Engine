@@ -1,0 +1,38 @@
+# Noonbell. She gathers a small sun out of the ground with her whole body, rises with it, leads it once around herself and throws it over the target. It hangs there like noon until her arm
+# comes down, and then it rings. The light is one light the whole way: every disc begins with the size and on the tick the last one ends.
+version: 1
+id: odalys_noonbell
+duration_ticks: 316
+default_pose_fps: 60
+caster: left_0
+target: right_0
+tracks:
+  timing:
+    - {t: 0, pose_fps: 60}
+  clips:
+    - {t: 0, actor: caster, clip: odalys_noonbell, from: 0.0, to: 1.0, duration: 300, speed_curve: [[0, 0], [0.047, 0.085], [0.187, 0.21], [0.32, 0.33], [0.367, 0.375], [0.54, 0.557], [0.573, 0.608], [0.687, 0.715], [0.733, 0.84], [1, 1]], blend_ticks: 0}
+  camera:
+    - {t: 0, space: viewpoint, eye_slot: caster, aim_slot: caster, eye: [1.95, 1.25, 1.5], aim: [0, 1.05, 0], fov: 38, cut: true}
+    - {t: 20, space: viewpoint, eye_slot: caster, aim_slot: caster, eye: [2.05, 0.95, 1.35], aim: [0.05, 1.0, 0.05], fov: 40, blend_ticks: 34, ease: ease_in_out}
+    - {t: 58, space: viewpoint, eye_slot: caster, aim_slot: caster, eye: [2.35, 0.75, 1.5], aim: [0.05, 1.65, 0.05], fov: 46, blend_ticks: 40, ease: ease_in_out}
+    - {t: 108, space: viewpoint, eye: [1.15, 0.95, 3.6], aim: [-0.75, 1.42, 0], fov: 42, cut: true}
+    - {t: 112, space: viewpoint, eye: [1.25, 0.8, 3.0], aim: [-0.7, 1.5, 0], fov: 44, blend_ticks: 56, ease: ease_in_out}
+    - {t: 172, space: viewpoint, eye: [-0.3, 1.3, 5.7], aim: [0.1, 1.75, 0], fov: 42, blend_ticks: 24, ease: ease_in_out}
+    - {t: 198, space: viewpoint, eye: [-1.5, 2.3, 5.1], aim: [0.4, 1.5, 0], fov: 38, blend_ticks: 24, ease: ease_in_out}
+    - {t: 220, shake: {amp: 0.04, decay_ticks: 14, freq: 30}}
+    - {t: 262, space: viewpoint, eye: [-0.28, 1.2, 4.35], aim: [0, 1.0, 0], fov: 34, blend_ticks: 48, ease: ease_in_out}
+  lighting:
+    - {t: 34, backdrop_dim: 0.45, blend_ticks: 30}
+    - {t: 96, backdrop_dim: 0.78, blend_ticks: 30}
+    - {t: 268, backdrop_dim: 0.0, blend_ticks: 44}
+  vfx:
+    - {t: 36, type: hit_spark, style: disc, at: caster.rightHand, follow: true, offset: [0.03, 0.2, 0.08], color: [1, 0.61, 0.06, 1], scale_from: 0, scale: 0.3, duration: 136}
+    - {t: 88, type: hit_spark, style: ring, at: caster.rightHand, follow: true, offset: [0.03, 0.2, 0.08], color: [1, 0.87, 0.44, 1], scale: 0.42, duration: 16}
+    - {t: 170, type: hit_spark, style: disc, at: caster.rightHand, offset: [0.03, 0.2, 0.08], to: target.chest, to_offset: [0, 1.42, 0], arc: [0, 0.45, 0], color: [1, 0.63, 0.13, 1], scale_from: 0.3, scale: 0.46, duration: 31}
+    - {t: 200, type: hit_spark, style: disc, at: target.chest, offset: [0, 1.42, 0], color: [1, 0.68, 0.17, 1], scale_from: 0.46, scale: 0.6, scale_to: 0, duration: 88}
+    - {t: 219, type: hit_spark, style: radiance, at: target.chest, offset: [0, 1.42, 0.02], color: [1, 0.70, 0.16, 1], scale: 1.0, duration: 16}
+    - {t: 220, type: flash, color: [1, 0.84, 0.48, 1], alpha: 0.25, duration: 4}
+    - {t: 220, type: hit_spark, style: shockwave, at: target.root, scale: 1.0, duration: 29, color: [1, 0.86, 0.49, 1]}
+    - {t: 220, type: hit_spark, style: radiance, at: target.root, offset: [0, 0.15, 0.06], color: [1, 0.46, 0.035, 1], scale: 1.45, duration: 41}
+  aoe_sigils:
+    - {t: 193, id: noonbell, target_slots: [right_0], hit_tick: 27, lock_on_hit: true, default_impact: false, sunbeam: true, sustain_ticks: 45, duration: 82, reaction: hit_heavy, knockback: 0, radius: 0.89, pillar_height: 2.75, color: [1, 0.62, 0.14, 1], hitstop_ticks: 8}

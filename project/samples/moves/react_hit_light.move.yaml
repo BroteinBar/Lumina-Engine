@@ -1,0 +1,31 @@
+# Taking a light hit: the upper body snaps back and twists from the blow, the guard flinches up,
+# then recovers. Commitment works in reverse here: a heavy body barely gives, a light one is
+# rocked (`commit` scales run from the lightest fighter's to the heaviest's).
+id: react_hit_light
+kind: reaction
+striker: none
+params: {target_distance: 1.2, look: 0.8}
+initial: {guard: 0.7, crouch: 0.05}
+phases:
+  - name: impact
+    duration: [0.04, 0.06]
+    ease: snap
+    commit: {lean: [1.5, 0.5], coil: [1.5, 0.5], look_lift: [1.4, 0.6]}
+    keys:
+      lean: -9
+      coil: -12
+      look_lift: 12
+      crouch: 0.08
+      guard: 1.0
+  - name: hold
+    duration: {range: [0.03, 0.08], by: weight}
+    ease: hold
+  - name: recover
+    duration: [0.18, 0.3]
+    ease: in_out
+    keys:
+      lean: 0
+      coil: 0
+      look_lift: 0
+      crouch: 0.05
+      guard: 0.7

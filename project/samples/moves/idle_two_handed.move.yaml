@@ -1,0 +1,22 @@
+# Generate with the equipped two-handed weapon so both grip sockets are solved.
+version: 1
+id: idle_two_handed
+kind: idle
+striker: weapon
+loop: true
+params:
+  plane_tilt: 64
+  target_distance: 1.65
+  stance_depth: [0.5, 0.62]
+  foot_pivot: 0.2
+  look: 0.6
+initial: {swing: 23, extend: 0.42, cock: 14, crouch: 0.09, coil: -10, lean: 4}
+phases:
+  - name: inhale
+    duration: [1.35, 1.8]
+    ease: in_out
+    keys: {swing: 26, extend: 0.44, cock: 16, crouch: 0.075, coil: -9, lean: 3}
+  - name: exhale
+    duration: [1.45, 1.9]
+    ease: in_out
+    keys: {swing: 23, extend: 0.42, cock: 14, crouch: 0.09, coil: -10, lean: 4}

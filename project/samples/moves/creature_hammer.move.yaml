@@ -1,0 +1,26 @@
+# Forward blow with the right arm of a grounded biped.
+id: creature_hammer
+kind: attack
+striker: arm_fr
+params: {target_distance: 1.45, fist_height: 1.08, hook: 0.5, foot_pivot: 0}
+initial: {extend: 0, crouch: 0.04}
+contact: {phase: strike, at: 0.94}
+phases:
+  - name: ready
+    duration: [0.1, 0.1]
+    ease: hold
+  - name: windup
+    duration: [0.24, 0.4]
+    ease: in_out
+    keys: {coil: -23, yaw: -12, crouch: 0.15, lean: -6}
+  - name: strike
+    duration: [0.13, 0.18]
+    ease: snap
+    keys: {extend: 1, coil: 26, yaw: 12, lean: 12, lunge: 0.22, crouch: 0.06}
+  - name: hold
+    duration: [0.06, 0.12]
+    ease: hold
+  - name: recover
+    duration: [0.3, 0.5]
+    ease: in_out
+    keys: {extend: 0, coil: 0, yaw: 0, lean: 0, lunge: 0, crouch: 0.04}

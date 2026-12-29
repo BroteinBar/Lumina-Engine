@@ -1,0 +1,243 @@
+{
+  "archetype": "bow",
+  "blade_length": 1.24,
+  "default_grip_mode": "one_handed",
+  "display_name": "Recurve Bow",
+  "finger_preset": "bow_grip",
+  "generator": "lumina-compiler 0.1.0",
+  "materials": [
+    {
+      "albedo_color": [
+        0.36,
+        0.2,
+        0.12,
+        1.0
+      ],
+      "albedo_luma": 0.22824,
+      "albedo_mean": [
+        0.36,
+        0.2,
+        0.12,
+        1.0
+      ],
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "OPAQUE",
+      "double_sided": false,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/bow_wood_ilm.png",
+      "ink_color": [
+        0.03016,
+        0.00471,
+        0.00358,
+        1.0
+      ],
+      "inner_ink_strength": 0.85,
+      "name": "bow_wood",
+      "outline_width": 1.0,
+      "profile": "cloth",
+      "rim_color": [
+        0.64624,
+        0.22972,
+        0.18091,
+        1.0
+      ],
+      "rim_strength": 0.5,
+      "rim_width": 2.0,
+      "shadow_color": [
+        0.14628,
+        0.03955,
+        0.02852,
+        1.0
+      ],
+      "shadow_feather": 0.012,
+      "shadow_threshold": 0.7,
+      "slug": "bow_wood",
+      "terminator_color": [
+        0.26327,
+        0.01566,
+        0.00471,
+        1.0
+      ]
+    },
+    {
+      "albedo_color": [
+        0.18,
+        0.1,
+        0.14,
+        1.0
+      ],
+      "albedo_luma": 0.1199,
+      "albedo_mean": [
+        0.18,
+        0.1,
+        0.14,
+        1.0
+      ],
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "OPAQUE",
+      "double_sided": false,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/grip_wrap_ilm.png",
+      "ink_color": [
+        0.01705,
+        0.00527,
+        0.013,
+        1.0
+      ],
+      "inner_ink_strength": 0.85,
+      "name": "grip_wrap",
+      "outline_width": 1.0,
+      "profile": "cloth",
+      "rim_color": [
+        0.31827,
+        0.15484,
+        0.30123,
+        1.0
+      ],
+      "rim_strength": 0.5,
+      "rim_width": 2.0,
+      "shadow_color": [
+        0.07548,
+        0.03117,
+        0.05918,
+        1.0
+      ],
+      "shadow_feather": 0.012,
+      "shadow_threshold": 0.7,
+      "slug": "grip_wrap",
+      "terminator_color": [
+        0.26327,
+        0.04315,
+        0.17052,
+        1.0
+      ]
+    },
+    {
+      "albedo_color": [
+        0.85,
+        0.62,
+        0.22,
+        1.0
+      ],
+      "albedo_luma": 0.64002,
+      "albedo_mean": [
+        0.85,
+        0.62,
+        0.22,
+        1.0
+      ],
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "OPAQUE",
+      "double_sided": false,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/tip_gold_ilm.png",
+      "ink_color": [
+        0.06339,
+        0.01449,
+        0.00351,
+        1.0
+      ],
+      "inner_ink_strength": 0.9,
+      "name": "tip_gold",
+      "outline_width": 1.0,
+      "profile": "metal",
+      "rim_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rim_strength": 0.7,
+      "rim_width": 2.5,
+      "shadow_color": [
+        0.18345,
+        0.07072,
+        0.02509,
+        1.0
+      ],
+      "shadow_feather": 0.008,
+      "shadow_threshold": 0.66,
+      "slug": "tip_gold",
+      "terminator_color": [
+        0.29775,
+        0.04825,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "model_file": "weapon.glb",
+  "parts": [
+    {
+      "bottom": [
+        0.05,
+        -0.62,
+        0.0
+      ],
+      "draw_length": 0.55,
+      "drawn_by": "right",
+      "name": "string",
+      "nock": [
+        0.05,
+        0.0,
+        0.0
+      ],
+      "role": "string",
+      "top": [
+        0.05,
+        0.62,
+        0.0
+      ]
+    }
+  ],
+  "primary_hand": "left",
+  "schema_version": 2,
+  "sockets": {
+    "blade_base": {
+      "pos": [
+        0.05,
+        -0.62,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "blade_tip": {
+      "pos": [
+        0.05,
+        0.62,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "primary_grip": {
+      "pos": [
+        0.14,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "trail": {
+    "color": [
+      0.9,
+      0.85,
+      0.6,
+      1.0
+    ],
+    "width": 0.08
+  },
+  "weapon_id": "lumina_recurve_bow"
+}

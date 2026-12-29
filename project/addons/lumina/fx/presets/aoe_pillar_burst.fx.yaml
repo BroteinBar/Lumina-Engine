@@ -1,0 +1,17 @@
+# An area finisher: a magic circle and energy pillars on every target slot (the aoe_sigil primitive
+# raises the pillars itself), then on the hit tick a white flash, a radial speedline punch and a
+# scorch mark under the main target.
+version: 1
+id: aoe_pillar_burst
+description: Multi-target sigils and pillars with a flash, scorch ring and speedline punch.
+params:
+  color: {type: color, default: [0.55, 0.75, 1.0, 1.0]}
+  reaction: {type: string, default: hit_heavy}
+  ko_slots: {type: list, default: []}
+layers:
+  - {at: 0, type: aoe_sigil, id: "@id", target_slots: "@targets", hit_tick: 16, reaction: "$reaction", ko_slots: "$ko_slots", radius: 1.15, pillar_height: 3.4, hitstop_ticks: 8, color: "$color"}
+  - {at: 0, type: sfx, cue: sigil_open, actor: "@caster"}
+  - {at: 16, type: flash, color: [1.0, 1.0, 1.0, 1.0], alpha: 0.55, duration: 3}
+  - {at: 16, type: speedlines, style: radial, color: [1.0, 1.0, 1.0, 0.9], intensity: 1.0, duration: 10}
+  - {at: 16, type: decal, style: scorch, at_anchor: "@target.root", radius: 1.15, ink_color: [0.16, 0.1, 0.12, 1.0], duration: 80, grow_ticks: 3, fade_ticks: 20}
+  - {at: 16, type: sfx, cue: aoe_burst, actor: "@target"}

@@ -1,0 +1,97 @@
+version: 1
+leg_clearance: [0.022, 0.054]
+character: bare
+art:
+  front: art/front.png
+  back: art/back.png
+  side: art/side.png
+arm: 50
+pieces:
+- name: trousers
+  kind: fitted
+  shell: true
+  top: 1.1
+  hem: 0.26
+  room: 0.01
+  loose: 0.03
+  colour: '#4a4a2c'
+  words: baggy dark olive green linen trousers, wide at the thighs, with many soft folds, gathered below the knees; both legs completely covered in dark olive green cloth
+  back_words: baggy dark olive green linen trousers from behind, wide at the thighs, with many soft folds; both legs completely covered in dark olive green cloth
+  side_words: the plain side of dark olive green cloth trousers
+  detail: 0.5
+- name: shirt
+  kind: fitted
+  shell: true
+  hem: 1.02
+  sleeve: 0.53
+  room: 0.009
+  neck: 0.05
+  colour: '#4a4a2c'
+  words: a plain dark olive green long-sleeved cloth tunic with a small standing collar and narrow cuffs at the wrists
+  back_words: the plain back of a dark olive green long-sleeved cloth tunic
+  side_words: the plain side of a dark olive green long-sleeved cloth tunic
+  detail: 0.5
+- name: boots
+  kind: shoes
+  grown: true
+  top: 0.4
+  colour: '#4b372c'
+  words: a mid-calf soft dark brown leather boot with a wide folded cuff at the top, a round toe and a low heel, clean anime cel shading
+- name: tabard
+  kind: coat
+  grown: true
+  closed: true
+  panels: 0.33
+  hem: 0.46
+  room: 0.022
+  flare: 0.05
+  colour: '#ecd9a4'
+  trims:
+  - '#9c3a26'
+  lining: '#d8c48e'
+  words: 'a long sleeveless cream tabard of thick smooth cloth: one flat straight panel in front from the shoulders to the shins and one behind, open at both sides, hanging perfectly smooth without bunching
+    at the belt, with an even rust red border along every edge'
+  back_words: the flat smooth back panel of a long sleeveless cream tabard from the shoulders to the shins, without folds or bunching, with an even rust red border along every edge
+  trim_width: 0.026
+  detail: 0.3
+- name: belt
+  kind: band
+  height: 1.115
+  tall: 0.035
+  colour: '#6b4426'
+  buckle: '#b98a45'
+  cinch: true
+- name: cape
+  kind: piece
+  'on': trunk
+  falls: true
+  wraps: true
+  colour: '#9c3420'
+  trims:
+  - '#a87f45'
+  words: a short rust red shoulder cape that covers only the shoulders and the upper chest, softly draped, closed at the throat with a round bronze clasp
+  back_words: the plain back of a short rust red shoulder cape that reaches to the shoulder blades
+  room: 0.032
+- name: wings
+  kind: wings
+  colours:
+  - '#c46b45'
+  - '#a05232'
+  - '#864125'
+  - '#eecea8'
+  - '#f6deb8'
+  arm:
+  - - 0.05
+    - -0.1
+    - -0.12
+  - - 0.19
+    - 0.2
+    - -0.19
+  - - 0.36
+    - 0.1
+    - -0.24
+  - - 0.46
+    - -0.22
+    - -0.25
+  long: 0.56
+  ruffle: 0.09

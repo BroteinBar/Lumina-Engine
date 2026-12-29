@@ -1,0 +1,81 @@
+{
+  "attachment_id": "kaykit_shield_square",
+  "bone": "chest",
+  "display_name": "KayKit Square Shield",
+  "generator": "lumina-compiler 0.1.0",
+  "materials": [
+    {
+      "albedo_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "albedo_luma": 0.2337,
+      "albedo_mean": [
+        0.29985,
+        0.21853,
+        0.18921,
+        1.0
+      ],
+      "albedo_texture": "textures/knight_texture_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "OPAQUE",
+      "double_sided": true,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/knight_texture_ilm.png",
+      "ink_color": [
+        0.02587,
+        0.00901,
+        0.00917,
+        1.0
+      ],
+      "inner_ink_strength": 0.9,
+      "name": "knight_texture",
+      "outline_width": 1.0,
+      "profile": "metal",
+      "rim_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rim_strength": 0.7,
+      "rim_width": 2.5,
+      "shadow_color": [
+        0.06927,
+        0.03456,
+        0.0414,
+        1.0
+      ],
+      "shadow_feather": 0.008,
+      "shadow_threshold": 0.66,
+      "slug": "knight_texture",
+      "terminator_color": [
+        0.26327,
+        0.06693,
+        0.09938,
+        1.0
+      ]
+    }
+  ],
+  "model_file": "attachment.glb",
+  "offset_pos": [
+    0.0,
+    -0.05,
+    0.17
+  ],
+  "offset_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "scale": 0.75,
+  "schema_version": 1,
+  "slot": "chest",
+  "source": {
+    "file": "shield_square.gltf",
+    "sha256": "d2af4fbe4c0e8b93f3c88594b99ab601d5589920d4b0b8dc629143413e7c66c1"
+  },
+  "spring_chains": []
+}

@@ -1,0 +1,34 @@
+# Mock host example — turn 2: right_0's greatsword cleave (CC0 KayKit mocap, commercial-safe).
+# Mirrors left_turn.yaml from the right side; the host resolves caster/target through the
+# stage's role mapping, so the same signal handlers work for both attackers.
+version: 1
+id: host_right_turn
+duration_ticks: 115
+default_pose_fps: 60
+caster: right_0
+target: left_0
+tracks:
+  clips:
+    - {t: 0, actor: right_0, clip: 2h_greatsword_cleave, duration: 56, from: 0.1, to: 0.7, blend_ticks: 4}
+  pose:
+    - t: 0
+      actor: left_0
+      root: [0.0, 0.0, 0.0]
+      bones:
+        hips: [0, 0, 0]
+        spine: [4, 0, 0]
+        chest: [2, 0, 0]
+        head: [0, 0, 0]
+        rightUpperArm: [0, 20, 66]
+        rightLowerArm: [0, 40, 0]
+        leftUpperArm: [0, -20, 66]
+        leftLowerArm: [0, -40, 0]
+        leftUpperLeg: [-8, 0, -3]
+        leftLowerLeg: [14, 0, 0]
+        rightUpperLeg: [8, 0, 3]
+        rightLowerLeg: [12, 0, 0]
+  events:
+    - {t: 26, type: hit_frame, id: right_hit_1, source: caster, target: target, hit_index: 1,
+       strength: 1.0, hitstop_ticks: 4, target_reaction: hit_light, target_slots: [left_0]}
+    - {t: 44, type: hit_frame, id: right_hit_2, source: caster, target: target, hit_index: 2,
+       strength: 1.2, hitstop_ticks: 5, target_reaction: hit_heavy, target_slots: [left_0]}

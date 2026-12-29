@@ -1,0 +1,3514 @@
+{
+  "character_id": "vroid_male_bald",
+  "default_skin": "default",
+  "display_name": "VRoid sample HairSample_Male (male base), no hair (wears a hair attachment)",
+  "expression_flags": {
+    "aa": {
+      "is_binary": false,
+      "override_blink": "none",
+      "override_mouth": "none"
+    },
+    "angry": {
+      "is_binary": false,
+      "override_blink": "none",
+      "override_mouth": "none"
+    },
+    "blink": {
+      "is_binary": false,
+      "override_blink": "none",
+      "override_mouth": "none"
+    },
+    "blinkLeft": {
+      "is_binary": false,
+      "override_blink": "none",
+      "override_mouth": "none"
+    },
+    "blinkRight": {
+      "is_binary": false,
+      "override_blink": "none",
+      "override_mouth": "none"
+    },
+    "ee": {
+      "is_binary": false,
+      "override_blink": "none",
+      "override_mouth": "none"
+    },
+    "happy": {
+      "is_binary": false,
+      "override_blink": "none",
+      "override_mouth": "none"
+    },
+    "ih": {
+      "is_binary": false,
+      "override_blink": "none",
+      "override_mouth": "none"
+    },
+    "neutral": {
+      "is_binary": false,
+      "override_blink": "none",
+      "override_mouth": "none"
+    },
+    "oh": {
+      "is_binary": false,
+      "override_blink": "none",
+      "override_mouth": "none"
+    },
+    "ou": {
+      "is_binary": false,
+      "override_blink": "none",
+      "override_mouth": "none"
+    },
+    "relaxed": {
+      "is_binary": false,
+      "override_blink": "none",
+      "override_mouth": "none"
+    },
+    "sad": {
+      "is_binary": false,
+      "override_blink": "none",
+      "override_mouth": "none"
+    },
+    "surprised": {
+      "is_binary": false,
+      "override_blink": "none",
+      "override_mouth": "none"
+    }
+  },
+  "expression_uv_binds": {},
+  "expressions": {
+    "aa": [
+      {
+        "mesh": "Face",
+        "morph": "Face.M_F00_000_00_Fcl_MTH_A",
+        "weight": 1.0
+      }
+    ],
+    "angry": [
+      {
+        "mesh": "Face",
+        "morph": "Face.M_F00_000_00_Fcl_ALL_Angry",
+        "weight": 1.0
+      }
+    ],
+    "blink": [
+      {
+        "mesh": "Face",
+        "morph": "Face.M_F00_000_00_Fcl_EYE_Close",
+        "weight": 1.0
+      }
+    ],
+    "blinkLeft": [
+      {
+        "mesh": "Face",
+        "morph": "Face.M_F00_000_00_Fcl_EYE_Close_L",
+        "weight": 1.0
+      }
+    ],
+    "blinkRight": [
+      {
+        "mesh": "Face",
+        "morph": "Face.M_F00_000_00_Fcl_EYE_Close_R",
+        "weight": 1.0
+      }
+    ],
+    "ee": [
+      {
+        "mesh": "Face",
+        "morph": "Face.M_F00_000_00_Fcl_MTH_E",
+        "weight": 1.0
+      }
+    ],
+    "happy": [
+      {
+        "mesh": "Face",
+        "morph": "Face.M_F00_000_00_Fcl_ALL_Joy",
+        "weight": 1.0
+      }
+    ],
+    "ih": [
+      {
+        "mesh": "Face",
+        "morph": "Face.M_F00_000_00_Fcl_MTH_I",
+        "weight": 1.0
+      }
+    ],
+    "neutral": [],
+    "oh": [
+      {
+        "mesh": "Face",
+        "morph": "Face.M_F00_000_00_Fcl_MTH_O",
+        "weight": 1.0
+      }
+    ],
+    "ou": [
+      {
+        "mesh": "Face",
+        "morph": "Face.M_F00_000_00_Fcl_MTH_U",
+        "weight": 1.0
+      }
+    ],
+    "relaxed": [
+      {
+        "mesh": "Face",
+        "morph": "Face.M_F00_000_00_Fcl_ALL_Fun",
+        "weight": 1.0
+      }
+    ],
+    "sad": [
+      {
+        "mesh": "Face",
+        "morph": "Face.M_F00_000_00_Fcl_ALL_Sorrow",
+        "weight": 1.0
+      }
+    ],
+    "surprised": [
+      {
+        "mesh": "Face",
+        "morph": "Face.M_F00_000_00_Fcl_ALL_Surprised",
+        "weight": 1.0
+      }
+    ]
+  },
+  "face": {
+    "center_offset_from_head": [
+      0.0,
+      0.06,
+      0.04665
+    ],
+    "frame": {
+      "center": [
+        -0.00051,
+        1.6054,
+        0.05291
+      ],
+      "eye_y": 1.6054,
+      "front_z": 0.12766,
+      "half_height": 0.13507,
+      "half_width": 0.07047
+    },
+    "head_bone": "J_Bip_C_Head"
+  },
+  "generator": "lumina-compiler 0.1.0",
+  "hidden_nodes": [
+    "Hair001"
+  ],
+  "humanoid_bones": {
+    "Chest": "J_Bip_C_Chest",
+    "Head": "J_Bip_C_Head",
+    "Hips": "J_Bip_C_Hips",
+    "LeftEye": "J_Adj_L_FaceEye",
+    "LeftFoot": "J_Bip_L_Foot",
+    "LeftHand": "J_Bip_L_Hand",
+    "LeftLowerArm": "J_Bip_L_LowerArm",
+    "LeftLowerLeg": "J_Bip_L_LowerLeg",
+    "LeftShoulder": "J_Bip_L_Shoulder",
+    "LeftToes": "J_Bip_L_ToeBase",
+    "LeftUpperArm": "J_Bip_L_UpperArm",
+    "LeftUpperLeg": "J_Bip_L_UpperLeg",
+    "Neck": "J_Bip_C_Neck",
+    "RightEye": "J_Adj_R_FaceEye",
+    "RightFoot": "J_Bip_R_Foot",
+    "RightHand": "J_Bip_R_Hand",
+    "RightLowerArm": "J_Bip_R_LowerArm",
+    "RightLowerLeg": "J_Bip_R_LowerLeg",
+    "RightShoulder": "J_Bip_R_Shoulder",
+    "RightToes": "J_Bip_R_ToeBase",
+    "RightUpperArm": "J_Bip_R_UpperArm",
+    "RightUpperLeg": "J_Bip_R_UpperLeg",
+    "Spine": "J_Bip_C_Spine",
+    "UpperChest": "J_Bip_C_UpperChest",
+    "fingers": {
+      "left": {
+        "IndexDistal": "J_Bip_L_Index3",
+        "IndexIntermediate": "J_Bip_L_Index2",
+        "IndexProximal": "J_Bip_L_Index1",
+        "LittleDistal": "J_Bip_L_Little3",
+        "LittleIntermediate": "J_Bip_L_Little2",
+        "LittleProximal": "J_Bip_L_Little1",
+        "MiddleDistal": "J_Bip_L_Middle3",
+        "MiddleIntermediate": "J_Bip_L_Middle2",
+        "MiddleProximal": "J_Bip_L_Middle1",
+        "RingDistal": "J_Bip_L_Ring3",
+        "RingIntermediate": "J_Bip_L_Ring2",
+        "RingProximal": "J_Bip_L_Ring1",
+        "ThumbDistal": "J_Bip_L_Thumb3",
+        "ThumbMetacarpal": "J_Bip_L_Thumb1",
+        "ThumbProximal": "J_Bip_L_Thumb2"
+      },
+      "right": {
+        "IndexDistal": "J_Bip_R_Index3",
+        "IndexIntermediate": "J_Bip_R_Index2",
+        "IndexProximal": "J_Bip_R_Index1",
+        "LittleDistal": "J_Bip_R_Little3",
+        "LittleIntermediate": "J_Bip_R_Little2",
+        "LittleProximal": "J_Bip_R_Little1",
+        "MiddleDistal": "J_Bip_R_Middle3",
+        "MiddleIntermediate": "J_Bip_R_Middle2",
+        "MiddleProximal": "J_Bip_R_Middle1",
+        "RingDistal": "J_Bip_R_Ring3",
+        "RingIntermediate": "J_Bip_R_Ring2",
+        "RingProximal": "J_Bip_R_Ring1",
+        "ThumbDistal": "J_Bip_R_Thumb3",
+        "ThumbMetacarpal": "J_Bip_R_Thumb1",
+        "ThumbProximal": "J_Bip_R_Thumb2"
+      }
+    }
+  },
+  "look_at": {
+    "offset_from_head": [
+      -0.0,
+      0.06,
+      -0.0
+    ],
+    "type": "bone"
+  },
+  "materials": [
+    {
+      "albedo_color": [
+        0.11193,
+        0.06125,
+        0.05951,
+        1.0
+      ],
+      "albedo_luma": 0.03949,
+      "albedo_mean": [
+        0.06148,
+        0.03364,
+        0.03269,
+        1.0
+      ],
+      "albedo_texture": "textures/m00_000_00_facebrow_00_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "BLEND",
+      "double_sided": true,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/m00_000_00_facebrow_00_face_ilm.png",
+      "ink_color": [
+        0.00752,
+        0.00263,
+        0.0035,
+        1.0
+      ],
+      "inner_ink_strength": 0.3,
+      "name": "M00_000_00_FaceBrow_00_FACE",
+      "outline_width": 0.3,
+      "profile": "eyebrow_lash",
+      "rim_color": [
+        0.10503,
+        0.04849,
+        0.06443,
+        1.0
+      ],
+      "rim_strength": 0.0,
+      "rim_width": 0.0,
+      "shadow_color": [
+        0.02764,
+        0.01125,
+        0.01351,
+        1.0
+      ],
+      "shadow_feather": 0.05,
+      "shadow_threshold": 0.2,
+      "slug": "m00_000_00_facebrow_00_face",
+      "source_material": "M00_000_00_FaceBrow_00_FACE",
+      "terminator_color": [
+        0.26327,
+        0.03058,
+        0.05263,
+        1.0
+      ]
+    },
+    {
+      "albedo_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "albedo_luma": 0.177,
+      "albedo_mean": [
+        0.28501,
+        0.14812,
+        0.14505,
+        1.0
+      ],
+      "albedo_texture": "textures/m00_000_00_facemouth_00_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "OPAQUE",
+      "bangs_shadow": true,
+      "double_sided": false,
+      "face_sdf_texture": "textures/m00_000_00_facemouth_00_face_face_sdf.png",
+      "ilm_texture": "textures/m00_000_00_facemouth_00_face_ilm.png",
+      "ink_color": [
+        0.03856,
+        0.00682,
+        0.00658,
+        1.0
+      ],
+      "inner_ink_strength": 0.55,
+      "name": "M00_000_00_FaceMouth_00_FACE",
+      "outline_width": 0.8,
+      "profile": "face",
+      "rim_color": [
+        0.4666,
+        0.36508,
+        0.36246,
+        1.0
+      ],
+      "rim_strength": 0.35,
+      "rim_width": 1.5,
+      "shadow_color": [
+        0.14885,
+        0.05292,
+        0.05171,
+        1.0
+      ],
+      "shadow_feather": 0.02,
+      "shadow_threshold": 0.5,
+      "slug": "m00_000_00_facemouth_00_face",
+      "source_material": "M00_000_00_FaceMouth_00_FACE",
+      "terminator_color": [
+        0.91141,
+        0.33101,
+        0.19599,
+        1.0
+      ]
+    },
+    {
+      "albedo_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "albedo_luma": 0.04818,
+      "albedo_mean": [
+        0.04312,
+        0.04306,
+        0.11382,
+        1.0
+      ],
+      "albedo_texture": "textures/m00_000_00_eyeiris_00_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "MASK",
+      "double_sided": false,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/m00_000_00_eyeiris_00_eye_ilm.png",
+      "ink_color": [
+        0.00306,
+        0.00305,
+        0.01534,
+        1.0
+      ],
+      "inner_ink_strength": 0.0,
+      "name": "M00_000_00_EyeIris_00_EYE",
+      "outline_width": 0.0,
+      "profile": "eye",
+      "rim_color": [
+        0.10701,
+        0.10695,
+        0.16734,
+        1.0
+      ],
+      "rim_strength": 0.0,
+      "rim_width": 0.0,
+      "shadow_color": [
+        0.0281,
+        0.02806,
+        0.08133,
+        1.0
+      ],
+      "shadow_feather": 0.05,
+      "shadow_threshold": 0.2,
+      "slug": "m00_000_00_eyeiris_00_eye",
+      "source_material": "M00_000_00_EyeIris_00_EYE",
+      "terminator_color": [
+        0.0281,
+        0.02806,
+        0.08133,
+        1.0
+      ]
+    },
+    {
+      "albedo_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "albedo_luma": 0.54069,
+      "albedo_mean": [
+        0.99798,
+        0.44499,
+        0.14219,
+        1.0
+      ],
+      "albedo_texture": "textures/m00_000_00_eyehighlight_00_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "BLEND",
+      "double_sided": true,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/m00_000_00_eyehighlight_00_eye_ilm.png",
+      "ink_color": [
+        0.1003,
+        0.0263,
+        0.00101,
+        1.0
+      ],
+      "inner_ink_strength": 0.0,
+      "name": "M00_000_00_EyeHighlight_00_EYE",
+      "outline_width": 0.0,
+      "profile": "eye",
+      "rim_color": [
+        1.0,
+        0.6907,
+        0.45759,
+        1.0
+      ],
+      "rim_strength": 0.0,
+      "rim_width": 0.0,
+      "shadow_color": [
+        0.69069,
+        0.28203,
+        0.07387,
+        1.0
+      ],
+      "shadow_feather": 0.05,
+      "shadow_threshold": 0.2,
+      "slug": "m00_000_00_eyehighlight_00_eye",
+      "source_material": "M00_000_00_EyeHighlight_00_EYE",
+      "terminator_color": [
+        0.69069,
+        0.28203,
+        0.07387,
+        1.0
+      ]
+    },
+    {
+      "albedo_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "albedo_luma": 0.46772,
+      "albedo_mean": [
+        0.63428,
+        0.43036,
+        0.34735,
+        1.0
+      ],
+      "albedo_texture": "textures/m00_000_00_eyewhite_00_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "OPAQUE",
+      "double_sided": false,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/m00_000_00_eyewhite_00_eye_ilm.png",
+      "ink_color": [
+        0.06659,
+        0.02962,
+        0.01757,
+        1.0
+      ],
+      "inner_ink_strength": 0.0,
+      "name": "M00_000_00_EyeWhite_00_EYE",
+      "outline_width": 0.0,
+      "profile": "eye",
+      "rim_color": [
+        0.95787,
+        0.79358,
+        0.72003,
+        1.0
+      ],
+      "rim_strength": 0.0,
+      "rim_width": 0.0,
+      "shadow_color": [
+        0.44097,
+        0.28825,
+        0.22721,
+        1.0
+      ],
+      "shadow_feather": 0.05,
+      "shadow_threshold": 0.2,
+      "slug": "m00_000_00_eyewhite_00_eye",
+      "source_material": "M00_000_00_EyeWhite_00_EYE",
+      "terminator_color": [
+        0.44097,
+        0.28825,
+        0.22721,
+        1.0
+      ]
+    },
+    {
+      "albedo_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "albedo_luma": 0.65066,
+      "albedo_mean": [
+        0.88239,
+        0.60231,
+        0.44726,
+        1.0
+      ],
+      "albedo_texture": "textures/m00_000_00_face_00_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "OPAQUE",
+      "bangs_shadow": true,
+      "double_sided": false,
+      "face_sdf_texture": "textures/m00_000_00_face_00_skin_face_sdf.png",
+      "ilm_texture": "textures/m00_000_00_face_00_skin_ilm.png",
+      "ink_color": [
+        0.10631,
+        0.02598,
+        0.01512,
+        1.0
+      ],
+      "inner_ink_strength": 0.55,
+      "name": "M00_000_00_Face_00_SKIN",
+      "outline_width": 0.8,
+      "profile": "face",
+      "rim_color": [
+        1.0,
+        0.86418,
+        0.77881,
+        1.0
+      ],
+      "rim_strength": 0.35,
+      "rim_width": 1.5,
+      "shadow_color": [
+        0.44848,
+        0.2115,
+        0.15111,
+        1.0
+      ],
+      "shadow_feather": 0.02,
+      "shadow_threshold": 0.5,
+      "slug": "m00_000_00_face_00_skin",
+      "source_material": "M00_000_00_Face_00_SKIN",
+      "terminator_color": [
+        0.91141,
+        0.33101,
+        0.19599,
+        1.0
+      ]
+    },
+    {
+      "albedo_color": [
+        0.11193,
+        0.06125,
+        0.05951,
+        1.0
+      ],
+      "albedo_luma": 0.0,
+      "albedo_mean": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "albedo_texture": "textures/m00_000_00_faceeyelash_00_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "BLEND",
+      "double_sided": true,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/m00_000_00_faceeyelash_00_face_ilm.png",
+      "ink_color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inner_ink_strength": 0.3,
+      "name": "M00_000_00_FaceEyelash_00_FACE",
+      "outline_width": 0.3,
+      "profile": "eyebrow_lash",
+      "rim_color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rim_strength": 0.0,
+      "rim_width": 0.0,
+      "shadow_color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shadow_feather": 0.05,
+      "shadow_threshold": 0.2,
+      "slug": "m00_000_00_faceeyelash_00_face",
+      "source_material": "M00_000_00_FaceEyelash_00_FACE",
+      "terminator_color": [
+        0.26327,
+        0.07448,
+        0.07448,
+        1.0
+      ]
+    },
+    {
+      "albedo_color": [
+        0.11193,
+        0.06125,
+        0.05951,
+        1.0
+      ],
+      "albedo_luma": 0.01529,
+      "albedo_mean": [
+        0.0238,
+        0.01302,
+        0.01266,
+        1.0
+      ],
+      "albedo_texture": "textures/m00_000_00_faceeyeline_00_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "BLEND",
+      "double_sided": true,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/m00_000_00_faceeyeline_00_face_ilm.png",
+      "ink_color": [
+        0.00395,
+        0.00143,
+        0.00199,
+        1.0
+      ],
+      "inner_ink_strength": 0.3,
+      "name": "M00_000_00_FaceEyeline_00_FACE",
+      "outline_width": 0.3,
+      "profile": "eyebrow_lash",
+      "rim_color": [
+        0.0388,
+        0.01779,
+        0.02101,
+        1.0
+      ],
+      "rim_strength": 0.0,
+      "rim_width": 0.0,
+      "shadow_color": [
+        0.01171,
+        0.00503,
+        0.00597,
+        1.0
+      ],
+      "shadow_feather": 0.05,
+      "shadow_threshold": 0.2,
+      "slug": "m00_000_00_faceeyeline_00_face",
+      "source_material": "M00_000_00_FaceEyeline_00_FACE",
+      "terminator_color": [
+        0.26327,
+        0.02172,
+        0.04225,
+        1.0
+      ]
+    },
+    {
+      "albedo_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "albedo_luma": 0.0,
+      "albedo_mean": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "albedo_texture": "textures/m00_000_00_eyeextra_01_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "BLEND",
+      "double_sided": false,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/m00_000_00_eyeextra_01_eye_ilm.png",
+      "ink_color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inner_ink_strength": 0.0,
+      "name": "M00_000_00_EyeExtra_01_EYE",
+      "outline_width": 0.0,
+      "profile": "eye",
+      "rim_color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rim_strength": 0.0,
+      "rim_width": 0.0,
+      "shadow_color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shadow_feather": 0.05,
+      "shadow_threshold": 0.2,
+      "slug": "m00_000_00_eyeextra_01_eye",
+      "source_material": "M00_000_00_EyeExtra_01_EYE",
+      "terminator_color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "albedo_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "albedo_luma": 0.46575,
+      "albedo_mean": [
+        0.62973,
+        0.43109,
+        0.32631,
+        1.0
+      ],
+      "albedo_texture": "textures/m00_001_00_body_00_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "MASK",
+      "double_sided": false,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/m00_001_01_body_00_skin_ilm.png",
+      "ink_color": [
+        0.07815,
+        0.02002,
+        0.01224,
+        1.0
+      ],
+      "inner_ink_strength": 0.6,
+      "name": "M00_001_01_Body_00_SKIN",
+      "outline_width": 1.0,
+      "profile": "skin",
+      "rim_color": [
+        1.0,
+        0.86394,
+        0.78284,
+        1.0
+      ],
+      "rim_strength": 0.45,
+      "rim_width": 2.0,
+      "shadow_color": [
+        0.32226,
+        0.15411,
+        0.11266,
+        1.0
+      ],
+      "shadow_feather": 0.02,
+      "shadow_threshold": 0.6,
+      "slug": "m00_001_01_body_00_skin",
+      "source_material": "M00_001_01_Body_00_SKIN",
+      "terminator_color": [
+        0.91141,
+        0.33101,
+        0.19599,
+        1.0
+      ]
+    },
+    {
+      "albedo_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "albedo_luma": 0.42269,
+      "albedo_mean": [
+        0.42268,
+        0.41186,
+        0.53003,
+        1.0
+      ],
+      "albedo_texture": "textures/m00_006_01_tops_01_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "MASK",
+      "double_sided": true,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/m00_006_01_tops_01_cloth_ilm.png",
+      "ink_color": [
+        0.0212,
+        0.01897,
+        0.04195,
+        1.0
+      ],
+      "inner_ink_strength": 0.85,
+      "name": "M00_006_01_Tops_01_CLOTH",
+      "outline_width": 1.0,
+      "profile": "cloth",
+      "rim_color": [
+        0.67164,
+        0.63515,
+        0.95786,
+        1.0
+      ],
+      "rim_strength": 0.5,
+      "rim_width": 2.0,
+      "shadow_color": [
+        0.12794,
+        0.11798,
+        0.21235,
+        1.0
+      ],
+      "shadow_feather": 0.012,
+      "shadow_threshold": 0.7,
+      "slug": "m00_006_01_tops_01_cloth",
+      "source_material": "M00_006_01_Tops_01_CLOTH",
+      "terminator_color": [
+        0.11744,
+        0.09607,
+        0.3457,
+        1.0
+      ]
+    },
+    {
+      "albedo_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "albedo_luma": 0.01145,
+      "albedo_mean": [
+        0.01046,
+        0.01132,
+        0.01568,
+        1.0
+      ],
+      "albedo_texture": "textures/m00_001_01_bottoms_01_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "MASK",
+      "double_sided": true,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/m00_001_01_bottoms_01_cloth_ilm.png",
+      "ink_color": [
+        0.00151,
+        0.00169,
+        0.00306,
+        1.0
+      ],
+      "inner_ink_strength": 0.85,
+      "name": "M00_001_01_Bottoms_01_CLOTH",
+      "outline_width": 1.0,
+      "profile": "cloth",
+      "rim_color": [
+        0.01469,
+        0.01524,
+        0.02486,
+        1.0
+      ],
+      "rim_strength": 0.5,
+      "rim_width": 2.0,
+      "shadow_color": [
+        0.00468,
+        0.00503,
+        0.00812,
+        1.0
+      ],
+      "shadow_feather": 0.012,
+      "shadow_threshold": 0.7,
+      "slug": "m00_001_01_bottoms_01_cloth",
+      "source_material": "M00_001_01_Bottoms_01_CLOTH",
+      "terminator_color": [
+        0.053,
+        0.06859,
+        0.26327,
+        1.0
+      ]
+    },
+    {
+      "albedo_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "albedo_luma": 0.01422,
+      "albedo_mean": [
+        0.01695,
+        0.01341,
+        0.01416,
+        1.0
+      ],
+      "albedo_texture": "textures/m00_001_01_shoes_01_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "MASK",
+      "double_sided": true,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/m00_001_01_shoes_01_cloth_ilm.png",
+      "ink_color": [
+        0.0032,
+        0.00198,
+        0.00253,
+        1.0
+      ],
+      "inner_ink_strength": 0.85,
+      "name": "M00_001_01_Shoes_01_CLOTH",
+      "outline_width": 1.0,
+      "profile": "cloth",
+      "rim_color": [
+        0.02567,
+        0.01913,
+        0.02702,
+        1.0
+      ],
+      "rim_strength": 0.5,
+      "rim_width": 2.0,
+      "shadow_color": [
+        0.00869,
+        0.00578,
+        0.00849,
+        1.0
+      ],
+      "shadow_feather": 0.012,
+      "shadow_threshold": 0.7,
+      "slug": "m00_001_01_shoes_01_cloth",
+      "source_material": "M00_001_01_Shoes_01_CLOTH",
+      "terminator_color": [
+        0.26327,
+        0.07448,
+        0.24779,
+        1.0
+      ]
+    },
+    {
+      "albedo_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "albedo_luma": 0.0135,
+      "albedo_mean": [
+        0.01623,
+        0.01185,
+        0.02175,
+        1.0
+      ],
+      "albedo_texture": "textures/f00_000_hair_00_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "MASK",
+      "double_sided": true,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/f00_000_hair_00_hair_ilm.png",
+      "ink_color": [
+        0.00243,
+        0.0014,
+        0.00373,
+        1.0
+      ],
+      "inner_ink_strength": 0.55,
+      "name": "F00_000_Hair_00_HAIR",
+      "outline_width": 1.1,
+      "profile": "hair",
+      "rim_color": [
+        0.02399,
+        0.01661,
+        0.03525,
+        1.0
+      ],
+      "rim_strength": 0.55,
+      "rim_width": 2.0,
+      "shadow_color": [
+        0.00722,
+        0.00482,
+        0.01081,
+        1.0
+      ],
+      "shadow_feather": 0.015,
+      "shadow_threshold": 0.62,
+      "slug": "f00_000_hair_00_hair",
+      "source_material": "F00_000_Hair_00_HAIR",
+      "terminator_color": [
+        0.09588,
+        0.02356,
+        0.26327,
+        1.0
+      ]
+    },
+    {
+      "albedo_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "albedo_luma": 0.0135,
+      "albedo_mean": [
+        0.01623,
+        0.01185,
+        0.02175,
+        1.0
+      ],
+      "albedo_texture": "textures/f00_000_hair_00_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "MASK",
+      "double_sided": true,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/f00_000_hair_00_hair_hair_front_ilm.png",
+      "ink_color": [
+        0.00243,
+        0.0014,
+        0.00373,
+        1.0
+      ],
+      "inner_ink_strength": 0.55,
+      "name": "F00_000_Hair_00_HAIR_hair_front",
+      "outline_width": 0.9,
+      "profile": "hair_front",
+      "rim_color": [
+        0.02399,
+        0.01661,
+        0.03525,
+        1.0
+      ],
+      "rim_strength": 0.5,
+      "rim_width": 2.0,
+      "shadow_color": [
+        0.00722,
+        0.00482,
+        0.01081,
+        1.0
+      ],
+      "shadow_feather": 0.015,
+      "shadow_threshold": 0.62,
+      "slug": "f00_000_hair_00_hair_hair_front",
+      "source_material": "F00_000_Hair_00_HAIR",
+      "terminator_color": [
+        0.09588,
+        0.02356,
+        0.26327,
+        1.0
+      ]
+    }
+  ],
+  "model_file": "model.glb",
+  "node_constraints": [],
+  "scale": 1.0,
+  "schema_version": 1,
+  "skins": {
+    "default": {
+      "attachment_overrides": {},
+      "attachments": {},
+      "display_name": "Default",
+      "material_overrides": {},
+      "type": "palette"
+    }
+  },
+  "source": {
+    "authors": [],
+    "credit_notation": null,
+    "file": "HairSample_Male.vrm",
+    "format": "vrm",
+    "license": "CC0-1.0",
+    "license_url": "",
+    "model_name": "HairSample_Male",
+    "vrm_version": "0.x"
+  },
+  "spring_chains": [
+    {
+      "colliders": [],
+      "drag": 0.0,
+      "gravity_dir": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "gravity_power": 0.25,
+      "hit_radius": 0.02,
+      "joint_settings": [
+        {
+          "drag": 0.0,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.25,
+          "hit_radius": 0.02,
+          "stiffness": 0.26
+        },
+        {
+          "drag": 0.0,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.25,
+          "hit_radius": 0.02,
+          "stiffness": 0.26
+        }
+      ],
+      "joints": [
+        "J_Sec_L_HoodString2",
+        "J_Sec_L_HoodString2_end"
+      ],
+      "name": "HoodString_0",
+      "stiffness": 0.26
+    },
+    {
+      "colliders": [],
+      "drag": 0.0,
+      "gravity_dir": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "gravity_power": 0.25,
+      "hit_radius": 0.02,
+      "joint_settings": [
+        {
+          "drag": 0.0,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.25,
+          "hit_radius": 0.02,
+          "stiffness": 0.26
+        },
+        {
+          "drag": 0.0,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.25,
+          "hit_radius": 0.02,
+          "stiffness": 0.26
+        }
+      ],
+      "joints": [
+        "J_Sec_R_HoodString2",
+        "J_Sec_R_HoodString2_end"
+      ],
+      "name": "HoodString_1",
+      "stiffness": 0.26
+    },
+    {
+      "colliders": [],
+      "drag": 0.05,
+      "gravity_dir": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "gravity_power": 0.0,
+      "hit_radius": 0.02,
+      "joint_settings": [
+        {
+          "drag": 0.05,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.02,
+          "stiffness": 0.75
+        },
+        {
+          "drag": 0.05,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.02,
+          "stiffness": 0.75
+        }
+      ],
+      "joints": [
+        "J_Sec_C_Hood",
+        "J_Sec_C_Hood_end"
+      ],
+      "name": "Hood_0",
+      "stiffness": 0.75
+    },
+    {
+      "colliders": [
+        {
+          "bone": "J_Bip_C_Head",
+          "offset": [
+            3.70200723e-08,
+            0.100390553,
+            0.00466289371
+          ],
+          "radius": 0.105,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            -0.000448733568,
+            -0.009898424,
+            0.00134825078
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            0.07446918,
+            -0.0133666992,
+            0.0008192642
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            0.149387091,
+            -0.0168349743,
+            0.00029027788
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            0.000448718667,
+            -0.009898424,
+            0.00134818885
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            -0.0744691938,
+            -0.01336658,
+            0.0008192919
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            -0.149387121,
+            -0.0168348551,
+            0.000290395226
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            -0.0,
+            0.0,
+            3.7252903e-09
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.04982865,
+            -0.000125050545,
+            -0.004134112
+          ],
+          "radius": 0.0350000039,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.09965733,
+            -0.00024998188,
+            -0.008268229
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.149485976,
+            -0.000375032425,
+            -0.0124023454
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.04982868,
+            -0.000124931335,
+            -0.00413397327
+          ],
+          "radius": 0.035,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.09965733,
+            -0.000249862671,
+            -0.008267947
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.149485976,
+            -0.0003746748,
+            -0.01240192
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_Hand",
+          "offset": [
+            0.0199317336,
+            -0.0001206398,
+            -0.00164841488
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_Hand",
+          "offset": [
+            -0.0199316144,
+            -0.000120520592,
+            -0.00164836273
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            -5.23868948e-10,
+            0.000703811646,
+            -0.009975202
+          ],
+          "radius": 0.1,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            0.0499999933,
+            0.0641349554,
+            0.01454995
+          ],
+          "radius": 0.07,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            -0.05000001,
+            0.0641349554,
+            0.0145499548
+          ],
+          "radius": 0.07,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_Spine",
+          "offset": [
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "radius": 0.11999999,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_Neck",
+          "offset": [
+            5.58793545e-09,
+            0.02753079,
+            -0.0176368579
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        }
+      ],
+      "drag": 0.4,
+      "gravity_dir": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "gravity_power": 0.0,
+      "hit_radius": 0.0120065063,
+      "joint_settings": [
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.0120065063,
+          "stiffness": 0.4
+        },
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.0120065063,
+          "stiffness": 0.4
+        }
+      ],
+      "joints": [
+        "HairJoint-82c4c5e8-c368-4b6e-a504-480e4f60cb69",
+        "HairJoint-6913a169-83d6-4677-bef5-9153b9d344b0"
+      ],
+      "name": "group_2_0",
+      "stiffness": 0.4
+    },
+    {
+      "colliders": [
+        {
+          "bone": "J_Bip_C_Head",
+          "offset": [
+            3.70200723e-08,
+            0.100390553,
+            0.00466289371
+          ],
+          "radius": 0.105,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            -0.000448733568,
+            -0.009898424,
+            0.00134825078
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            0.07446918,
+            -0.0133666992,
+            0.0008192642
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            0.149387091,
+            -0.0168349743,
+            0.00029027788
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            0.000448718667,
+            -0.009898424,
+            0.00134818885
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            -0.0744691938,
+            -0.01336658,
+            0.0008192919
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            -0.149387121,
+            -0.0168348551,
+            0.000290395226
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            -0.0,
+            0.0,
+            3.7252903e-09
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.04982865,
+            -0.000125050545,
+            -0.004134112
+          ],
+          "radius": 0.0350000039,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.09965733,
+            -0.00024998188,
+            -0.008268229
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.149485976,
+            -0.000375032425,
+            -0.0124023454
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.04982868,
+            -0.000124931335,
+            -0.00413397327
+          ],
+          "radius": 0.035,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.09965733,
+            -0.000249862671,
+            -0.008267947
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.149485976,
+            -0.0003746748,
+            -0.01240192
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_Hand",
+          "offset": [
+            0.0199317336,
+            -0.0001206398,
+            -0.00164841488
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_Hand",
+          "offset": [
+            -0.0199316144,
+            -0.000120520592,
+            -0.00164836273
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            -5.23868948e-10,
+            0.000703811646,
+            -0.009975202
+          ],
+          "radius": 0.1,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            0.0499999933,
+            0.0641349554,
+            0.01454995
+          ],
+          "radius": 0.07,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            -0.05000001,
+            0.0641349554,
+            0.0145499548
+          ],
+          "radius": 0.07,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_Spine",
+          "offset": [
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "radius": 0.11999999,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_Neck",
+          "offset": [
+            5.58793545e-09,
+            0.02753079,
+            -0.0176368579
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        }
+      ],
+      "drag": 0.4,
+      "gravity_dir": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "gravity_power": 0.0,
+      "hit_radius": 0.00823769,
+      "joint_settings": [
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.00823769,
+          "stiffness": 0.4
+        },
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.00823769,
+          "stiffness": 0.4
+        }
+      ],
+      "joints": [
+        "HairJoint-bc61f9e8-5a12-490f-91d8-adc307a33d51",
+        "HairJoint-8f43ae4e-2d2a-4f61-a26c-6397e3169d38"
+      ],
+      "name": "group_3_0",
+      "stiffness": 0.4
+    },
+    {
+      "colliders": [
+        {
+          "bone": "J_Bip_C_Head",
+          "offset": [
+            3.70200723e-08,
+            0.100390553,
+            0.00466289371
+          ],
+          "radius": 0.105,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            -0.000448733568,
+            -0.009898424,
+            0.00134825078
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            0.07446918,
+            -0.0133666992,
+            0.0008192642
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            0.149387091,
+            -0.0168349743,
+            0.00029027788
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            0.000448718667,
+            -0.009898424,
+            0.00134818885
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            -0.0744691938,
+            -0.01336658,
+            0.0008192919
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            -0.149387121,
+            -0.0168348551,
+            0.000290395226
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            -0.0,
+            0.0,
+            3.7252903e-09
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.04982865,
+            -0.000125050545,
+            -0.004134112
+          ],
+          "radius": 0.0350000039,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.09965733,
+            -0.00024998188,
+            -0.008268229
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.149485976,
+            -0.000375032425,
+            -0.0124023454
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.04982868,
+            -0.000124931335,
+            -0.00413397327
+          ],
+          "radius": 0.035,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.09965733,
+            -0.000249862671,
+            -0.008267947
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.149485976,
+            -0.0003746748,
+            -0.01240192
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_Hand",
+          "offset": [
+            0.0199317336,
+            -0.0001206398,
+            -0.00164841488
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_Hand",
+          "offset": [
+            -0.0199316144,
+            -0.000120520592,
+            -0.00164836273
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            -5.23868948e-10,
+            0.000703811646,
+            -0.009975202
+          ],
+          "radius": 0.1,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            0.0499999933,
+            0.0641349554,
+            0.01454995
+          ],
+          "radius": 0.07,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            -0.05000001,
+            0.0641349554,
+            0.0145499548
+          ],
+          "radius": 0.07,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_Spine",
+          "offset": [
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "radius": 0.11999999,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_Neck",
+          "offset": [
+            5.58793545e-09,
+            0.02753079,
+            -0.0176368579
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        }
+      ],
+      "drag": 0.4,
+      "gravity_dir": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "gravity_power": 0.0,
+      "hit_radius": 0.01,
+      "joint_settings": [
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.01,
+          "stiffness": 0.4
+        },
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.01,
+          "stiffness": 0.4
+        }
+      ],
+      "joints": [
+        "HairJoint-49aba0e8-6a83-47ea-9815-8f6a5c5011f4",
+        "HairJoint-339a9df3-f3b7-4ac0-a2ac-4beee1db40bc"
+      ],
+      "name": "group_4_0",
+      "stiffness": 0.4
+    },
+    {
+      "colliders": [
+        {
+          "bone": "J_Bip_C_Head",
+          "offset": [
+            3.70200723e-08,
+            0.100390553,
+            0.00466289371
+          ],
+          "radius": 0.105,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            -0.000448733568,
+            -0.009898424,
+            0.00134825078
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            0.07446918,
+            -0.0133666992,
+            0.0008192642
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            0.149387091,
+            -0.0168349743,
+            0.00029027788
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            0.000448718667,
+            -0.009898424,
+            0.00134818885
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            -0.0744691938,
+            -0.01336658,
+            0.0008192919
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            -0.149387121,
+            -0.0168348551,
+            0.000290395226
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            -0.0,
+            0.0,
+            3.7252903e-09
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.04982865,
+            -0.000125050545,
+            -0.004134112
+          ],
+          "radius": 0.0350000039,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.09965733,
+            -0.00024998188,
+            -0.008268229
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.149485976,
+            -0.000375032425,
+            -0.0124023454
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.04982868,
+            -0.000124931335,
+            -0.00413397327
+          ],
+          "radius": 0.035,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.09965733,
+            -0.000249862671,
+            -0.008267947
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.149485976,
+            -0.0003746748,
+            -0.01240192
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_Hand",
+          "offset": [
+            0.0199317336,
+            -0.0001206398,
+            -0.00164841488
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_Hand",
+          "offset": [
+            -0.0199316144,
+            -0.000120520592,
+            -0.00164836273
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            -5.23868948e-10,
+            0.000703811646,
+            -0.009975202
+          ],
+          "radius": 0.1,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            0.0499999933,
+            0.0641349554,
+            0.01454995
+          ],
+          "radius": 0.07,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            -0.05000001,
+            0.0641349554,
+            0.0145499548
+          ],
+          "radius": 0.07,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_Spine",
+          "offset": [
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "radius": 0.11999999,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_Neck",
+          "offset": [
+            5.58793545e-09,
+            0.02753079,
+            -0.0176368579
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        }
+      ],
+      "drag": 0.4,
+      "gravity_dir": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "gravity_power": 0.0,
+      "hit_radius": 0.0298350528,
+      "joint_settings": [
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.0298350528,
+          "stiffness": 0.797697365
+        },
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.0298350528,
+          "stiffness": 0.797697365
+        }
+      ],
+      "joints": [
+        "HairJoint-d0ad1cb1-a563-4a34-9909-75e7e2d389d4",
+        "HairJoint-a39a88ff-cc9b-490a-8c17-af03ede48e69"
+      ],
+      "name": "group_5_0",
+      "stiffness": 0.797697365
+    },
+    {
+      "colliders": [
+        {
+          "bone": "J_Bip_C_Head",
+          "offset": [
+            3.70200723e-08,
+            0.100390553,
+            0.00466289371
+          ],
+          "radius": 0.105,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            -0.000448733568,
+            -0.009898424,
+            0.00134825078
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            0.07446918,
+            -0.0133666992,
+            0.0008192642
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            0.149387091,
+            -0.0168349743,
+            0.00029027788
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            0.000448718667,
+            -0.009898424,
+            0.00134818885
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            -0.0744691938,
+            -0.01336658,
+            0.0008192919
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            -0.149387121,
+            -0.0168348551,
+            0.000290395226
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            -0.0,
+            0.0,
+            3.7252903e-09
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.04982865,
+            -0.000125050545,
+            -0.004134112
+          ],
+          "radius": 0.0350000039,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.09965733,
+            -0.00024998188,
+            -0.008268229
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.149485976,
+            -0.000375032425,
+            -0.0124023454
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.04982868,
+            -0.000124931335,
+            -0.00413397327
+          ],
+          "radius": 0.035,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.09965733,
+            -0.000249862671,
+            -0.008267947
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.149485976,
+            -0.0003746748,
+            -0.01240192
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_Hand",
+          "offset": [
+            0.0199317336,
+            -0.0001206398,
+            -0.00164841488
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_Hand",
+          "offset": [
+            -0.0199316144,
+            -0.000120520592,
+            -0.00164836273
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            -5.23868948e-10,
+            0.000703811646,
+            -0.009975202
+          ],
+          "radius": 0.1,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            0.0499999933,
+            0.0641349554,
+            0.01454995
+          ],
+          "radius": 0.07,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            -0.05000001,
+            0.0641349554,
+            0.0145499548
+          ],
+          "radius": 0.07,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_Spine",
+          "offset": [
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "radius": 0.11999999,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_Neck",
+          "offset": [
+            5.58793545e-09,
+            0.02753079,
+            -0.0176368579
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        }
+      ],
+      "drag": 0.4,
+      "gravity_dir": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "gravity_power": 0.0,
+      "hit_radius": 0.0251545683,
+      "joint_settings": [
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.0251545683,
+          "stiffness": 0.8
+        },
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.0251545683,
+          "stiffness": 0.8
+        }
+      ],
+      "joints": [
+        "HairJoint-ae3025ea-7a15-4b14-b090-b06fd78b1f63",
+        "HairJoint-167fcdf0-79dc-43c6-8e43-5e998fa080f7"
+      ],
+      "name": "group_6_0",
+      "stiffness": 0.8
+    },
+    {
+      "colliders": [
+        {
+          "bone": "J_Bip_C_Head",
+          "offset": [
+            3.70200723e-08,
+            0.100390553,
+            0.00466289371
+          ],
+          "radius": 0.105,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            -0.000448733568,
+            -0.009898424,
+            0.00134825078
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            0.07446918,
+            -0.0133666992,
+            0.0008192642
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            0.149387091,
+            -0.0168349743,
+            0.00029027788
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            0.000448718667,
+            -0.009898424,
+            0.00134818885
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            -0.0744691938,
+            -0.01336658,
+            0.0008192919
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            -0.149387121,
+            -0.0168348551,
+            0.000290395226
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            -0.0,
+            0.0,
+            3.7252903e-09
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.04982865,
+            -0.000125050545,
+            -0.004134112
+          ],
+          "radius": 0.0350000039,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.09965733,
+            -0.00024998188,
+            -0.008268229
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.149485976,
+            -0.000375032425,
+            -0.0124023454
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.04982868,
+            -0.000124931335,
+            -0.00413397327
+          ],
+          "radius": 0.035,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.09965733,
+            -0.000249862671,
+            -0.008267947
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.149485976,
+            -0.0003746748,
+            -0.01240192
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_Hand",
+          "offset": [
+            0.0199317336,
+            -0.0001206398,
+            -0.00164841488
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_Hand",
+          "offset": [
+            -0.0199316144,
+            -0.000120520592,
+            -0.00164836273
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            -5.23868948e-10,
+            0.000703811646,
+            -0.009975202
+          ],
+          "radius": 0.1,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            0.0499999933,
+            0.0641349554,
+            0.01454995
+          ],
+          "radius": 0.07,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            -0.05000001,
+            0.0641349554,
+            0.0145499548
+          ],
+          "radius": 0.07,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_Spine",
+          "offset": [
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "radius": 0.11999999,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_Neck",
+          "offset": [
+            5.58793545e-09,
+            0.02753079,
+            -0.0176368579
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        }
+      ],
+      "drag": 0.4,
+      "gravity_dir": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "gravity_power": 0.0,
+      "hit_radius": 0.01,
+      "joint_settings": [
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.01,
+          "stiffness": 0.4
+        },
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.01,
+          "stiffness": 0.4
+        }
+      ],
+      "joints": [
+        "HairJoint-6813f7c8-fd84-41ff-8372-ac83eaf2910c",
+        "HairJoint-1e5424e1-c68a-4f59-8efe-3c358d085041"
+      ],
+      "name": "group_7_0",
+      "stiffness": 0.4
+    },
+    {
+      "colliders": [
+        {
+          "bone": "J_Bip_C_Head",
+          "offset": [
+            3.70200723e-08,
+            0.100390553,
+            0.00466289371
+          ],
+          "radius": 0.105,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            -0.000448733568,
+            -0.009898424,
+            0.00134825078
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            0.07446918,
+            -0.0133666992,
+            0.0008192642
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            0.149387091,
+            -0.0168349743,
+            0.00029027788
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            0.000448718667,
+            -0.009898424,
+            0.00134818885
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            -0.0744691938,
+            -0.01336658,
+            0.0008192919
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            -0.149387121,
+            -0.0168348551,
+            0.000290395226
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            -0.0,
+            0.0,
+            3.7252903e-09
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.04982865,
+            -0.000125050545,
+            -0.004134112
+          ],
+          "radius": 0.0350000039,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.09965733,
+            -0.00024998188,
+            -0.008268229
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.149485976,
+            -0.000375032425,
+            -0.0124023454
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.04982868,
+            -0.000124931335,
+            -0.00413397327
+          ],
+          "radius": 0.035,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.09965733,
+            -0.000249862671,
+            -0.008267947
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.149485976,
+            -0.0003746748,
+            -0.01240192
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_Hand",
+          "offset": [
+            0.0199317336,
+            -0.0001206398,
+            -0.00164841488
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_Hand",
+          "offset": [
+            -0.0199316144,
+            -0.000120520592,
+            -0.00164836273
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            -5.23868948e-10,
+            0.000703811646,
+            -0.009975202
+          ],
+          "radius": 0.1,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            0.0499999933,
+            0.0641349554,
+            0.01454995
+          ],
+          "radius": 0.07,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            -0.05000001,
+            0.0641349554,
+            0.0145499548
+          ],
+          "radius": 0.07,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_Spine",
+          "offset": [
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "radius": 0.11999999,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_Neck",
+          "offset": [
+            5.58793545e-09,
+            0.02753079,
+            -0.0176368579
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        }
+      ],
+      "drag": 0.4,
+      "gravity_dir": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "gravity_power": 0.0,
+      "hit_radius": 0.01,
+      "joint_settings": [
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.01,
+          "stiffness": 0.8
+        },
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.01,
+          "stiffness": 0.8
+        }
+      ],
+      "joints": [
+        "HairJoint-e61a81b6-23bf-408c-b807-2ba06ec8435e",
+        "HairJoint-df0106a2-645a-4bf7-89e5-4d5b46ceadf8"
+      ],
+      "name": "group_8_0",
+      "stiffness": 0.8
+    },
+    {
+      "colliders": [
+        {
+          "bone": "J_Bip_C_Head",
+          "offset": [
+            3.70200723e-08,
+            0.100390553,
+            0.00466289371
+          ],
+          "radius": 0.105,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            -0.000448733568,
+            -0.009898424,
+            0.00134825078
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            0.07446918,
+            -0.0133666992,
+            0.0008192642
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "offset": [
+            0.149387091,
+            -0.0168349743,
+            0.00029027788
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            0.000448718667,
+            -0.009898424,
+            0.00134818885
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            -0.0744691938,
+            -0.01336658,
+            0.0008192919
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "offset": [
+            -0.149387121,
+            -0.0168348551,
+            0.000290395226
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            -0.0,
+            0.0,
+            3.7252903e-09
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.04982865,
+            -0.000125050545,
+            -0.004134112
+          ],
+          "radius": 0.0350000039,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.09965733,
+            -0.00024998188,
+            -0.008268229
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "offset": [
+            0.149485976,
+            -0.000375032425,
+            -0.0124023454
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.04982868,
+            -0.000124931335,
+            -0.00413397327
+          ],
+          "radius": 0.035,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.09965733,
+            -0.000249862671,
+            -0.008267947
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "offset": [
+            -0.149485976,
+            -0.0003746748,
+            -0.01240192
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_L_Hand",
+          "offset": [
+            0.0199317336,
+            -0.0001206398,
+            -0.00164841488
+          ],
+          "radius": 0.03,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_R_Hand",
+          "offset": [
+            -0.0199316144,
+            -0.000120520592,
+            -0.00164836273
+          ],
+          "radius": 0.0300000031,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            -5.23868948e-10,
+            0.000703811646,
+            -0.009975202
+          ],
+          "radius": 0.1,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            0.0499999933,
+            0.0641349554,
+            0.01454995
+          ],
+          "radius": 0.07,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "offset": [
+            -0.05000001,
+            0.0641349554,
+            0.0145499548
+          ],
+          "radius": 0.07,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_Spine",
+          "offset": [
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "radius": 0.11999999,
+          "shape": "sphere",
+          "tail": null
+        },
+        {
+          "bone": "J_Bip_C_Neck",
+          "offset": [
+            5.58793545e-09,
+            0.02753079,
+            -0.0176368579
+          ],
+          "radius": 0.05,
+          "shape": "sphere",
+          "tail": null
+        }
+      ],
+      "drag": 0.4,
+      "gravity_dir": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "gravity_power": 0.0,
+      "hit_radius": 0.01,
+      "joint_settings": [
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.01,
+          "stiffness": 0.8
+        },
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            -0.0,
+            -1.0,
+            -0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.01,
+          "stiffness": 0.8
+        }
+      ],
+      "joints": [
+        "HairJoint-b527190d-90df-4e57-9a86-3b3808e32454",
+        "HairJoint-4f7293a0-9c06-4bdc-952a-52532b800cae"
+      ],
+      "name": "group_9_0",
+      "stiffness": 0.8
+    }
+  ]
+}

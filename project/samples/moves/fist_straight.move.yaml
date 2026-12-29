@@ -1,0 +1,54 @@
+# A straight punch from the rear hand. Full commitment loads with a turn away, then hips, chest and
+# shoulder fire in that order behind a step; a light fighter snaps the arm out from its guard with
+# the body barely turning (a jab-like straight).
+id: fist_straight
+kind: attack
+striker: hand
+params:
+  target_distance: 0.85
+  hook: 0.0
+  stance_depth: [0.35, 0.45]
+  steps: {lead: [0.22, 0.0]}
+  step_lift: 0.05
+  foot_pivot: 0.6
+initial: {extend: 0, guard: 0.9, roll: 90, crouch: 0.06}
+contact: {phase: strike, at: 0.85}
+phases:
+  - name: windup
+    duration: [0.1, 0.26]
+    ease: in_out
+    keys:
+      coil: [-28, -34]
+      yaw: [-14, -18]
+      crouch: [0.12, 0.15]
+      lean: 3
+      extend: -0.05
+  - name: hold
+    duration: [0.0, 0.06]
+    ease: hold
+  - name: strike
+    duration: [0.04, 0.08]
+    ease: snap
+    keys:
+      extend: 1.0
+      roll: {range: [0, 20], by: -precision}
+      coil: [40, 48]
+      yaw: [24, 30]
+      lean: [12, 16]
+      lunge: [0.2, 0.25]
+      step_lead: 1
+  - name: follow
+    duration: [0.06, 0.14]
+    ease: out
+    keys:
+      coil: {range: [44, 56], by: flourish}
+  - name: recover
+    duration: [0.18, 0.34]
+    ease: in_out
+    keys:
+      extend: 0
+      roll: 90
+      coil: 0
+      yaw: 0
+      lean: 0
+      crouch: 0.06

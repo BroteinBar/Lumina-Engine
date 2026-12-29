@@ -1,0 +1,34 @@
+{
+ "expressions": [
+  "aa",
+  "angry",
+  "blink",
+  "blinkLeft",
+  "blinkRight",
+  "ee",
+  "happy",
+  "ih",
+  "neutral",
+  "oh",
+  "ou",
+  "relaxed",
+  "sad",
+  "surprised"
+ ],
+ "face_width": 0.22373,
+ "format": "lumina_base/1",
+ "heads_tall": 6.421,
+ "height_m": 1.8062,
+ "id": "vroid_male",
+ "sex": "male",
+ "shoulder_face_widths": 1.809,
+ "source": {
+  "file": "HairSample_Male.vrm",
+  "license": "CC0",
+  "sha256": "7aeca142dabbc26ba0f5b9c998c8f3cb6df341287d67788427ac837223785a3f"
+ },
+ "tags": [
+  "male"
+ ],
+ "thumbnail": "thumb.png"
+}

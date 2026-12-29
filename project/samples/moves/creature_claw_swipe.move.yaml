@@ -1,0 +1,50 @@
+# A claw swipe with a front leg: the forequarters rear back as the paw lifts high, then the paw
+# rakes down through the target while the body drops in behind it. The paw's plane is vertical:
+# 0 = straight ahead at shoulder height, + up, - down.
+id: creature_claw_swipe
+kind: attack
+striker: leg_fl
+params:
+  target_distance: [1.6, 1.8]
+  plane_tilt: 86
+  plane_yaw: [-12, -4]
+  foot_pivot: 0.0
+  look: 1.0
+initial: {lift: 0, extend: 0, swing: -60}
+contact: {phase: strike, at: 0.6}
+phases:
+  - name: windup
+    duration: [0.18, 0.4]
+    ease: in_out
+    keys:
+      lift: 1
+      extend: 0.55
+      swing: [55, 70]
+      pitch: [-8, -12]
+      lunge: -0.06
+      jaw: [10, 18]
+  - name: strike
+    duration: [0.06, 0.1]
+    ease: snap
+    keys:
+      extend: 1.0
+      swing: [-30, -40]
+      pitch: [5, 8]
+      lunge: [0.18, 0.24]
+      lean: [4, 6]
+  - name: follow
+    duration: [0.08, 0.16]
+    ease: out
+    keys:
+      swing: [-55, -65]
+      extend: 0.75
+  - name: recover
+    duration: [0.25, 0.42]
+    ease: in_out
+    keys:
+      lift: 0
+      extend: 0
+      swing: -60
+      pitch: 0
+      lean: 0
+      jaw: 0

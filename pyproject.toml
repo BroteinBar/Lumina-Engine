@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lumina-compiler"
+version = "0.1.0"
+description = "Deterministic VRM 1.0 / 0.x + weapon prop compiler for the Lumina 2.5D anime battle engine"
+license = "MPL-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.21", "Pillow>=9.0", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+forge = ["scipy>=1.10"]
+
+[project.scripts]
+lumina-compile = "lumina_compiler.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "compiler"}
+packages = ["lumina_compiler", "lumina_compiler.forge", "lumina_compiler.motion_gen"]
+
+[tool.setuptools.package-data]
+"lumina_compiler" = ["assets/canonical_anime_head.glb", "native/*", "native/*/*"]
+"lumina_compiler.forge" = ["workers/*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

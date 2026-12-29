@@ -1,0 +1,8 @@
+# Neutral front, face_capture.gd at 800 x 450, RTMW 384 x 288.
+version: 1
+ratios:
+  eye_h_over_w: 0.331117
+  eye_w_over_face_w: 0.217628
+  eye_gap_over_eye_w: 1.369802
+  jaw_w_over_face_w: 0.740077
+  chin_w_over_face_w: 0.41329

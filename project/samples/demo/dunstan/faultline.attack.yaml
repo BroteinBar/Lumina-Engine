@@ -1,0 +1,57 @@
+# Faultline: one long swing. He heaves the maul up over his right shoulder and brings it down in front of him, from right to left; it does not stop there. Its weight pulls him low
+# and on round to his left, dragging it once all the way about, until it comes through a second time at the height of the ribs. Every beat is pushed by the one before.
+# `grip` keeps both hands on one shaft, `high` has it really raised, `stand` gets him up again at the end, `bow` stops his trunk
+# from folding flat, which hides his face behind the gorget.
+version: 1
+id: dunstan
+name: Faultline
+hero: {stance: art/front.png, turned: 0, plate: 18, collar: 11}      # his back is in a breastplate and his neck in a gorget: he bends at the hips
+weapon: {length: 1.22, hand: right}
+moves:
+  faultline:
+    manner: heavy
+    two_hands: [[0, 1], [7.5, 1]]
+    # where the maul points is said outright: over his head, straight down in front of him, dragged round behind, then level through the ribs and on to his left
+    blade: [[0, [0.0, -1.0, 0.02]], [0.1, [0.0, -1.0, 0.02]], [0.45, [-0.3, -0.78, 0.5]], [0.65, [-0.75, -0.6, 0.0]], [0.85, [-0.95, 0.05, 0.1]], [1.05, [-0.65, 0.7, -0.2]], [1.3, [-0.25, 0.8, -0.55]], [1.70, [-0.3, 0.5, -0.8]], [1.87, [-0.15, 0.95, -0.1]], [1.98, [-0.35, 0.6, 0.72]], [2.07, [-0.45, -0.2, 0.87]], [2.15, [-0.42, -0.75, 0.45]], [2.32, [-0.36, -0.75, 0.48]], [2.48, [0.45, -0.65, 0.6]], [2.66, [0.9, -0.45, 0.1]], [2.87, [0.6, -0.4, -0.7]], [3.03, [-0.2, -0.28, -0.95]], [3.19, [-0.95, -0.12, -0.3]], [3.32, [-0.75, 0.0, 0.65]], [3.43, [-0.05, 0.03, 1.0]], [3.56, [0.62, 0.05, 0.78]], [3.72, [0.92, 0.12, 0.35]], [4.1, [0.8, 0.25, 0.5]], [4.5, [0.4, 0.1, 0.9]], [5.0, [0.2, -0.3, 0.93]], [5.7, [0.15, -0.6, 0.78]], [6.35, [0.0, -1.0, 0.02]], [9.0, [0.0, -1.0, 0.02]]]
+    # it stands on its head before him, long side ahead, until he takes it up, and he sets it down there again; after the last blow it does not roll over any more
+    faces: [[0, [0, 0, 1], 1], [0.15, [0, 0, 1], 1], [0.5, [0, 0.5, 0.8], 0], [4.3, [-0.6, 0.6, 0.5], 0], [4.7, [-0.2, 0.8, 0.4], 1], [5.7, [0.0, 0.7, 0.7], 1], [6.35, [0, 0, 1], 1]]
+    grip_at: [[0, [-0.06, 1.15, 0.5], 1], [0.1, [-0.06, 1.15, 0.5], 1], [0.5, [0.05, 1.1, 0.48], 0], [5.5, [0.1, 1.05, 0.5], 0], [6.35, [-0.13, 1.15, 0.53], 1]]
+    hands_apart: [[0, 0.17], [0.15, 0.17], [0.5, 0.32], [4.7, 0.32], [6.2, 0.17]]
+    # upright it is leaned on, thumbs up: each fist turns over by itself, so one always has it
+    fists_turned: [[0, 1, 1], [0.05, 1, 1], [0.3, 0, 1], [0.5, 0, 0], [5.75, 0, 0], [6.05, 0, 1], [6.4, 1, 1]]
+    leans: [[4.7, 1], [5.2, 5], [6.0, 5], [6.9, 5]]
+    said:
+      - {name: guard, kind: hold, hand: both, seconds: 0.5, to: [0, 0], facing: [[0.45, -30]], grip: 0.32, takes: 32, say: ["A big strong man stands in a wide stance, holding a heavy sledgehammer with both hands low in front of him.", "A person stands with knees bent, holding a baseball bat with both hands low in front of the belly.", "A strong man stands ready with an axe held in both hands in front of him."]}
+      - {name: haul, kind: load, hand: both, seconds: 0.95, to: [0.05, 0.35], facing: [[0.9, -45]], grip: 0.32, high: 0.12, takes: 60, say: ["A person chops wood with an axe, raising it high over the head with both hands.", "A strong man swings a heavy axe up over his head with both hands, stepping forward.", "An angry heavy man raises a sledgehammer high above his head with both hands.", "A person lifts a heavy pickaxe high over the right shoulder with both hands."]}
+      - {name: slam, kind: blow, hand: both, seconds: 0.7, to: [0.05, 0.85], facing: [[0.65, 10]], grip: 0.34, bow: 0.33, takes: 96, say: ["A person chops wood hard with an axe, swinging it down with both hands and bending the knees.", "An angry heavy man steps forward and smashes a sledgehammer down onto the ground with both hands.", "A strong man swings a pickaxe down into the ground with both hands and his whole body weight.", "A strong man chops down hard with a heavy axe held in both hands, bending deep at the knees with a straight back.", "A strong man drops into a deep lunge and smashes a heavy hammer down in front of him with both hands, his back straight."]}
+      - {name: drag, kind: load, hand: both, seconds: 0.5, to: [0.05, 0.95], facing: [[0.45, 80]], bow: 0.33, grip: 0.36, takes: 72, say: ["A heavy man bent low turns to his left, dragging a heavy hammer along the ground with both hands.", "An athlete bends low and turns left, pulling a heavy weight around with both hands.", "A strong man in a low stance pivots to the left, swinging a heavy bat low with both hands."]}
+      - {name: whirl, kind: blow, hand: both, seconds: 1.15, to: [0.08, 1.2], facing: [[0.3, 170], [0.65, 280], [1.1, 380]], grip: 0.38, bow: 0.33, takes: 96, say: ["An athlete does the hammer throw, spinning around with both arms stretched out.", "An angry heavy man spins around in a full turn swinging a huge hammer with both hands at full force.", "A person spins around and swings a baseball bat with both hands with full force.", "A heavy man turns all the way around, swinging a heavy sledgehammer at arm's length with both hands."]}
+      - {name: carry, kind: hold, hand: both, seconds: 0.7, to: [0.08, 1.2], facing: [[0.6, 15]], lean: 0.25, grip: 0.36, stand: 0.84, takes: 48, say: ["A heavy man catches his balance in a wide stance after a hard swing.", "A strong man stops himself in a wide stance, holding a heavy hammer low at his left side with both hands.", "A person finishes a baseball swing and stands with feet wide apart."]}
+      - {name: home, kind: exit, hand: both, seconds: 1.6, to: [0, 0.05], facing: [[1.5, -25]], grip: 0.36, stand: 0.93, takes: 60, say: ["A big man walks backward slowly, both hands low in front of him, standing upright.", "A strong man takes heavy steps backward and stands up straight, holding a hammer low with both hands.", "A person walks backward carrying a heavy pole in both hands."]}
+  # at rest the maul stands on the floor before him, in the hold the attack ends in: his arms hang on it and carry nothing
+  idle:
+    two_hands: [[0, 1], [4, 1]]
+    blade: [[0, [0.0, -1.0, 0.02]], [9, [0.0, -1.0, 0.02]]]
+    # he stands opened by 42 degrees here and not in the attack: the same place and way, told from there
+    faces: [[0, [0.669, 0, 0.743]]]
+    grip_at: [[0, [0.29, 1.15, 0.41], 1]]
+    hands_apart: [[0, 0.17]]
+    fists_turned: [[0, 1, 1]]
+    leans: [[0, 5], [3.6, 5]]
+    breathes: 4.0                                             # he stands and breathes; turning about a hammer that does not turn, he would wriggle
+    said:
+      - {name: wait, kind: hold, hand: both, seconds: 3.6, to: [0, 0], begins: {move: faultline, turned: 42}, loop: true, takes: 32, say: ["A big strong man stands in a wide stance, breathing calmly, holding a heavy sledgehammer with both hands low in front of him."]}
+  faultline_ready:
+    after: {move: faultline}
+    two_hands: [[0, 1], [9, 1]]
+    # where the maul points is said outright: over his head, straight down in front of him, dragged round behind, then level through the ribs and on to his left
+    blade: [[0, [0.0, -1.0, 0.02]], [0.1, [0.0, -1.0, 0.02]], [0.45, [-0.3, -0.78, 0.5]], [0.65, [-0.75, -0.6, 0.0]], [0.85, [-0.95, 0.05, 0.1]], [1.05, [-0.65, 0.7, -0.2]], [1.3, [-0.25, 0.8, -0.55]], [1.70, [-0.3, 0.5, -0.8]], [1.87, [-0.15, 0.95, -0.1]], [1.98, [-0.35, 0.6, 0.72]], [2.07, [-0.45, -0.2, 0.87]], [2.15, [-0.42, -0.75, 0.45]], [2.32, [-0.36, -0.75, 0.48]], [2.48, [0.45, -0.65, 0.6]], [2.66, [0.9, -0.45, 0.1]], [2.87, [0.6, -0.4, -0.7]], [3.03, [-0.2, -0.28, -0.95]], [3.19, [-0.95, -0.12, -0.3]], [3.32, [-0.75, 0.0, 0.65]], [3.43, [-0.05, 0.03, 1.0]], [3.56, [0.62, 0.05, 0.78]], [3.72, [0.92, 0.12, 0.35]], [4.1, [0.8, 0.25, 0.5]], [4.5, [0.4, 0.1, 0.9]], [5.0, [0.2, -0.3, 0.93]], [5.7, [0.15, -0.6, 0.78]], [6.35, [0.0, -1.0, 0.02]], [9.0, [0.0, -1.0, 0.02]]]
+    # it stands on its head before him, long side ahead, until he takes it up, and he sets it down there again; after the last blow it does not roll over any more
+    faces: [[0, [0, 0, 1], 1], [0.15, [0, 0, 1], 1], [0.5, [0, 0.5, 0.8], 0], [4.3, [-0.6, 0.6, 0.5], 0], [4.7, [-0.2, 0.8, 0.4], 1], [5.7, [0.0, 0.7, 0.7], 1], [6.35, [0, 0, 1], 1]]
+    grip_at: [[0, [-0.06, 1.15, 0.5], 1], [0.1, [-0.06, 1.15, 0.5], 1], [0.5, [0.05, 1.1, 0.48], 0], [5.5, [0.1, 1.05, 0.5], 0], [6.35, [-0.13, 1.15, 0.53], 1]]
+    hands_apart: [[0, 0.17], [0.15, 0.17], [0.5, 0.32], [4.7, 0.32], [6.2, 0.17]]
+    # upright it is leaned on, thumbs up: each fist turns over by itself, so one always has it
+    fists_turned: [[0, 1, 1], [0.05, 1, 1], [0.3, 0, 1], [0.5, 0, 0], [5.75, 0, 0], [6.05, 0, 1], [6.4, 1, 1]]
+    leans: [[4.7, 1], [5.2, 5], [6.0, 5], [6.9, 5]]
+    said:
+      - {name: ready, kind: hold, hand: both, seconds: 0.9, to: [0, 0], into: {move: faultline}, facing: [[0.85, -30]], grip: 0.34, takes: 28, say: ["A big strong man stands in a wide stance, holding a heavy sledgehammer with both hands low in front of him."]}

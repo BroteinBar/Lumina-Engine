@@ -1,0 +1,111 @@
+# Skarn shows what he can do: roar, pounce, claw, bite
+version: 1
+id: skarn_reel
+duration_ticks: 470
+default_pose_fps: 30
+caster: left_0
+target: right_0
+return:
+  reset_root: true
+  actor: left_0
+  ticks: 24
+  arc: 0.0
+tracks:
+  camera:
+  - t: 0
+    space: world
+    pos:
+    - -2.9
+    - 0.75
+    - 3.0
+    look_at:
+    - -0.9
+    - 0.5
+    - 0.0
+    fov: 34
+  - t: 90
+    space: world
+    pos:
+    - 0.5
+    - 0.45
+    - 2.2
+    look_at:
+    - -0.75
+    - 0.62
+    - 0.0
+    fov: 38
+    blend_ticks: 40
+  - t: 205
+    space: world
+    pos:
+    - 0.1
+    - 1.0
+    - 4.6
+    look_at:
+    - 0.2
+    - 0.62
+    - 0.0
+    fov: 32
+    blend_ticks: 14
+  moves:
+  - stage_id: roar
+    t: 100
+    actor: caster
+    move: creature_roar
+    style: heavy_deliberate
+  - stage_id: pounce
+    t: 220
+    actor: caster
+    pursue: right_0
+    move: creature_pounce
+    style: heavy_deliberate
+    hits:
+    - at: contact
+      hit_index: 1
+      target: target
+      strength: 1.2
+      target_reaction: hit_heavy
+    fx:
+    - at: contact
+      type: hit_impact
+      impact_scale: 0.5
+      anchor: target.chest
+      duration: 10
+  - stage_id: claw
+    after: pounce
+    gap_ticks: 8
+    actor: caster
+    pursue: right_0
+    move: creature_claw_swipe
+    style: heavy_deliberate
+    hits:
+    - at: contact
+      hit_index: 2
+      target: target
+      strength: 1.0
+      target_reaction: hit_light
+    fx:
+    - at: contact
+      type: hit_impact
+      impact_scale: 0.4
+      anchor: target.chest
+      duration: 9
+  - stage_id: bite
+    after: claw
+    gap_ticks: 8
+    actor: caster
+    pursue: right_0
+    move: creature_bite_lunge
+    style: heavy_deliberate
+    hits:
+    - at: contact
+      hit_index: 3
+      target: target
+      strength: 1.4
+      target_reaction: hit_heavy
+    fx:
+    - at: contact
+      type: hit_impact
+      impact_scale: 0.6
+      anchor: target.chest
+      duration: 10

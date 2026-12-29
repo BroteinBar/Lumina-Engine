@@ -1,0 +1,15 @@
+# A heavy landing / slam: a big crack web, a dust shockwave and a smoke cloud under the target,
+# with a camera-shaking impact.
+version: 1
+id: ground_slam
+description: Crack web, dust shockwave and smoke cloud for slams and heavy landings.
+params:
+  scale: {type: number, default: 1.0}
+  glow_color: {type: color, default: [1.0, 0.55, 0.25, 1.0]}
+  glow: {type: number, default: 0.0}
+layers:
+  - {at: 0, type: decal, style: crack, at_anchor: "@target.root", radius: "$scale*1.8", glow: "$glow", glow_color: "$glow_color", duration: 80, grow_ticks: 3, fade_ticks: 20}
+  - {at: 0, type: hit_impact, at_anchor: "@target.root", strength: 1.1, color: [1.0, 0.9, 0.7, 1.0], duration: 12}
+  - {at: 0, type: vfx_burst, name: "@id_wave", at_anchor: "@target.root", style: dust_wave, scale: "$scale*1.6", duration: 28}
+  - {at: 1, type: flipbook, sheet: smoke_puff, at_anchor: "@target.root", offset: [0.0, 0.45, 0.0], size: [1.8, 1.8], orient: billboard, fps: 20, duration: 40, color: [0.92, 0.84, 0.78, 1.0], alpha: 0.9}
+  - {at: 0, type: sfx, cue: slam, actor: "@target"}

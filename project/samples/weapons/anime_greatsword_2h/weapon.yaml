@@ -1,0 +1,22 @@
+version: 1
+id: anime_greatsword_2h
+display_name: Anime Greatsword (2H)
+archetype: 2h_greatsword
+source: ../../raw/weapons/anime_greatsword_2h.glb
+output: ../compiled/weapons/anime_greatsword_2h
+finger_preset: greatsword_grip
+default_grip_mode: two_handed
+sockets:
+  primary_grip:
+    pos: [0.0, 0.0, 0.0]
+    rot_deg: [0.0, 0.0, 0.0]
+  secondary_grip:
+    pos: [0.0, -0.22, 0.0]
+    rot_deg: [0.0, 0.0, 0.0]
+  blade_base:
+    pos: [0.0, 0.20, 0.0]
+  blade_tip:
+    pos: [0.0, 1.55, 0.0]
+trail:
+  color: [1.0, 0.45, 0.55, 1.0]
+  width: 0.6

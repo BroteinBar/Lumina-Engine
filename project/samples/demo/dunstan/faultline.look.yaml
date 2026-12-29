@@ -1,0 +1,14 @@
+# Dunstan breaks the floor. Warm light in the crack, grey stone, brass on the arc: his own colours, no fire and no ice. Effects: fx_recipes/VFX_Fault_*.py
+version: 1
+blade:
+- {type: slash_ribbon, trail_mode: true, trail_samples: 20, width: 0.20, dissolve_ticks: 10, color: [0.86, 0.58, 0.26, 0.34], edge_color: [0.24, 0.14, 0.10, 0.30], core_color: [1.0, 0.92, 0.72, 0.42]}
+slam:
+- {effect: "res://samples/fx/effekseer/stone/VFX_Fault_Slam.efkefc"}
+scrape:
+- {effect: "res://samples/fx/effekseer/stone/VFX_Fault_Scrape.efkefc"}
+sweep:
+- {effect: "res://samples/fx/effekseer/stone/VFX_Fault_Sweep.efkefc"}
+break:
+- {effect: "res://samples/fx/effekseer/stone/VFX_Fault_Break.efkefc"}
+kick:
+- {type: vfx_burst, name: dunstan_kick, style: dust, scale: 0.42, duration: 24}

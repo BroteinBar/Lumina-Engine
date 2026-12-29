@@ -1,0 +1,11 @@
+{
+  "seed": 37,
+  "first_ticks": [24, 48],
+  "gap_ticks": [80, 180],
+  "rest_ticks": [150, 240],
+  "max_active": 2,
+  "actors": {
+    "left_0": [{"action":"nod","weight":3,"cooldown_ticks":480},"look_left","stretch"],
+    "right_0": ["shift_weight",{"action":"raise_hand","weight":2,"cooldown_ticks":600}]
+  }
+}

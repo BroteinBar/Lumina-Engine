@@ -1,0 +1,90 @@
+# A plan: what pushes the body, beat by beat, before anything is drawn. Check it with
+#   lumina-compile check-plan leap_and_slam.plan.yaml
+# Fields are explained in docs/MAKING_ATTACKS.md. Copy this file and write your own hero into it.
+version: 1
+id: leap_and_slam
+name: Leap and Slam
+intent: A heavy swordsman puts his whole weight into one cut, is carried round by it, and comes down from above with the second.
+only_him: The sword is heavier than he can stop, so he never stops it. He uses the overswing of the first cut to jump into the next.
+studied: {skill: "Faultline (Dunstan, project/samples/demo)", teaches: "the weapon leads and the body follows; one full stop makes the blow before it heavy"}
+hand: right
+beats:
+  - name: wind up
+    kind: load
+    seconds: 0.40
+    sees: He sinks onto his back leg and turns his chest away; the tip hangs behind him near the floor.
+    push: back foot, pressing into the floor
+    weight: [0.5, 0.15]
+    chest: [30, 85]
+    blade: [low right, back right]
+    movement: {said: "A strong person leans back and pulls a heavy sword behind the body."}
+    camera: low beside the blade, looking up along it at him
+    effects: [dust where the tip touches]
+  - name: first cut
+    kind: blow
+    seconds: 0.30
+    sees: The back foot drives, then the hips turn, then the chest, and the sword comes last, from high right to low left.
+    push: back foot, then the front foot stops him and the stop throws the arm
+    weight: [0.15, 0.9]
+    chest: [85, -75]
+    blade: [back right, low left]
+    movement: {said: "A strong person steps forward and swings a heavy sword with full force."}
+    camera: side on, moving with him, a short shake at the hit
+    effects: [an arc along the blade's own path, a burst where it meets the target]
+    hits: 1
+  - name: carried round
+    kind: load
+    seconds: 0.45
+    sees: The swing pulls him on until we see his back. He bends his knees under it and takes the grip in both hands.
+    push: momentum of the first cut, caught by the front foot
+    weight: [0.9, 0.5]
+    chest: [-75, -95]
+    blade: [low left, low left]
+    movement: {said: "A person spins around with a sword and crouches low."}
+    camera: swings round with him to behind his shoulder, the target beyond it
+    effects: [a ring of dust round his feet]
+  - name: up
+    kind: leap
+    seconds: 0.35
+    sees: He uncoils and both feet leave the floor; the sword goes up over his head on the same turn.
+    push: both feet, out of the crouch
+    weight: [0.5, 0.5]
+    chest: [-95, 20]
+    blade: [low left, high front]
+    movement: {said: "A person leaps high into the air and chops down hard with both hands."}
+    camera: from the floor looking up, he is dark against the sky
+    effects: [dust where he left the floor]
+  - name: slam
+    kind: blow
+    seconds: 0.20
+    sees: He falls with the sword, and the landing goes through his knees.
+    push: gravity, both arms pulling down
+    weight: [0.5, 0.85]
+    chest: [20, -45]
+    blade: [high front, low front]
+    movement: {said: "A person leaps high into the air and chops down hard with both hands."}
+    camera: hard cut to the side, wide, strong shake
+    effects: [a crack in the floor, stones, a long hit-stop]
+    hits: 1
+  - name: stop
+    kind: hold
+    seconds: 0.35
+    sees: Nothing moves but the dust. He stays low and looks up at the target.
+    push: gravity; both feet hold him
+    weight: [0.85, 0.7]
+    chest: [-45, -40]
+    blade: [low front, low front]
+    movement: {said: "A person stays in a low crouch, breathing heavily."}
+    camera: slow push in on his face
+    effects: [the last stones settle]
+  - name: home
+    kind: exit
+    seconds: 0.65
+    sees: He pulls the sword free, hops back once and lands on bent knees.
+    push: front foot, with the jerk of the sword coming free
+    weight: [0.7, 0.3]
+    chest: [-40, 25]
+    blade: [low front, high right]
+    movement: {said: "A person jumps high backward and lands on both feet with bent knees."}
+    camera: glides back to where the game's camera stands
+    effects: [dust under the landing]

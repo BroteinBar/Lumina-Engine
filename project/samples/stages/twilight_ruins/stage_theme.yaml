@@ -1,0 +1,28 @@
+# Lumina stage theme: an illustrated 2D parallax battle stage (generic sample, no game content).
+# Every layer is a painted texture on a card (or, with wrap: true, a full band) behind the battle lane at its own
+# distance, so camera moves (dash tracking, S3 orbits) give real parallax. Paths are relative to
+# this file. Art: generated for this sample with Qwen-Image 2.1 (base model, no LoRA) — prompts,
+# seeds and model files in prompts.json.
+version: 1
+id: twilight_ruins
+display_name: Twilight Ruins
+background_color: [0.05, 0.05, 0.16]      # beyond the sky card (linear RGB)
+layers:
+  # horizon = row of the painting (0 top .. 1 bottom) that sits at world height horizon_y;
+  # wrap: true bends the layer into a full mirrored band around the stage, for any camera angle
+  - {name: sky, texture: sky_far.png, distance: 95.0, width: 175.0, horizon: 0.8, horizon_y: -2.0, wrap: true}
+  - {name: ruins, texture: ruins_mid.png, distance: 30.0, width: 40.0, horizon: 0.7, horizon_y: -0.3, tint: [0.9, 0.88, 1.0, 1.0]}
+floor:
+  texture: floor_stone.png
+  tile_size: 3.2                           # metres per texture repeat
+  tint: [0.86, 0.82, 0.95]
+  fog_color: [0.78, 0.5, 0.34]             # floor fades into the warm horizon haze of the sky
+  fog_start: 14.0
+  fog_end: 60.0
+foreground:
+  texture: foreground.png                  # screen-space vignette strip along the bottom edge
+  height: 0.11                             # fraction of the screen height
+  alpha: 0.9
+contact_shadow: {color: [0.13, 0.08, 0.2], alpha: 0.6}
+# dust puffs lit by the low warm sun: dusky rose ink, sandy body, warm highlight
+dust: {ink: [0.42, 0.27, 0.3], body: [0.88, 0.72, 0.64], light: [1.0, 0.93, 0.8]}

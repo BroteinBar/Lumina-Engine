@@ -1,0 +1,61 @@
+version: 1
+character: bare
+art:
+  front: art/front.png
+  back: art/back.png
+  side: art/side.png
+arm: 50
+pieces:
+- name: shoes
+  kind: shoes
+  words: a flat pale gold slipper with a low round toe and a tiny heel, plain satin
+  colour: '#d8c07a'
+  top: 0.075
+- name: robe
+  kind: coat
+  hem: 0.1
+  colour: '#141c4e'
+  lining: '#cdb273'
+  trims:
+  - '#d8bd78'
+  words: a long flowing closed robe in midnight blue, one closed piece from the round neckline to the ankles, fitted to the waist and then widening evenly to the ankles in soft folds, with very wide bell
+    sleeves edged and lined in pale gold
+  back_words: the plain closed back of a long flowing midnight blue robe that widens from the waist to the ankles, with very wide bell sleeves edged in pale gold
+  grown: true
+  closed: true
+  bell: 0.26
+  sleeve: 0.5
+  room: 0.01
+  flare: 0.12
+  trim_width: 0.016
+- name: sash
+  kind: band
+  height: 1.08
+  tall: 0.085
+  colour: '#d9be7c'
+  cinch: false
+- name: collar
+  kind: ring
+  bone: neck
+  inner: 0.066
+  wide: 0.045
+  thick: 0.006
+  colour: '#c9a24a'
+- name: hat
+  kind: hat
+  words: a huge soft midnight blue beret shaped hat, wide and round, tilted a little, with a big round brass sun ornament on the left side of its band
+  colour: '#141c4e'
+  trims:
+  - '#c9a24a'
+  wide: 0.345
+  beret:
+    tall: 0.19
+    tilt: 7
+    back: 26
+    aside: 0.012
+    boss_at: 40
+    boss_high: 0.055
+    boss_size: 0.075
+    hair: 0.026
+  buckle: '#c9a24a'
+  height: 1.593

@@ -1,0 +1,18 @@
+# Ilka's basic attack, thought through before anything is made
+version: 1
+id: ilka_crosswind
+name: Crosswind
+intent: She rushes in for a stab and slice, turns a twisting backflip into three cuts, lands low and leaps into a deep overhead cut.
+only_him: She could stop at any moment and does not want to. Nothing carries her; every step is her own. She never stamps.
+studied: {skill: "Three Cuts and a slow two-handed cleave", teaches: "quick hits need a stop to be quick against, and the last one needs room before it"}
+hand: right
+beats:
+  - {name: dash, kind: load, seconds: 0.6, sees: "She drops low and runs, two strides, blades trailing behind her.", push: "back foot, then every step", weight: [0.3, 0.55], chest: [30, 45], blade: [low right, back right], movement: {said: "sprints forward, low to the ground"}, camera: "side on, moving with her", effects: [two thin ribbons of wind behind the blades]}
+  - {name: right and left, kind: blow, seconds: 0.5, sees: "Right hand across, left hand back the other way, almost one movement.", push: "front foot stops her and the hips turn twice", weight: [0.55, 0.85], chest: [45, -50], blade: [back right, front left], movement: {said: "slashes twice, first right, then left"}, camera: "close, from her side", effects: [two crossing cuts of air], hits: 2}
+  - {name: flip, kind: leap, seconds: 1.37, sees: "A rising cut and two passes with her arms spread as she turns upside down.", push: "both feet from a crouch", weight: [0.85, 0.5], chest: [-50, 40], blade: [front left, low front], movement: {said: "does a twisting backflip with both arms out"}, camera: "wide and low to keep both blades in view", effects: [wind at takeoff, three cuts], hits: 3}
+  - {name: gather, kind: land, seconds: 0.57, sees: "She absorbs the landing on bent knees and pushes straight into the leap.", push: "both feet", weight: [0.5, 0.5], chest: [40, 0], blade: [low front, low front], movement: {said: "lands in a deep crouch"}, camera: "low on the landing", effects: [dust]}
+  - {name: lunge, kind: leap, seconds: 0.67, sees: "She springs forward out of the crouch with both blades high.", push: "both feet", weight: [0.5, 0.5], chest: [0, 0], blade: [low front, high front], movement: {said: "leaps forward from a crouch"}, camera: "low and moving in", effects: [a gust at takeoff]}
+  # Both arms strike together down the centre. Keep the symmetric chest despite the rotation warning for one-handed swings.
+  - {name: cleave, kind: blow, seconds: 0.23, sees: "Both blades rise together above her head and drive down past his chest to her knees.", push: "both feet, out of a small crouch", weight: [0.5, 0.8], chest: [0, 0], blade: [high front, low front], movement: {said: "leaps up and slashes down with both hands"}, camera: "close, following the blades down", effects: [a descending wind cut, impact flash, a gust that lifts dust], hits: 1}
+  - {name: after, kind: hold, seconds: 0.57, sees: "Both blades stay down as the wind spreads across the ground.", push: "both feet", weight: [0.8, 0.8], chest: [0, 0], blade: [low front, low front], movement: {said: "holds a low lunge"}, camera: "pull back on the landing", effects: [fading wind ring]}
+  - {name: away, kind: exit, seconds: 1.9, sees: "She springs back and straightens into her waiting stance.", push: "front foot", weight: [0.8, 0.4], chest: [0, 40], blade: [low front, low right], movement: {said: "hops backward and lands softly"}, camera: "wide, still", effects: none, because: Give the lowered guard time to settle.}

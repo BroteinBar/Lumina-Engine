@@ -1,0 +1,72 @@
+# Knockdown: a heavy blow knocks the fighter back onto the floor, holds briefly on the ground,
+# then pushes back up through a crouch into fighting stance.
+version: 1
+id: knockdown
+kind: reaction
+striker: none
+params:
+  target_distance: 1.5
+  steps: {lead: [-0.3, 0.0], rear: [-0.4, 0.0]}
+  step_lift: 0.1
+  foot_pivot: 0.2
+  look: 0.4
+initial: {guard: 0.65, crouch: 0.05, pitch: 0, lean: 0, lunge: 0}
+contact: {phase: fall, at: 0.9}
+phases:
+  - name: stagger
+    duration: [0.08, 0.12]
+    ease: snap
+    commit: {lean: [1.15, 0.85], lunge: [1.15, 0.85], crouch: [1.0, 0.9]}
+    keys:
+      lean: -24
+      coil: -18
+      pitch: -18
+      look_lift: 22
+      lunge: -0.2
+      crouch: 0.18
+      guard: 0.2
+      step_rear: 0.5
+  - name: fall
+    duration: [0.2, 0.3]
+    ease: in
+    commit: {crouch: [1.05, 0.92], pitch: [1.05, 0.92], lunge: [1.1, 0.88], lean: [1.0, 0.85]}
+    keys:
+      crouch: 0.78
+      pitch: -74
+      lean: -14
+      tilt: [6, 12]
+      look_lift: 10
+      lunge: -0.45
+      guard: 0.0
+      step_lead: 1
+      step_rear: 1
+  - name: down
+    duration: {range: [0.22, 0.36], by: weight}
+    ease: hold
+  - name: push_up
+    duration: [0.26, 0.4]
+    ease: in_out
+    commit: {crouch: [1.0, 0.95], pitch: [1.0, 0.95], lean: [1.0, 0.95], lunge: [1.0, 0.9]}
+    keys:
+      crouch: 0.42
+      pitch: 14
+      lean: 20
+      tilt: 0
+      coil: 0
+      look_lift: 0
+      lunge: -0.22
+      guard: 0.45
+      step_lead: 0.5
+      step_rear: 0.5
+  - name: recover
+    duration: [0.24, 0.38]
+    ease: in_out
+    keys:
+      crouch: 0.05
+      pitch: 0
+      lean: 0
+      tilt: 0
+      lunge: 0
+      guard: 0.65
+      step_lead: 0
+      step_rear: 0

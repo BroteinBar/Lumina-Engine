@@ -1,0 +1,18 @@
+# A braced spear / rapier thrust: the blade's straight path leaves a narrow streak, linear speed
+# lines run along the strike, and the impact drives needles out the far side, with a chromatic
+# punch frame. Point `contact` at the tick the tip reaches the target.
+version: 1
+id: pierce_thrust
+description: Narrow thrust streak, linear speedlines and a piercing impact.
+params:
+  color: {type: color, default: [0.85, 0.95, 1.0, 1.0]}
+  edge_color: {type: color, default: [0.35, 0.65, 1.0, 1.0]}
+  ink_color: {type: color, default: [0.04, 0.08, 0.25, 1.0]}
+  direction_deg: {type: number, default: 0.0}
+  strength: {type: number, default: 1.6}
+layers:
+  - {at: 0, type: speedlines, style: linear, color: [1.0, 1.0, 1.0, 0.8], intensity: 0.85, direction_deg: "$direction_deg", duration: 8}
+  - {at: 0, type: slash_arc, actor: "@caster", color: "$color", edge_color: "$edge_color", ink_color: "$ink_color", width: 0.16, duration: 7, dissolve_ticks: 6, intensity: 2.2}
+  - {at: 0, type: sfx, cue: thrust, actor: "@caster"}
+  - {at: 3, type: hit_impact, at_anchor: "@target.chest", strength: "$strength", color: "$color", ink_color: "$ink_color", duration: 14}
+  - {at: 3, type: sfx, cue: impact_pierce, actor: "@target"}

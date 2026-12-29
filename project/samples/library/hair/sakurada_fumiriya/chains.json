@@ -1,0 +1,105 @@
+[
+ {
+  "name": "group_0_0",
+  "joints": [
+   "HairJoint-8b570e90-81c6-48ed-aaeb-f0f3b081d5a9",
+   "HairJoint-ebc64fff-f226-4d7a-8f81-9a4382ff7e95",
+   "HairJoint-76d7b2e2-fdcd-4072-9c8b-00312276e8a3"
+  ]
+ },
+ {
+  "name": "group_1_0",
+  "joints": [
+   "HairJoint-eac327e9-ca53-4bde-916e-0296e4035041",
+   "HairJoint-2fb35e2a-58f0-43a5-bce2-f0a0cd6dfa62",
+   "HairJoint-b8602e07-07a7-450d-b908-5db240bc1053"
+  ]
+ },
+ {
+  "name": "group_2_0",
+  "joints": [
+   "HairJoint-9af38447-5989-4a4c-8f8a-1bd8196b341e",
+   "HairJoint-78c2f48e-d58f-4248-931d-20f38a34d4e7",
+   "HairJoint-377a36d9-49b7-4774-a80b-cda026c579e3"
+  ]
+ },
+ {
+  "name": "group_3_0",
+  "joints": [
+   "HairJoint-afaa31fd-7753-479f-90ca-613120baa81e",
+   "HairJoint-a0c29532-e891-4d0a-9e54-333915336860",
+   "HairJoint-9e4db3eb-5c4f-4e48-9f61-e34a867c41a3"
+  ]
+ },
+ {
+  "name": "group_4_0",
+  "joints": [
+   "HairJoint-fbec18df-4ac2-4978-992f-7583b8fa65e1",
+   "HairJoint-d5923853-3f80-4e88-adbb-9f111bcd4635",
+   "HairJoint-162c54c3-92dc-4ef1-a655-90959d84fdf1"
+  ]
+ },
+ {
+  "name": "group_5_0",
+  "joints": [
+   "HairJoint-220c9be7-44c9-4b73-96cf-5797b94dca25",
+   "HairJoint-ce7ffa7f-bfb7-448e-9381-02da6a00db13",
+   "HairJoint-8e334f51-84b7-45e8-b74a-02f92e50d0a5"
+  ]
+ },
+ {
+  "name": "group_6_0",
+  "joints": [
+   "HairJoint-5806da88-2c3c-4025-9683-392e3113379d",
+   "HairJoint-38a1cd8b-b8f4-42db-b9a5-d39df4beedf4",
+   "HairJoint-1de8d0f7-e107-444a-a55e-3c20e698e69e"
+  ]
+ },
+ {
+  "name": "group_7_0",
+  "joints": [
+   "HairJoint-a6f9f1af-ac4e-4d78-921f-e81d4daa1e83",
+   "HairJoint-6e2a4b7c-1848-4e04-a969-0efc2a18c9ee",
+   "HairJoint-80e4940a-0c32-4ed7-9ad9-72a862f13613"
+  ]
+ },
+ {
+  "name": "group_8_0",
+  "joints": [
+   "HairJoint-da1cf04e-ae6f-4690-8da2-79c6a4a98b53",
+   "HairJoint-827e22e3-0a38-4b89-9ad2-f16e1af526ce",
+   "HairJoint-7e210ce5-9ce0-4184-b3d7-4142f06ec9fd"
+  ]
+ },
+ {
+  "name": "group_9_0",
+  "joints": [
+   "HairJoint-07253a6e-1fcd-4b10-ad83-dc8bd00055dc",
+   "HairJoint-67dcd927-f908-41a4-8cf3-0e14a4bb045b",
+   "HairJoint-a3900a31-460c-47ac-9cfd-4c63b420bd4c"
+  ]
+ },
+ {
+  "name": "group_10_0",
+  "joints": [
+   "HairJoint-568f927a-7f7d-4af2-9434-fc00cdd3824c",
+   "HairJoint-721da19d-2e49-4566-aa37-e29bbbc8eaac"
+  ]
+ },
+ {
+  "name": "group_11_0",
+  "joints": [
+   "HairJoint-1be31375-8e0b-4df8-a0ee-52d1bedd9b55",
+   "HairJoint-be66e7fb-a995-49fb-a75c-41a2e6c1e36c",
+   "HairJoint-48832974-1ad8-4e30-8903-41299da5e704"
+  ]
+ },
+ {
+  "name": "group_12_0",
+  "joints": [
+   "HairJoint-36018f64-526d-4e13-b27a-9e70096cebec",
+   "HairJoint-44ee48ec-a132-4c6b-a14f-b0b1a0526502",
+   "HairJoint-3f2840e0-ff46-45a2-83ad-8fa808411224"
+  ]
+ }
+]

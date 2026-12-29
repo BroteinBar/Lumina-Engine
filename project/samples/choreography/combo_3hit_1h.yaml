@@ -1,0 +1,237 @@
+# Lumina choreography: 3-hit 1H sword combo (crisp 2.5D side view)
+# dash in -> horizontal slash -> rising uppercut -> aerial downward cleave
+# See SCHEMA.md in this folder for the full track field reference.
+# Ticks are 60Hz integers. Pose keyframes are STICKY per bone: bones not listed in
+# a keyframe keep their previously keyed value. Bone values are Euler degrees (YXZ)
+# in the VRM normalized-humanoid space (T-pose rest, +Y up, character faces +Z).
+# root = [forward(toward opponent), up, depth] meters relative to the formation slot.
+version: 1
+id: combo_3hit_1h
+duration_ticks: 100
+default_pose_fps: 15
+caster: left_0
+target: right_0
+caster_weapon: anime_sword_1h
+tracks:
+  timing:
+    - {t: 0,  pose_fps: 12}
+    - {t: 10, pose_fps: 12, hold_ticks: 8}
+    - {t: 18, pose_fps: 60}
+    - {t: 30, pose_fps: 12, hold_ticks: 4}
+    - {t: 34, pose_fps: 24}
+    - {t: 36, pose_fps: 24, hitstop_ticks: 5}
+    - {t: 41, pose_fps: 15}
+    - {t: 46, pose_fps: 12, hold_ticks: 3}
+    - {t: 49, pose_fps: 24}
+    - {t: 54, pose_fps: 24, hitstop_ticks: 5}
+    - {t: 59, pose_fps: 15}
+    - {t: 62, pose_fps: 12, hold_ticks: 3}
+    - {t: 65, pose_fps: 24}
+    - {t: 70, pose_fps: 24, hitstop_ticks: 8}
+    - {t: 78, pose_fps: 15}
+    - {t: 90, pose_fps: 12}
+
+  pose:
+    # ---------------- caster ----------------
+    # The caster's body motion comes from retargeted professional sword mocap (clips track); these
+    # pose keys are an additive layer on top: the aerial jump height, smear, and how far the body
+    # opens toward the camera (open: 1 = full 3/4 camera-open stance, lower while striking so the
+    # cut travels along the battle axis).
+    - {t: 0,   actor: caster, root: [0.0, 0.0, 0.0], open: 1.0}
+    - {t: 14,  actor: caster, open: 1.0}
+    - {t: 26,  actor: caster, ease: ease_out, open: 0.45, smear: 0.6}
+    - {t: 36,  actor: caster, ease: ease_in, open: 0.3, smear: 0.8}
+    - {t: 46,  actor: caster, ease: ease_out, open: 0.6}
+    - {t: 54,  actor: caster, ease: ease_in, open: 0.3, smear: 0.8}
+    - {t: 58,  actor: caster, root: [0.0, 0.0, 0.0]}
+    - {t: 64,  actor: caster, ease: ease_out, root: [0.0, 0.75, 0.0], open: 0.4}
+    - {t: 70,  actor: caster, ease: ease_in, smear: 1.0, root: [0.0, 0.45, 0.0], open: 0.3}
+    - {t: 78,  actor: caster, ease: linear, root: [0.0, 0.45, 0.0]}
+    - {t: 84,  actor: caster, ease: ease_in, root: [0.0, 0.0, 0.0], open: 0.6}
+    - {t: 100, actor: caster, ease: ease_out, open: 1.0}
+
+    # ---------------- target (spars with the caster; forward = toward caster) ----------------
+    - t: 0
+      actor: target
+      root: [0.0, 0.0, 0.0]
+      bones:
+        hips: [0, 0, 0]
+        spine: [4, 0, 0]
+        chest: [2, 0, 0]
+        head: [0, 0, 0]
+        rightUpperArm: [0, 20, 66]
+        rightLowerArm: [0, 40, 0]
+        leftUpperArm: [0, -20, 66]
+        leftLowerArm: [0, -40, 0]
+        leftUpperLeg: [-8, 0, -3]
+        leftLowerLeg: [14, 0, 0]
+        rightUpperLeg: [8, 0, 3]
+        rightLowerLeg: [12, 0, 0]
+    - t: 30
+      actor: target
+      ease: ease_out
+      root: [0.0, 0.0, 0.0]
+      bones:
+        spine: [10, 0, 0]
+        chest: [6, 0, 0]
+        rightUpperArm: [0, 50, 50]
+        rightLowerArm: [0, 90, 0]
+        leftUpperArm: [0, -45, 50]
+        leftLowerArm: [0, -80, 0]
+        leftLowerLeg: [30, 0, 0]
+        rightLowerLeg: [28, 0, 0]
+    # recoil 1
+    - t: 36
+      actor: target
+      ease: step
+      root: [-0.05, 0.0, 0.0]
+      bones:
+        spine: [-14, 12, 0]
+        chest: [-10, 10, 0]
+        head: [14, 18, 0]
+        rightUpperArm: [0, 10, 70]
+        leftUpperArm: [0, -10, 70]
+    - t: 41
+      actor: target
+      ease: ease_out
+      root: [-0.35, 0.0, 0.0]
+    - t: 46
+      actor: target
+      ease: ease_out
+      root: [-0.35, 0.0, 0.0]
+      bones:
+        spine: [8, 0, 0]
+        chest: [4, 0, 0]
+        head: [0, 0, 0]
+        rightUpperArm: [0, 50, 50]
+        leftUpperArm: [0, -45, 50]
+    # recoil 2: launched up
+    - t: 54
+      actor: target
+      ease: step
+      root: [-0.4, 0.0, 0.0]
+      bones:
+        spine: [-22, -8, 0]
+        chest: [-16, -6, 0]
+        head: [22, -12, 0]
+        rightUpperArm: [-40, 0, 60]
+        leftUpperArm: [-40, 0, 60]
+    - t: 59
+      actor: target
+      ease: ease_out
+      root: [-0.7, 0.9, 0.0]
+    - t: 66
+      actor: target
+      ease: linear
+      root: [-0.8, 1.05, 0.0]
+      bones:
+        spine: [-10, 0, 0]
+        head: [10, 0, 0]
+        leftUpperLeg: [-30, 0, -3]
+        rightUpperLeg: [-10, 0, 3]
+    # recoil 3: slammed down
+    - t: 70
+      actor: target
+      ease: step
+      root: [-0.85, 0.7, 0.0]
+      bones:
+        spine: [30, 0, 0]
+        chest: [14, 0, 0]
+        head: [-24, 0, 0]
+        rightUpperArm: [-60, 0, 30]
+        leftUpperArm: [-60, 0, 30]
+    - t: 78
+      actor: target
+      ease: ease_in
+      root: [-1.0, -0.05, 0.0]
+    - t: 84
+      actor: target
+      ease: ease_out
+      root: [-1.05, -0.25, 0.0]
+      bones:
+        hips: [0, 0, 0]
+        spine: [38, 0, 0]
+        chest: [20, 0, 0]
+        head: [-16, 0, 0]
+        leftLowerLeg: [60, 0, 0]
+        rightLowerLeg: [60, 0, 0]
+        leftUpperLeg: [-50, 0, -3]
+        rightUpperLeg: [-50, 0, 3]
+    - t: 100
+      actor: target
+      ease: ease_out
+      root: [-1.05, -0.2, 0.0]
+
+  clips:
+    # KayKit character animations (Kay Lousberg, CC0) retargeted onto the rig.
+    # speed_curve remaps each clip into anime timing: wind-up, a 2-tick explosive cut that lands the
+    # clip's impact frame exactly on the hit tick, a near-hold through the hitstop, follow-through.
+    - {t: 0,  actor: caster, clip: sword_ready, duration: 14}
+    - {t: 14, actor: caster, clip: dash_in, duration: 16, from: 0.0, to: 0.55, root_scale: 0.62, blend_ticks: 3}
+    - {t: 30, actor: caster, clip: sword_cleave_a, duration: 16, from: 0.05, to: 0.84, root_scale: 0.35, blend_ticks: 3, speed_curve: [[0.0, 0.0], [0.25, 0.33], [0.375, 0.454], [0.69, 0.52], [1.0, 1.0]]}
+    - {t: 46, actor: caster, clip: sword_rising, duration: 18, from: 0.0, to: 0.41, root_scale: 0.15, blend_ticks: 3, speed_curve: [[0.0, 0.0], [0.33, 0.3], [0.444, 0.439], [0.72, 0.5], [1.0, 1.0]]}
+    - {t: 62, actor: caster, clip: sword_cleave_b, duration: 22, from: 0.0, to: 1.0, root_scale: 0.3, blend_ticks: 3, speed_curve: [[0.0, 0.0], [0.27, 0.48], [0.364, 0.56], [0.73, 0.63], [1.0, 1.0]]}
+    - {t: 88, actor: caster, clip: sword_ready, duration: 12, blend_ticks: 10}
+
+  weapon:
+    - {t: 0,  actor: caster, grip_mode: two_handed, finger_preset: sword_grip, blade_trail: false, blade_follow: forearm, blade_tilt_deg: 25}
+    - {t: 32, actor: caster, blade_trail: true}
+    - {t: 42, actor: caster, blade_trail: false}
+    - {t: 48, actor: caster, blade_trail: true}
+    - {t: 60, actor: caster, blade_trail: false}
+    - {t: 64, actor: caster, blade_trail: true}
+    - {t: 80, actor: caster, blade_trail: false}
+
+  face:
+    - {t: 0,  actor: caster, expression: neutral, look_at: target, blink: auto}
+    - {t: 10, actor: caster, expression: angry, weight: 0.7, blend_ticks: 4, look_at: target}
+    - {t: 74, actor: caster, expression: relaxed, weight: 0.6, blend_ticks: 10, look_at: target}
+    - {t: 0,  actor: target, expression: neutral, look_at: caster, blink: auto}
+    - {t: 36, actor: target, expression: surprised, weight: 0.8, blend_ticks: 1, look_at: caster, blink: off}
+    - {t: 46, actor: target, expression: angry, weight: 0.6, blend_ticks: 6, look_at: caster}
+    - {t: 54, actor: target, expression: sad, weight: 0.9, blend_ticks: 1, look_at: caster, blink: off}
+    - {t: 70, actor: target, expression: surprised, weight: 1.0, blend_ticks: 1, look_at: forward, blink: off}
+    - {t: 86, actor: target, expression: sad, weight: 0.7, blend_ticks: 12, look_at: caster, blink: auto}
+
+  camera:
+    - {t: 0,  space: neutral_25d, distance: 8.0, height: 1.1, pitch_deg: -7, fov: 24, z_flatten: 0.5, roll_deg: 0}
+    - {t: 18, space: neutral_25d, distance: 7.4, height: 1.1, pitch_deg: -7, fov: 24, z_flatten: 0.5, blend_ticks: 12, ease: ease_in_out}
+    - {t: 36, shake: {amp: 0.012, decay_ticks: 6, freq: 38}}
+    - {t: 54, shake: {amp: 0.016, decay_ticks: 7, freq: 36}}
+    - {t: 58, space: neutral_25d, distance: 7.0, height: 1.6, pitch_deg: -6, fov: 24, z_flatten: 0.5, blend_ticks: 8, ease: ease_out}
+    - {t: 70, shake: {amp: 0.035, decay_ticks: 12, freq: 32}}
+    - {t: 80, space: neutral_25d, distance: 8.0, height: 1.1, pitch_deg: -7, fov: 24, z_flatten: 0.5, blend_ticks: 18, ease: ease_in_out}
+
+  lighting:
+    - {t: 0,  hero_light_yaw_deg: 35, backdrop_dim: 0.0}
+    - {t: 62, hero_light_yaw_deg: 20, backdrop_dim: 0.35, blend_ticks: 3, ease: ease_out}
+    - {t: 82, hero_light_yaw_deg: 35, backdrop_dim: 0.0, blend_ticks: 16, ease: ease_in_out}
+
+  vfx:
+    - {t: 16, type: afterimage, actor: caster, interval: 3, duration: 14, color: [0.55, 0.8, 1.0, 1.0]}
+    - {t: 18, type: vfx_burst, name: dash_dust, at: caster.root, style: dust, scale: 1.0, duration: 20}
+    - {t: 33, type: slash_arc, actor: caster, color: [0.7, 0.9, 1.0, 1.0], edge_color: [0.25, 0.5, 1.0, 1.0], ink_color: [0.04, 0.08, 0.3, 1.0], width: 0.36, duration: 8, dissolve_ticks: 7, intensity: 1.7}
+    - {t: 36, type: hit_impact, at: target.chest, strength: 1.0, color: [1.0, 0.9, 0.55, 1.0], duration: 14}
+    - {t: 51, type: slash_arc, actor: caster, color: [0.7, 0.9, 1.0, 1.0], edge_color: [0.25, 0.5, 1.0, 1.0], ink_color: [0.04, 0.08, 0.3, 1.0], width: 0.38, duration: 8, dissolve_ticks: 7, intensity: 1.7}
+    - {t: 54, type: hit_impact, at: target.chest, strength: 1.3, color: [1.0, 0.9, 0.55, 1.0], duration: 15}
+    - {t: 62, type: afterimage, actor: caster, interval: 3, duration: 8, color: [0.55, 0.8, 1.0, 1.0]}
+    - {t: 67, type: slash_arc, actor: caster, color: [0.8, 0.95, 1.0, 1.0], edge_color: [0.3, 0.45, 1.0, 1.0], ink_color: [0.04, 0.06, 0.28, 1.0], width: 0.44, duration: 9, dissolve_ticks: 9, intensity: 1.9}
+    - {t: 70, type: hit_impact, at: target.chest, strength: 2.2, color: [1.0, 0.85, 0.6, 1.0], duration: 18}
+    - {t: 78, type: vfx_burst, name: ground_impact_dust, at: target.root, style: dust_wave, scale: 1.4, duration: 24}
+
+  cutin: []
+
+  events:
+    - {t: 18, type: sfx_cue, cue: dash_whoosh, actor: caster}
+    - {t: 34, type: sfx_cue, cue: slash_light, actor: caster}
+    - {t: 36, type: hit_frame, id: hit_1, source: caster, target: target, hit_index: 1, strength: 1.0, hitstop_ticks: 5, tags: [slash, horizontal]}
+    - {t: 36, type: sfx_cue, cue: impact_light, actor: target}
+    - {t: 50, type: sfx_cue, cue: slash_rising, actor: caster}
+    - {t: 54, type: hit_frame, id: hit_2, source: caster, target: target, hit_index: 2, strength: 1.2, hitstop_ticks: 5, tags: [slash, launcher]}
+    - {t: 54, type: sfx_cue, cue: impact_medium, actor: target}
+    - {t: 58, type: sfx_cue, cue: jump, actor: caster}
+    - {t: 66, type: sfx_cue, cue: slash_heavy, actor: caster}
+    - {t: 70, type: hit_frame, id: hit_3, source: caster, target: target, hit_index: 3, strength: 2.0, hitstop_ticks: 8, tags: [slash, cleave, finisher]}
+    - {t: 70, type: sfx_cue, cue: impact_heavy, actor: target}
+    - {t: 78, type: vfx_event, name: ground_impact, actor: target}
+    - {t: 82, type: sfx_cue, cue: land_thud, actor: caster}

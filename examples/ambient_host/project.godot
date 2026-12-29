@@ -1,0 +1,21 @@
+; Minimal isolated host project for Lumina SDK smoke verification.
+; Intentionally contains no samples, no director, no autoloads, and no InputMap actions.
+
+config_version=5
+
+[application]
+
+config/name="LuminaAmbientHost"
+config/features=PackedStringArray("4.3", "Forward Plus")
+
+[physics]
+
+common/physics_ticks_per_second=60
+common/max_physics_steps_per_frame=8
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/screen_space_aa=1

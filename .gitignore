@@ -1,0 +1,16 @@
+# Local environments and generated verification artifacts
+.venv/
+.godot/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.egg-info/
+.work/
+.verify/
+visual_verify/
+
+# Fetched by scripts/fetch_sample_assets.py (sha256-pinned): not stored in git
+project/samples/raw/vroid/
+
+# Redot writes one beside every picture and model it meets
+*.import

@@ -1,0 +1,81 @@
+{
+  "attachment_id": "kaykit_quiver",
+  "bone": "hips",
+  "display_name": "KayKit Quiver",
+  "generator": "lumina-compiler 0.1.0",
+  "materials": [
+    {
+      "albedo_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "albedo_luma": 0.19737,
+      "albedo_mean": [
+        0.24897,
+        0.18842,
+        0.13406,
+        1.0
+      ],
+      "albedo_texture": "textures/rogue_texture_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "OPAQUE",
+      "double_sided": true,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/rogue_texture_ilm.png",
+      "ink_color": [
+        0.02218,
+        0.00826,
+        0.00624,
+        1.0
+      ],
+      "inner_ink_strength": 0.85,
+      "name": "rogue_texture",
+      "outline_width": 1.0,
+      "profile": "cloth",
+      "rim_color": [
+        0.44359,
+        0.20884,
+        0.23021,
+        1.0
+      ],
+      "rim_strength": 0.5,
+      "rim_width": 2.0,
+      "shadow_color": [
+        0.10277,
+        0.05256,
+        0.04028,
+        1.0
+      ],
+      "shadow_feather": 0.012,
+      "shadow_threshold": 0.7,
+      "slug": "rogue_texture",
+      "terminator_color": [
+        0.26327,
+        0.07433,
+        0.04019,
+        1.0
+      ]
+    }
+  ],
+  "model_file": "attachment.glb",
+  "offset_pos": [
+    -0.15,
+    -0.02,
+    -0.06
+  ],
+  "offset_rot_deg": [
+    -19.54,
+    -4.33,
+    -12.75
+  ],
+  "scale": 0.8,
+  "schema_version": 1,
+  "slot": "hips",
+  "source": {
+    "file": "quiver.gltf",
+    "sha256": "9d209d5e66037e713393f648c7ae8815687c23d63779e40b17d7917d7e45e015"
+  },
+  "spring_chains": []
+}

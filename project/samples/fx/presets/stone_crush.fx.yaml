@@ -1,0 +1,15 @@
+# Colossal stone / iron crush: heavy ground crack, dust shockwave, smoke plume and impact frame.
+version: 1
+id: stone_crush
+description: Heavy boss slam with crack web, dust wave, smoke plume and brief impact punch.
+params:
+  scale: {type: number, default: 1.2}
+  glow_color: {type: color, default: [1.0, 0.65, 0.2, 1.0]}
+  glow: {type: number, default: 0.4}
+layers:
+  - {at: 0, type: impact_frame, duration: 2}
+  - {at: 0, type: decal, style: crack, at_anchor: "@target.root", radius: "$scale*2.0", glow: "$glow", glow_color: "$glow_color", duration: 90, grow_ticks: 3, fade_ticks: 24}
+  - {at: 0, type: hit_impact, at_anchor: "@target.root", strength: "$scale*1.5", color: [1.0, 0.88, 0.68, 1.0], duration: 14}
+  - {at: 0, type: vfx_burst, name: "@id_crush", at_anchor: "@target.root", style: dust_wave, scale: "$scale*1.8", duration: 30}
+  - {at: 1, type: flipbook, sheet: smoke_puff, at_anchor: "@target.root", offset: [0.0, 0.55, 0.0], size: [2.2, 2.2], orient: billboard, fps: 20, duration: 42, color: [0.88, 0.82, 0.76, 1.0], alpha: 0.9}
+  - {at: 0, type: sfx, cue: heavy_slam, actor: "@target"}

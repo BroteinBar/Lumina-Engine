@@ -1,0 +1,11 @@
+# How everybody gets about: one jog for every hero. lumina-compile draw-attack everyone.attack.yaml --out work --config generators.yaml
+version: 1
+id: everyone
+name: Everyone
+hero: {turned: 0}
+moves:
+  jog:                         # brisk and easy, on the way to the next fight
+    stride: true
+    said:
+      - {name: jog, kind: run, seconds: 4.0, to: [0, 11.0], facing: [[0, 0], [1.3, 0], [2.6, 0], [3.9, 0]], lean: 0.16, takes: 40,
+         say: ["A person jogs forward at a brisk steady pace.", "An athletic person jogs forward in a straight line, relaxed arms, looking ahead.", "A person runs forward lightly at a moderate speed.", "A confident person jogs ahead briskly with an upright body."]}

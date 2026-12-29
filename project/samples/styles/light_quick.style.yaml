@@ -1,0 +1,9 @@
+# A light, quick fighter: the weapon moves on arms and wrist with little body behind it; short
+# wind-ups, a narrow upright stance, flourish in the wrist and follow-through.
+id: light_quick
+seed: 23
+lead_side: right
+stance: 0.35
+elbow_flare: 0.55
+lead_s: 0.03
+traits: {tempo: 0.85, weight: 0.1, flourish: 0.8, aggression: 0.5, precision: 0.4}

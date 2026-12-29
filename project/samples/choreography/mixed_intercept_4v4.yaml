@@ -1,0 +1,82 @@
+# Three attacks share one timeline. Camera cuts and hits follow clip markers.
+version: 1
+id: mixed_intercept_4v4
+duration_ticks: 210
+default_pose_fps: 30
+caster: left_1
+target: right_0
+formation: diamond_4v4
+approach: {actor: left_1, toward: target, ticks: 12, arc: 0.1, gap: 1.34, afterimage: true}
+return: {reset_root: true, actor: left_1, ticks: 18, arc: 0.16, dust: true}
+tracks:
+  pose:
+    - {actor: right_1, t: 0, root: [0,0,0]}
+    - {actor: right_1, t: 53, root: [0,1.1,0]}
+    - {actor: right_1, t: 78, root: [0,0,0]}
+  camera:
+    - {t: 0, frame_actor: right_1, space: neutral_25d, pitch_deg: -19, distance: 11.1, height: 1, fov: 23, z_flatten: 0.32}
+  moves:
+    - {actor: right_0, move: creature_idle, style: heavy_deliberate, t: 0}
+    - {actor: right_1, move: creature_hammer, style: heavy_deliberate, t: 0}
+    - {actor: right_2, move: floating_orbit_idle, style: light_quick, t: 0}
+    - {actor: right_3, move: serpent_coil_strike, style: heavy_deliberate, t: 0}
+    - stage_id: slash
+      t: 12
+      actor: caster
+      pursue: right_0
+      pursuit_gap_m: 1.34
+      move: blade_horizontal_slash
+      to: 0.78
+      aim_blade: target
+      root_scale: 0.24
+      weapon_cues:
+        - {at: strike, blade_trail: true}
+        - {at: recover, blade_trail: false}
+      hits:
+        - {at: contact, hit_index: 1, target: target, strength: 1, target_reaction: hit_light}
+      camera_cues:
+        - {at: start, space: viewpoint, isolate_duel: true, eye_slot: caster, eye: [0.55, 1.65, 4.35], aim_slot: caster, aim: [0.72, 1, 0], fov: 32, z_flatten: 0, blend_ticks: 10}
+      fx:
+        - {at: contact, type: hit_impact, impact_scale: 0.36, anchor: target.chest, duration: 9}
+    - stage_id: thrust
+      after: slash
+      actor: caster
+      pursue: right_1
+      intercept_height: true
+      interruptible: true
+      pursuit_gap_m: 1.6
+      move: blade_thrust
+      from: 0.12
+      to: 0.80
+      aim_blade: target
+      root_scale: 0.24
+      weapon_cues:
+        - {at: strike, blade_trail: true}
+        - {at: recover, blade_trail: false}
+      hit: {at: contact, hit_index: 2, target: right_1, strength: 1.2}
+      camera_cues:
+        - {at: contact, offset_ticks: -9, space: viewpoint, isolate_duel: true, eye_slot: caster, eye: [-1.25, 1.66, 2.85], aim_slot: target, aim: [-0.42, 1, 0], fov: 36, cut: true}
+      fx:
+        - {at: contact, type: hit_impact, impact_scale: 0.36, anchor: target.chest, duration: 9}
+    - stage_id: finisher
+      after: previous
+      gap_ticks: 2
+      actor: caster
+      pursue: right_0
+      pursuit_gap_m: 1.34
+      move: blade_overhead_cleave
+      jump_height: 0.46
+      jump_pose: 0.92
+      from: 0.10
+      aim_blade: target
+      root_scale: 0.28
+      weapon_cues:
+        - {at: strike, blade_trail: true}
+        - {at: recover, blade_trail: false}
+      hit: {at: contact, hit_index: 3, target: target, strength: 2, hitstop_ticks: 5}
+      camera_cues:
+        - {at: start, space: viewpoint, isolate_duel: true, eye_slot: target, eye: [-0.4, 1.28, 4.25], aim_slot: target, aim: [-0.6, 1.58, 0], frame_blade: true, fov: 40, blend_ticks: 6}
+        - {at: contact, offset_ticks: -5, space: viewpoint, isolate_duel: true, eye_slot: target, eye: [-0.5, 3.65, 3.55], aim_slot: target, aim: [-0.62, 0.78, 0], frame_blade: false, fov: 34, cut: true}
+        - {at: contact, offset_ticks: 10, isolate_duel: false, space: neutral_25d, pitch_deg: -19, distance: 11.1, height: 1, fov: 23, z_flatten: 0.32, blend_ticks: 23}
+      fx:
+        - {at: contact, type: hit_impact, impact_scale: 0.56, anchor: target.chest, duration: 15, strength: 1.6}

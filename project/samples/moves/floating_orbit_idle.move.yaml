@@ -1,0 +1,24 @@
+# Floating orbit idle: gentle hover bob with seamless 360-degree orbiting secondary props.
+version: 1
+id: floating_orbit_idle
+kind: idle
+loop: true
+striker: none
+params:
+  target_distance: 2.5
+  wave_freq: 0.0
+  look: 0.6
+initial: {rise: 0.12, orbit: 1.0}
+phases:
+  - name: rise
+    duration: [0.45, 0.65]
+    ease: in_out
+    keys:
+      rise: 0.24
+      orbit: 1.0
+  - name: settle
+    duration: [0.45, 0.65]
+    ease: in_out
+    keys:
+      rise: 0.12
+      orbit: 1.0

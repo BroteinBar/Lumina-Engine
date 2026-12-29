@@ -1,0 +1,45 @@
+# Floating / amorphous pulse cast: gather inward while rising on a hover bob, pause at peak
+# charge, then surge forward to release a magical or elemental pulse and settle back.
+version: 1
+id: floating_pulse_cast
+kind: attack
+striker: none
+params:
+  target_distance: 3.0
+  wave_freq: 1.2
+  look: 0.9
+initial: {rise: 0.1, lunge: 0.0, pitch: 0, lean: 0, wave: 8}
+contact: {phase: pulse, at: 0.6}
+phases:
+  - name: gather
+    duration: [0.22, 0.38]
+    ease: in_out
+    commit: {rise: [0.8, 1.0], lunge: [0.7, 1.0]}
+    keys:
+      rise: [0.32, 0.44]
+      lunge: [-0.14, -0.2]
+      pitch: [-10, -16]
+      lean: [-8, -14]
+      wave: 14
+  - name: hold
+    duration: {range: [0.06, 0.16], by: weight}
+    ease: hold
+  - name: pulse
+    duration: [0.08, 0.14]
+    ease: snap
+    commit: {rise: [0.8, 1.0], lunge: [0.7, 1.0]}
+    keys:
+      rise: [0.06, 0.14]
+      lunge: [0.32, 0.46]
+      pitch: [10, 16]
+      lean: [12, 18]
+      wave: 4
+  - name: recover
+    duration: [0.24, 0.38]
+    ease: in_out
+    keys:
+      rise: 0.1
+      lunge: 0.0
+      pitch: 0
+      lean: 0
+      wave: 8

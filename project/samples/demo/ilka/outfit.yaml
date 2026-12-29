@@ -1,0 +1,75 @@
+version: 1
+character: bare
+art:
+  front: art/front.png
+  back: art/back.png
+  side: art/side.png
+arm: 50
+pieces:
+- name: trousers
+  kind: fitted
+  shell: true
+  top: 1.03
+  hem: 0.2
+  room: 0.007
+  loose: 0.008
+  colour: '#38373b'
+  words: slim charcoal grey canvas trousers with two front pockets and soft folds at the knees
+  back_words: slim charcoal grey canvas trousers with two back pockets
+  side_words: the plain charcoal grey side of slim canvas trousers
+  detail: 0.5
+- name: top
+  kind: fitted
+  shell: true
+  hem: 0.98
+  room: 0.007
+  neck: 0.055
+  colour: '#174843'
+  words: a fitted dark teal sleeveless wrap top with a high close collar, the cloth crossing over the chest, bare arms
+  back_words: the plain back of a fitted dark teal sleeveless top with a high collar
+  side_words: the plain side of a fitted dark teal sleeveless top
+- name: boots
+  kind: shoes
+  grown: true
+  top: 0.31
+  colour: '#5a3d2c'
+  words: a mid-calf brown leather boot with a wide folded cuff at the top, a round toe and a low heel, clean anime cel shading
+- name: belt
+  kind: band
+  height: 1.045
+  tall: 0.045
+  colour: '#5b3a26'
+  buckle: '#c79a4b'
+- name: sash
+  kind: band
+  height: 1.055
+  tall: 0.03
+  colour: '#f06a1c'
+  sash:
+    side: left
+    at: 35
+    tails: 0.3
+    wide: 0.1
+    ends: 2
+- name: jacket
+  kind: coat
+  grown: true
+  sleeve: 0.24
+  hem: 1.1
+  room: 0.013
+  colour: '#c9a566'
+  lining: '#ea6a20'
+  trims:
+  - '#ef6a1e'
+  words: a short open cropped jacket of sand coloured canvas with a stand-up collar, bright orange edging along the front and rolled orange cuffs at the elbows, ending above the belt
+  back_words: the plain back of a short cropped sand coloured canvas jacket with one straight seam down the middle and an orange hem
+- name: gloves
+  kind: cuffs
+  grown: true
+  reach:
+  - 0.55
+  - 2.0
+  colour: '#4a3226'
+  words: 'a plain dark brown leather bracer: an empty tube of smooth leather open at both ends, from the middle of the forearm over the wrist and the palm, with a narrow folded edge at the top; no hand,
+    no fingers'
+  fingers: true

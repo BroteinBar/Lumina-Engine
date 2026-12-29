@@ -1,0 +1,9 @@
+version: 1
+id: ranged_shoot
+display_name: "Ranged shot release"
+source: ../../raw/motions/kaykit_cc0/Rig_Medium_CombatRanged.glb
+animation: Ranged_Bow_Release
+fps: 60
+unit_scale: 1.0
+license: "CC0-1.0"
+attribution: "KayKit Character Animations (The Complete KayKit Collection v6) by Kay Lousberg, CC0-1.0 (https://kaylousberg.itch.io/)"

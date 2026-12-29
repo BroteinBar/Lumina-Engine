@@ -1,0 +1,12 @@
+# Frost nova / chill burst: icy AoE sigil, crystalline impact burst and brief frost flash.
+version: 1
+id: frost_nova
+description: Icy AoE sigil and crystalline impact burst for frost spells and breath attacks.
+params:
+  color: {type: color, default: [0.55, 0.88, 1.0, 1.0]}
+  scale: {type: number, default: 1.0}
+layers:
+  - {at: 0, type: aoe_sigil, id: "@id_sigil", targets: "@targets", radius: "$scale*1.8", color: "$color", duration: 36}
+  - {at: 2, type: hit_impact, at_anchor: "@target.chest", strength: "$scale*1.2", color: "$color", duration: 16}
+  - {at: 2, type: flash, color: "$color", strength: 0.16, duration: 6}
+  - {at: 0, type: sfx, cue: frost_nova, actor: "@target"}

@@ -1,0 +1,22 @@
+# Static camera, then rear view. Stand, lift arms alone, and alternate the legs.
+version: 1
+id: garment_fit
+duration_ticks: 168
+default_pose_fps: 60
+caster: left_0
+target: right_0
+tracks:
+  pose:
+    - {t: 0, actor: caster, turn: 90, open: 0, bones: {leftUpperArm: [0, 0, -74], rightUpperArm: [0, 0, 74]}}
+    - {t: 10, actor: caster}
+    - {t: 32, actor: caster, ease: ease_in_out, bones: {leftUpperArm: [0, 0, 23], rightUpperArm: [0, 0, -23]}}
+    - {t: 42, actor: caster}
+    - {t: 62, actor: caster, ease: ease_in_out, bones: {leftUpperArm: [0, 0, -74], rightUpperArm: [0, 0, 74]}}
+    - {t: 79, actor: caster, ease: ease_in_out, bones: {leftUpperLeg: [-22, 0, 0], rightUpperLeg: [22, 0, 0], rightLowerLeg: [24, 0, 0]}}
+    - {t: 103, actor: caster, ease: ease_in_out, bones: {leftUpperLeg: [22, 0, 0], rightUpperLeg: [-22, 0, 0], rightLowerLeg: [0, 0, 0], leftLowerLeg: [24, 0, 0]}}
+    - {t: 110, actor: caster}
+    - {t: 137, actor: caster, ease: ease_in_out, bones: {leftUpperLeg: [-22, 0, 0], rightUpperLeg: [22, 0, 0], rightLowerLeg: [24, 0, 0], leftLowerLeg: [0, 0, 0]}}
+    - {t: 162, actor: caster, ease: ease_in_out, bones: {leftUpperLeg: [0, 0, 0], rightUpperLeg: [0, 0, 0], rightLowerLeg: [0, 0, 0]}}
+  camera:
+    - {t: 0, space: viewpoint, eye_slot: caster, aim_slot: caster, eye: [0, 1, 3.6], aim: [0, 0.94, 0], fov: 35, cut: true}
+    - {t: 105, space: viewpoint, eye_slot: caster, aim_slot: caster, eye: [0, 1, -3.6], aim: [0, 0.94, 0], fov: 35, cut: true}

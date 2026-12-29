@@ -1,0 +1,312 @@
+# Skarn's hunt, one continuous movement (skarn.beast.yaml) seen in six shots. He is long: his hips start 4.95 m before the target
+version: 1
+id: skarn_hunt
+name: Hunt
+look: skarn.look.yaml
+distance: 2.2
+scenes:
+- name: stalk
+  ticks: 78
+  caster:
+    clip: skarn_hunt
+    frames:
+    - 0
+    - 78
+    at: -4.95
+    turn: 0
+  shot:
+    follow: world
+    eye:
+    - -2.5
+    - 0.8
+    - 7.9
+    aim:
+    - -1.75
+    - 0.6
+    - 0
+    fov: 33
+    drift:
+    - 0.9
+    - 0
+    - 0
+- name: close
+  ticks: 48
+  caster:
+    clip: skarn_hunt
+    frames:
+    - 78
+    - 126
+    at: -4.95
+    turn: 0
+  shot:
+    follow: caster
+    eye:
+    - 2.7
+    - 0.5
+    - 2.4
+    aim:
+    - 0.8
+    - 0.6
+    - 0
+    fov: 36
+    drift:
+    - 0
+    - 0
+    - -0.2
+- name: roar
+  ticks: 91
+  caster:
+    clip: skarn_hunt
+    frames:
+    - 126
+    - 217
+    at: -4.95
+    turn: 0
+  shot:
+    follow: caster
+    eye:
+    - 2.7
+    - 0.35
+    - 1.25
+    aim:
+    - 1.05
+    - 0.78
+    - 0
+    fov: 42
+    drift:
+    - -0.08
+    - 0.02
+    - -0.1
+  show:
+  - what: roar
+    t: 16
+    at: caster.root
+    offset:
+    - 1.95
+    - 0.98
+    - 0.12
+  shake:
+    t: 14
+    amp: 0.03
+    decay: 52
+  lines:
+    t: 15
+    ticks: 34
+    intensity: 0.35
+  dim: 0.35
+- name: leap
+  ticks: 88
+  caster:
+    clip: skarn_hunt
+    frames:
+    - 217
+    - 305
+    at: -4.95
+    turn: 0
+  shot:
+    follow: world
+    eye:
+    - -1.1
+    - 0.55
+    - 6.2
+    aim:
+    - -0.75
+    - 0.75
+    - 0
+    fov: 33
+    drift:
+    - 0.6
+    - 0
+    - -0.4
+  hits:
+  - t: 53
+    strength: 2.0
+    hitstop: 9
+    knockback: 0.22
+    reaction: hit_heavy
+    share: 0.25
+    attack: 1
+  show:
+  - what: kick
+    t: 34
+    at: caster.root
+  - what: slam
+    t: 54
+    at: target.root
+    offset:
+    - -1.15
+    - 0
+    - 0.3
+  shake:
+    t: 54
+    amp: 0.1
+    decay: 24
+  flash:
+    t: 54
+    ticks: 4
+    alpha: 0.35
+  lines:
+    t: 34
+    ticks: 28
+    intensity: 0.4
+  dim: 0.5
+- name: fight
+  ticks: 172
+  caster:
+    clip: skarn_hunt
+    frames:
+    - 305
+    - 477
+    at: -4.95
+    turn: 0
+  shot:
+    follow: world
+    eye:
+    - -0.35
+    - 0.75
+    - 4.7
+    aim:
+    - -0.05
+    - 0.7
+    - 0
+    fov: 34
+    drift:
+    - -0.2
+    - 0
+    - -0.2
+  hits:
+  - t: 48
+    strength: 1.4
+    hitstop: 7
+    knockback: 0.1
+    reaction: hit_heavy
+    share: 0.2
+    attack: 1
+  - t: 124
+    strength: 1.8
+    hitstop: 8
+    knockback: 0.1
+    reaction: hit_heavy
+    share: 0.2
+    attack: 1
+  show:
+  - what: claw
+    t: 45
+    at: target.chest
+    offset:
+    - -0.1
+    - -0.28
+    - 0.35
+  - what: bite
+    t: 118
+    at: target.chest
+    offset:
+    - -0.02
+    - -0.25
+    - 0.35
+  shake:
+    t: 124
+    amp: 0.085
+    decay: 20
+  flash:
+    t: 124
+    ticks: 5
+    alpha: 0.4
+  lines:
+    t: 122
+    ticks: 12
+    intensity: 0.6
+  dim: 0.5
+- name: whip
+  ticks: 126
+  caster:
+    clip: skarn_hunt
+    frames:
+    - 477
+    - 603
+    at: -4.95
+    turn: 0
+  shot:
+    follow: world
+    eye:
+    - 0.9
+    - 1.55
+    - 5.0
+    aim:
+    - 0.0
+    - 0.55
+    - 0
+    fov: 36
+    drift:
+    - -0.5
+    - 0.1
+    - -0.3
+  hits:
+  - t: 61
+    strength: 2.8
+    hitstop: 12
+    knockback: 0.8
+    reaction: knockdown
+    share: 0.35
+    attack: 1
+  show:
+  - what: whip
+    t: 53
+    at: caster.root
+    offset:
+    - -0.25
+    - 0
+    - 0
+  - what: bite
+    t: 56
+    at: target.chest
+    offset:
+    - -0.1
+    - -0.35
+    - 0.3
+    scale: 1.35
+  shake:
+    t: 62
+    amp: 0.12
+    decay: 26
+  flash:
+    t: 62
+    ticks: 5
+    alpha: 0.45
+  lines:
+    t: 48
+    ticks: 26
+    intensity: 0.6
+  dim: 0.6
+- name: back
+  ticks: 159
+  caster:
+    clip: skarn_hunt
+    frames:
+    - 603
+    - 762
+    at: -4.95
+    turn: 0
+  shot:
+    follow: world
+    eye:
+    - -2.0
+    - 1.0
+    - 8.2
+    aim:
+    - -1.9
+    - 0.65
+    - 0
+    fov: 33
+    drift:
+    - -0.5
+    - 0
+    - 0
+  dim: 0.0
+  dim_over: 20
+- name: rest
+  ticks: 80
+  caster:
+    idle: exact
+    at: -4.95
+    turn: 0

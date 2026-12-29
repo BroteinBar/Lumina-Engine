@@ -1,0 +1,29 @@
+# A whole attack in one file: `lumina-compile draw-attack three_cuts.attack.yaml --out work/three_cuts --config generators.yaml`
+# He goes out like a candle and is lit again somewhere else: three cuts, then a snap of the fingers sets them alight.
+# How each part works, and what to change when it looks wrong: docs/MAKING_ATTACKS.md
+version: 1
+id: three_cuts
+name: Three Cuts
+hero:
+  stance: my_hero_standing.png     # your hero's full body, standing, on a plain background
+  turned: 20                       # degrees they are turned toward the right of that picture
+weapon: {words: "He holds a slim straight stiletto dagger in each hand, one in the right and one in the left", length: 0.47, hand: right, pair: true}
+look: looks/fire.look.yaml          # what every beat looks like; copy it to make another element
+poses:
+  dash_ready: "He is about to explode into a sprint: extremely low, torso leaning far forward almost parallel to the ground, weight on the ball of his bent left foot in front, right leg coiled behind, right arm folded across his belly with the dagger beside his left hip, left arm trailing behind, eyes locked ahead."
+  dash_cut: "He is streaking past in a flat out dash at top speed, body stretched long and low to the ground, torso leaning far forward, left leg reaching far ahead, right leg stretched straight out behind him off the ground, right arm swept straight out to his side at waist height with the dagger, coat and hair streaming straight back."
+  turn_ready: "He has just spun round on the spot and sunk into a very low sprinter crouch, seen exactly from the side, torso leaning far forward over his bent left knee, right leg stretched long behind him, right arm wrapped across his chest with its dagger beside his left shoulder, left arm held low in front with its dagger pointing forward, coat still whirling."
+  turn_cut: "He is lunging through in a long low slide, seen exactly from the side, left knee deeply bent far in front, right leg stretched far behind him along the ground, torso low and driving forward, right arm whipped straight forward and out with the dagger at the end of a sweeping backhand cut, left arm thrown back."
+  drop_ready: "He is high in the air above the ground in a leaping dive, seen exactly from the side, both knees tucked up, back arched like a drawn bow, both arms raised high behind his head with a dagger in each fist, about to stab downward."
+  drop_cut: "He has just landed from the air in a very deep crouch, seen exactly from the side, left knee almost on the floor, right leg bent, back rounded, torso folded forward, both arms driven down in front of him, both daggers stabbed down toward the floor ahead."
+  snap: {gaze: as_drawn, words: "He stands tall, relaxed and arrogant, weight on one leg, chin lifted, head turned to look back over his left shoulder with a cold smirk, left hand raised at shoulder height with fingers snapping, right arm hanging relaxed with the dagger pointing down."}
+moves:
+  dash: {gather: dash_ready, strike: dash_cut, words: "A person bursts from a low crouch into a flat out sprint and slashes sideways with the right hand while running past."}
+  back: {gather: turn_ready, strike: turn_cut, words: "A person coiled low springs forward into a long low lunge with a wide sweeping backhand slash of the right hand."}
+  drop: {gather: drop_ready, strike: drop_cut, gather_up: 1.1, words: "A person dives down from the air with both hands overhead and slams a blade down, landing in a very deep crouch."}
+  snap: {hold: snap, words: "A person stands tall and relaxed, lifts the left hand to shoulder height and casually snaps the fingers, chin raised."}
+beats:
+  - {do: cut, move: dash, through: true, swing: across, hand: right}
+  - {do: cut, move: back, from: behind, through: true, swing: across, gather: 6, hand: left}
+  - {do: cut, move: drop, swing: down, strength: 1.0, hand: both}
+  - {do: finish, move: snap, turn: 215}

@@ -1,0 +1,5 @@
+[
+  {"pose":"stand","anchor":"aisle","ticks":42},
+  {"pose":"walk","anchor":"counter","ticks":72,"cue":"footsteps"},
+  {"action":"present_palm","ticks":270,"cue":"offer"}
+]

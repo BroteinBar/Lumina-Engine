@@ -1,0 +1,15 @@
+version: 2
+id: ilka_blades
+display_name: Crosswind Blades
+archetype: dagger
+source: blade.glb
+pair: true                       # one in each hand
+finger_preset: sword_grip
+default_grip_mode: one_handed
+blade_follow: forearm
+blade_tilt_deg: 14
+sockets:
+  primary_grip: {pos: [0.0, 0.0, 0.0], rot_deg: [0.0, 0.0, 0.0]}
+  blade_base: {pos: [0.0, 0.08, 0.0]}
+  blade_tip: {pos: [0.045, 0.43, 0.0]}
+trail: {color: [0.35, 0.95, 0.85, 1.0], width: 0.22}

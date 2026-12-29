@@ -1,0 +1,32 @@
+# Standing tall and sure of it, looping: feet wide, toes out, arms at ease, a slow breath. For leaders,
+# rivals and lobby stands; a fighter who squares up between turns wants idle_unarmed or idle_stance.
+id: idle_commanding
+kind: idle
+striker: none
+loop: true
+params:
+  target_distance: 1.2
+  stance_width: 0.58          # leg lengths between the ankles
+  stance_depth: 0.10
+  toe_out: 22
+  hands_rest: [0.42, -0.84, 0.06]
+  foot_pivot: 0.0
+  look: 0.6
+initial: {guard: 0.0, crouch: 0.045, coil: -3, lean: -2}
+phases:
+  - name: inhale
+    duration: [1.3, 1.8]
+    ease: in_out
+    keys:
+      guard: 0.02
+      crouch: 0.040
+      lean: -3.5
+      coil: -2
+  - name: exhale
+    duration: [1.4, 1.9]
+    ease: in_out
+    keys:
+      guard: 0.0
+      crouch: 0.045
+      lean: -2
+      coil: -3

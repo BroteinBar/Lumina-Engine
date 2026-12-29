@@ -1,0 +1,9 @@
+version: 1
+face_shape:
+  face_length: 0.035
+  cheek_projection: 0.035
+  nose_length: 0.035
+  mouth_width: 0.06
+face_art:
+  eye_template: mature
+  brow_template: straight

@@ -1,0 +1,10 @@
+version: 1
+face_shape:
+  face_width: 0.04
+  jaw_fullness: 0.24
+  jaw_width: 0.085
+  chin_width: 0.08
+  cheek_width: 0.03
+face_art:
+  eye_template: narrow
+  brow_template: heavy

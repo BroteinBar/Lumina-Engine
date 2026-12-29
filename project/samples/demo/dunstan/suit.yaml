@@ -1,0 +1,77 @@
+# His whole suit out of his three drawings. sculpt: 5 was the try nearest to them.
+version: 1
+character: broad
+height: 1.97
+art:
+  front: art/front.png
+  side: art/side.png
+  back: art/back.png
+sculpt: 5
+half: right
+leg_words: steel armour with green rims, straps and rivets
+cloth_words: quilted
+back: -0.035
+words: a massive knight in worn grey steel plate armour with dark green enamelled rims, dark forest green quilted cloth at the arms, thighs and in the hanging panel,
+  black leather belt and straps, a green rimmed round collar, and short copper red hair
+plates:
+- name: head
+  words: the head, hair and neck
+  flat: black
+  'on': head
+- name: pauldrons
+  words: the two big shoulder guards with their smaller strips below, on the upper arms
+  flat: pure red
+  'on': UpperArm
+- name: cuirass
+  words: the breastplate or back plate with its round collar
+  flat: pure blue
+  'on': trunk
+- name: belt
+  words: the leather belt round the waist
+  flat: bright yellow
+  'on': hips
+- name: tassets
+  words: the two steel hip plates hanging from the belt
+  flat: bright cyan
+  'on': UpperLeg
+- name: skirt
+  words: the green quilted cloth panel that hangs down from the belt between the hip plates
+  flat: dark navy blue
+  'on': skirt
+  colour:
+  - 36
+  - 52
+  - 34
+- name: couters
+  words: the round elbow guards
+  flat: dark teal
+  'on': Elbow
+- name: vambraces
+  words: the steel forearm guards
+  flat: bright orange
+  'on': LowerArm
+- name: gauntlets
+  words: the hands and gauntlets
+  flat: violet
+  'on': Hand
+- name: poleyns
+  words: the round knee guards, only at the knee
+  flat: hot magenta
+  'on': Knee
+- name: greaves
+  words: the steel shin guards, the whole lower leg from below the knee to the ankle
+  flat: pale pink
+  'on': LowerLeg
+- name: sabatons
+  words: the steel boots, below the ankle
+  flat: dark brown
+  'on': Foot
+- name: cloth
+  words: all green cloth, sleeves and trousers, and every leather strap and buckle on arms, legs and beside the collar
+  flat: bright lime green
+  'on': cloth
+  below: 1.5
+  colour:
+  - 36
+  - 52
+  - 34

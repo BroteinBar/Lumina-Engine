@@ -1,0 +1,70 @@
+# Staff cast: raise the staff high to channel energy while bracing the free hand, hold at the
+# apex, then drive the tip forward to release the spell and settle back into stance.
+version: 1
+id: staff_cast
+kind: attack
+striker: weapon
+path: arc
+params:
+  plane_tilt: {range: [76, 88], by: precision}
+  plane_yaw: [-6, 6]
+  target_distance: 3.5
+  strike_direction: -1
+  stance_depth: [0.35, 0.48]
+  steps: {lead: [0.22, 0.0]}
+  step_lift: 0.07
+  foot_pivot: 0.4
+  look: 0.9
+initial: {swing: 22, extend: 0.45, cock: 8, crouch: 0.04, coil: -6, guard: 0.55}
+contact: {phase: release, at: 0.65}
+phases:
+  - name: channel
+    duration: [0.26, 0.46]
+    ease: in_out
+    commit: {swing: [0.85, 1.0]}
+    keys:
+      swing: [78, 94]
+      extend: [0.72, 0.86]
+      cock: [14, 24]
+      coil: [-18, -26]
+      yaw: [-8, -14]
+      lean: [-6, -10]
+      look_lift: [8, 14]
+      crouch: [0.06, 0.1]
+      guard: 0.92
+  - name: hold
+    duration: {range: [0.08, 0.18], by: weight}
+    ease: hold
+  - name: release
+    duration: [0.08, 0.14]
+    ease: snap
+    keys:
+      swing: [6, 18]
+      extend: [0.92, 1.0]
+      cock: [-6, 4]
+      coil: [14, 20]
+      yaw: [8, 12]
+      lean: [10, 15]
+      look_lift: 0
+      crouch: [0.1, 0.14]
+      lunge: [0.16, 0.24]
+      guard: 0.72
+      step_lead: 1
+  - name: follow
+    duration: [0.12, 0.22]
+    ease: out
+    keys:
+      swing: [-2, 8]
+      extend: 0.88
+  - name: recover
+    duration: [0.26, 0.42]
+    ease: in_out
+    keys:
+      swing: 22
+      extend: 0.45
+      cock: 8
+      coil: -6
+      yaw: 0
+      lean: 0
+      crouch: 0.04
+      guard: 0.55

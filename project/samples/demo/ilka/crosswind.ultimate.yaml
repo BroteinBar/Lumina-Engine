@@ -1,0 +1,104 @@
+# Crosswind, the owner's choreography. One continuous clip (crosswind.attack.yaml, 30 pictures a second), a continuous landing and recovery, 60 ticks a second.
+# Contact cues measured against the sparring target at ticks 78, 98, 126, 175, 194 and 282. Recheck both weapons when changing the motion.
+version: 1
+id: ilka_crosswind
+name: Crosswind
+look: ilka.look.yaml
+distance: 2.2
+faces:
+  calm: {mouth.fun: 0.35}
+  sharp: {brow.angry: 0.7, eye.angry: 0.35}
+scenes:
+- name: guard
+  ticks: 30
+  caster: {clip: ilka_finale, frames: [0, 12], at: home, turn: 8}
+  shot: {follow: caster, eye: [1.7, 1.15, 2.2], aim: [0.25, 1.05, 0], fov: 36, drift: [-0.1, 0, -0.15]}
+  face: [{t: 0, expression: sharp, weight: 1.0, look_at: target}]
+- name: rush
+  ticks: 40
+  caster: {clip: ilka_finale, frames: [12, 38], curve: [[0, 12], [14, 20], [40, 38]], at: home, turn: 8}
+  shot: {follow: caster, eye: [1.5, 0.5, 3.0], aim: [0.4, 0.95, 0], fov: 38, drift: [-0.3, 0.1, 0]}
+  show:
+  - {what: kick, t: 10, at: caster.root}
+- name: strike
+  ticks: 50
+  dim: 0.25
+  caster: {clip: ilka_finale, frames: [38, 80], curve: [[0, 38], [8, 44], [16, 51], [22, 57], [31, 64], [38, 69], [50, 80]], at: home, turn: 8}
+  shot: {follow: world, eye: [-0.55, 1.2, 4.2], aim: [0.5, 1.05, 0], fov: 32, drift: [0.25, -0.05, -0.15]}
+  blades: {over: [2, 44], hand: both}
+  show:
+  - {what: cut, t: 7, at: target.chest, offset: [-0.1, 0.0, 0.2], scale: 0.84, rotation_deg: [0, 0, 40]}
+  - {what: cut, t: 27, at: target.chest, offset: [-0.1, 0.0, 0.2], scale: 0.8}
+  hits:
+  - {t: 8, strength: 0.5, hitstop: 4, knockback: 0.01, reaction: hit_light, id: stab, share: 0.15, attack: 1}
+  - {t: 28, strength: 0.6, hitstop: 4, knockback: 0.01, reaction: hit_heavy, id: slice, share: 0.15, attack: 1}
+  shake: {t: 28, amp: 0.014, decay: 7}
+  face: [{t: 7, actor: target, expression: surprised, weight: 0.8, blend_ticks: 1}]
+- name: flip
+  ticks: 82
+  dim: 0.6
+  caster: {clip: ilka_finale, frames: [80, 122], curve: [[0, 80], [9, 86], [15, 90], [32, 98], [43, 102], [62, 110], [82, 122]], at: -1.80, turn: 8}
+  shot: {follow: world, eye: [-0.6, 0.45, 4.6], aim: [0.15, 1.45, 0], fov: 41, drift: [0.1, 0.15, -0.1]}
+  blades: {over: [4, 76], hand: both}
+  show:
+  - {what: kick, t: 11, at: caster.root}
+  - {what: ring, t: 15, at: caster.root, scale: 0.67}
+  - {what: cut, t: 5, at: target.chest, offset: [-0.05, -0.18, 0.12], scale: 0.91, rotation_deg: [0, 0, 80]}
+  - {what: cut, t: 54, at: target.chest, offset: [-0.1, -0.24, 0.12], scale: 0.91, rotation_deg: [0, 0, 38]}
+  - {what: cut, t: 73, at: target.chest, offset: [-0.1, -0.06, 0.12], scale: 1.0, rotation_deg: [0, 0, 38]}
+  hits:
+  - {t: 6, strength: 0.4, hitstop: 3, knockback: 0.0, reaction: hit_light, id: up, share: 0.1, attack: 1}
+  - {t: 55, strength: 0.45, hitstop: 4, knockback: 0.0, reaction: hit_light, id: over_one, share: 0.1, attack: 1}
+  - {t: 74, strength: 0.6, hitstop: 5, knockback: 0.02, reaction: hit_heavy, id: over_two, share: 0.15, attack: 1}
+  shake: {t: 74, amp: 0.016, decay: 8}
+- name: gather
+  ticks: 16
+  caster: {clip: ilka_finale, frames: [122, 129], at: home, turn: 8}
+  shot: {follow: caster, eye: [0.7, 0.65, 3.25], aim: [0.15, 0.92, 0], fov: 40, blend: 12}
+  show:
+  - {what: kick, t: 10, at: caster.root}
+  face: [{t: 0, expression: calm, weight: 1.0, look_at: target}]
+- name: spring
+  ticks: 18
+  caster: {clip: ilka_finale, frames: [145, 153], blend: 13, at: home, turn: 8}
+  shot: {follow: caster, eye: [0.7, 0.65, 3.25], aim: [0.15, 0.92, 0], fov: 40, drift: [-0.24, 0.04, 0.03]}
+- name: lunge
+  ticks: 40
+  dim: 0.45
+  lines: {t: 5, ticks: 16, intensity: 0.19}
+  caster: {clip: ilka_finale, frames: [153, 172], curve: [[0, 153], [12, 159], [40, 172]], at: -2.13, turn: 8}
+  shot: {follow: world, eye: [-1.25, 0.62, 3.9], aim: [0.28, 1.40, 0], fov: 39, drift: [0.67, 0.12, -0.22]}
+  blades: {over: [12, 40], hand: both}
+  show:
+  - {what: kick, t: 2, at: caster.root}
+  - {what: ring, t: 1, at: caster.root, scale: 0.72}
+  face: [{t: 0, expression: sharp, weight: 1.0, look_at: target}]
+- name: cleave
+  ticks: 14
+  dim: 0.8
+  flash: {t: 6, ticks: 3, alpha: 0.29, color: [0.76, 1.0, 0.95, 1.0]}
+  lines: {t: 2, ticks: 10, intensity: 0.38, color: [0.49, 0.94, 0.90, 1.0]}
+  caster: {clip: ilka_finale, frames: [172, 179], at: -2.13, turn: 8}
+  shot: {follow: world, eye: [-0.4, 0.9, 3.82], aim: [0.69, 1.12, 0], fov: 36, drift: [0.10, -0.17, 0.18]}
+  blades: {over: [0, 14], hand: both}
+  show:
+  - {what: cut, t: 3, at: target.chest, offset: [-0.11, -0.10, 0.21], scale: 1.59, rotation_deg: [0, 0, 34]}
+  - {what: kick, t: 9, at: target.root}
+  - {what: ring, t: 10, at: target.root, scale: 0.75}
+  hit: {t: 6, strength: 1.0, hitstop: 9, knockback: 0.58, reaction: knockdown, id: cross, share: 0.35, attack: 1}
+  shake: {t: 6, amp: 0.034, decay: 12}
+  face: [{t: 5, actor: target, expression: surprised, weight: 1.0, blend_ticks: 1}]
+- name: after
+  ticks: 34
+  dim: 0.4
+  caster: {clip: ilka_finale, frames: [179, 198], at: -2.13, to: home, over: [0, 25], turn: 8}
+  shot: {follow: world, eye: [-0.3, 0.73, 4.0], aim: [0.69, 0.95, 0], fov: 36, drift: [0, 0.18, 0.86]}
+- name: away
+  ticks: 77
+  caster: {clip: ilka_finale, frames: [198, 245], curve: [[0, 198], [62, 232], [67, 235], [77, 245]], at: home, turn: 8}
+  shot: {follow: world, eye: [-0.9, 1.2, 5.0], aim: [0.1, 0.95, 0], fov: 34, blend: 14, drift: [-0.12, 0, -0.04]}
+  face: [{t: 20, expression: calm, weight: 1.0, look_at: target}]
+- name: recover
+  ticks: 28
+  caster: {clip: ilka_finale, frames: [245, 257], at: home, turn: 8, idle: planted}
+  shot: {follow: world, eye: [-1.02, 1.2, 4.96], aim: [0.1, 0.95, 0], fov: 34}

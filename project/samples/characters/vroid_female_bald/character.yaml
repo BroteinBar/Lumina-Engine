@@ -1,0 +1,35 @@
+version: 1
+id: vroid_female_bald
+display_name: "VRoid sample Sendagaya Shino (female base), no hair (wears a hair attachment)"
+# Official VRoid Studio sample model (pixiv Inc. / VRoid Project), CC0 as recorded in its own
+# embedded VRM 0.x meta; fetched and SHA-256-pinned by scripts/fetch_sample_assets.py.
+source: ../../raw/vroid/Sendagaya_Shino.vrm
+source_format: vrm
+license: CC0-1.0
+output: ../compiled/characters/vroid_female_bald
+scale: 1.0
+# Order matters (first match wins): VRoid names brows and lashes "FaceBrow" / "FaceEyelash", so
+# they and the eye parts are classified before the generic face rule.
+material_profiles:
+  - match: "(?i)brow|lash|eyeline"
+    profile: eyebrow_lash
+  - match: "(?i)eye(?!brow|lash|line)|iris|highlight"
+    profile: eye
+  - match: "(?i)face|skin_face"
+    profile: face
+  - match: "(?i)hair.*front|bang|fringe"
+    profile: hair_front
+  - match: "(?i)hair"
+    profile: hair
+  - match: "(?i)body|skin"
+    profile: skin
+  - match: "(?i)cloth|dress|shirt|skirt|uniform|shoe|boot|tops|bottoms"
+    profile: cloth
+bake:
+  face_sdf: true
+  inner_ink: true
+  smooth_normals: true
+  outline_width: 1.0
+# The base's own hair mesh is hidden so a hair-library attachment (slot head) can be worn instead;
+# its spring bones still compile and simulate, unseen.
+hide_nodes: [Hair001]

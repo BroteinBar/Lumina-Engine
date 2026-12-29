@@ -1,0 +1,31 @@
+{
+ "model": "Qwen-Image 2.1 Turbo int8, 8 steps, cfg 1.0, euler/simple, 1024 x 1024, no LoRA",
+ "drawn": "2026-12-26 with lumina-compile draw-art",
+ "never": "text, letters, watermark, logo, signature, several people, several views, weapon, object in the hands, cropped feet, cropped head, hands hidden, crossed arms, photo, 3d render, blurry, helmet, spikes, skulls, cape, layered shoulder strips",
+ "picked": {
+  "front": {
+   "from": null,
+   "prompt": "Full body character reference picture of one person: a very tall, massively broad and heavily built adult man of about forty, a veteran knight with a thick neck, huge shoulders, fair freckled skin, dark blue eyes, a strong square jaw with short copper red stubble, a small scar through the left eyebrow and copper red hair cropped very short. Wearing a complete heavy bulky plate armor of brushed dark steel, every plate edged with a broad moss green enamel border: a huge thick barrel shaped one-piece breastplate, a high steel gorget round the neck, two oversized round dome shaped shoulder guards, thick upper arm plates, round elbow guards, massive forearm guards and steel gauntlets, broad thigh plates hanging from the belt, big round knee guards, heavy shin guards and broad steel boots, over a thick quilted dark green padded coat that shows only at the inside of the joints, with a wide black leather belt. Standing upright and relaxed, seen exactly from the front, looking at the viewer, feet a little apart, both arms straight and held away from the body so that they hang at about forty degrees, both hands empty, open and fully visible. The whole figure from the top of the head to the soles fits in the picture with some room around it. Plain light grey background, even light. polished modern Japanese anime mobile game character art, expressive anime eyes with detailed irises, ruggedly handsome adult face, slightly large head, crisp thin ink outlines, two-tone cel shading with hard shadow edges, rich clear colours.",
+   "seed": 6,
+   "picture": "front_6"
+  },
+  "back": {
+   "from": "front.png",
+   "prompt": "The same person in the same clothes and the same pose, seen exactly from behind: the back of the head, the back and the heels. The face is not visible. A thick one-piece steel back plate with a broad moss green border, the same oversized round shoulder guards, the quilted dark green coat between the plates. Full body from head to soles, arms held away from the body, hands empty. Plain light grey background, even light. polished modern Japanese anime mobile game character art, expressive anime eyes with detailed irises, ruggedly handsome adult face, slightly large head, crisp thin ink outlines, two-tone cel shading with hard shadow edges, rich clear colours.",
+   "seed": 2,
+   "picture": "back_2"
+  },
+  "side": {
+   "from": "front.png",
+   "prompt": "The same person in the same clothes, standing upright, seen exactly from their left side in strict profile, facing the left edge of the picture. The arm hangs straight down at the side. The barrel shaped breastplate, one oversized round shoulder guard, the round elbow guard, the massive forearm guard, the big round knee guard and the heavy shin guard are seen from the side. Full body from head to soles, hands empty. Plain light grey background, even light. polished modern Japanese anime mobile game character art, expressive anime eyes with detailed irises, ruggedly handsome adult face, slightly large head, crisp thin ink outlines, two-tone cel shading with hard shadow edges, rich clear colours.",
+   "seed": 2,
+   "picture": "side_2"
+  },
+  "face": {
+   "from": "front.png",
+   "prompt": "A close portrait of the same person: head and neck only, seen exactly from the front, head level, looking straight at the viewer, both eyes and both brows visible. A steady, confident look, mouth closed. Plain light grey background, even light. polished modern Japanese anime mobile game character art, expressive anime eyes with detailed irises, ruggedly handsome adult face, slightly large head, crisp thin ink outlines, two-tone cel shading with hard shadow edges, rich clear colours.",
+   "seed": 2,
+   "picture": "face_2"
+  }
+ }
+}

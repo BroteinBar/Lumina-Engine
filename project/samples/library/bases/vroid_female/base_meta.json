@@ -1,0 +1,34 @@
+{
+ "expressions": [
+  "aa",
+  "angry",
+  "blink",
+  "blinkLeft",
+  "blinkRight",
+  "ee",
+  "happy",
+  "ih",
+  "neutral",
+  "oh",
+  "ou",
+  "relaxed",
+  "sad",
+  "surprised"
+ ],
+ "face_width": 0.21746,
+ "format": "lumina_base/1",
+ "heads_tall": 6.618,
+ "height_m": 1.6452,
+ "id": "vroid_female",
+ "sex": "female",
+ "shoulder_face_widths": 1.436,
+ "source": {
+  "file": "Sendagaya_Shino.vrm",
+  "license": "CC0",
+  "sha256": "1e177c1a7b14f783a9c48395831db8616260d3bddd4154cb2784b779adca49b5"
+ },
+ "tags": [
+  "female"
+ ],
+ "thumbnail": "thumb.png"
+}

@@ -1,0 +1,9 @@
+version: 1
+face_shape:
+  jaw_angle: 0.045
+  chin_width: 0.065
+  jaw_width: 0.055
+  cheek_taper: 0.035
+face_art:
+  eye_template: sharp
+  brow_template: heavy

@@ -1,0 +1,60 @@
+# Dunstan: broad.yaml with his suit and his hair.
+version: 1
+id: dunstan
+display_name: Dunstan
+base_body: ../../raw/vroid/Sakurada_Fumiriya.vrm
+license: CC0
+proportions:
+  height_m: 1.983
+  shoulder_scale: 1.86
+  chest_scale: 1.2
+  waist_scale: 1.15
+  hip_scale: 1.2
+  upper_arm_thickness_scale: 1.6
+  lower_arm_thickness_scale: 1.6
+  upper_leg_thickness_scale: 1.5
+  lower_leg_thickness_scale: 1.4
+  leg_length_scale: 0.96
+  arm_length_scale: 1.08
+  head_scale: 1.035
+  bust_volume_scale: 1.2
+  seat_scale: 0.75
+  deltoid_scale: 1.45
+  hand_scale: 1.4
+  upper_arm_length_scale: 1.56
+  lower_arm_length_scale: 1.06
+  neck_length_scale: 1.74
+  crown_scale: 0.68
+  neck_thickness_scale: 1.4
+material_profiles:
+- match: (?i)brow|lash|eyeline
+  profile: eyebrow_lash
+- match: (?i)eye(?!brow|lash|line)|iris|highlight
+  profile: eye
+- match: (?i)face|skin_face
+  profile: face
+- match: (?i)hair.*front|bang|fringe
+  profile: hair_front
+- match: (?i)hair
+  profile: hair
+- match: (?i)body|skin
+  profile: skin
+- match: (?i)cloth|dress|shirt|skirt|uniform|shoe|boot|tops|bottoms
+  profile: cloth
+bake:
+  face_sdf: false
+  inner_ink: true
+  smooth_normals: true
+  outline_width: 1.0
+hide_materials: (?i)tops|bottoms|shoes|accessory|hair
+face_portrait:
+  image: portrait/portrait.png
+  beard: true
+  jaw: true
+  neck: {front: neck/front.png, side: neck/side.png, cloth: [36, 52, 34]}
+  head: head/head.npz
+drawn_garments:
+- suit/suit.glb
+attachments:
+- slot: hair
+  bundle: hair/hair_bundle

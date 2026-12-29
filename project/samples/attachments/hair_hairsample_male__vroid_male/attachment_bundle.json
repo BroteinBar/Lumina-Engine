@@ -1,0 +1,330 @@
+{
+  "attachment_id": "hair_hairsample_male__vroid_male",
+  "bone": "head",
+  "display_name": "hair_hairsample_male__vroid_male",
+  "generator": "lumina-compiler 0.1.0",
+  "materials": [
+    {
+      "albedo_color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "albedo_luma": 0.0135,
+      "albedo_mean": [
+        0.01623,
+        0.01185,
+        0.02175,
+        1.0
+      ],
+      "albedo_texture": "textures/f00_000_hair_00_albedo.png",
+      "alpha_cutoff": 0.5,
+      "alpha_mode": "MASK",
+      "double_sided": true,
+      "face_sdf_texture": null,
+      "ilm_texture": "textures/f00_000_hair_00_hair_ilm.png",
+      "ink_color": [
+        0.00243,
+        0.0014,
+        0.00373,
+        1.0
+      ],
+      "inner_ink_strength": 0.55,
+      "name": "F00_000_Hair_00_HAIR",
+      "outline_width": 1.1,
+      "profile": "hair",
+      "rim_color": [
+        0.02399,
+        0.01661,
+        0.03525,
+        1.0
+      ],
+      "rim_strength": 0.55,
+      "rim_width": 2.0,
+      "shadow_color": [
+        0.00722,
+        0.00482,
+        0.01081,
+        1.0
+      ],
+      "shadow_feather": 0.015,
+      "shadow_threshold": 0.62,
+      "slug": "f00_000_hair_00_hair",
+      "terminator_color": [
+        0.09588,
+        0.02356,
+        0.26327,
+        1.0
+      ]
+    }
+  ],
+  "model_file": "attachment.glb",
+  "offset_pos": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "offset_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "scale": 1.0,
+  "schema_version": 1,
+  "slot": "head",
+  "source": {
+    "file": "hair_hairsample_male__vroid_male.glb",
+    "sha256": "b3b7f74d8af18d50493b68f99b95cf244ad021c7eccd3517832468bc5b6715f8"
+  },
+  "spring_chains": [
+    {
+      "joint_settings": [
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.0120065063,
+          "stiffness": 0.4
+        },
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.0120065063,
+          "stiffness": 0.4
+        }
+      ],
+      "joints": [
+        "HairJoint-82c4c5e8-c368-4b6e-a504-480e4f60cb69",
+        "HairJoint-6913a169-83d6-4677-bef5-9153b9d344b0"
+      ],
+      "name": "group_2_0"
+    },
+    {
+      "joint_settings": [
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.00823769,
+          "stiffness": 0.4
+        },
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.00823769,
+          "stiffness": 0.4
+        }
+      ],
+      "joints": [
+        "HairJoint-bc61f9e8-5a12-490f-91d8-adc307a33d51",
+        "HairJoint-8f43ae4e-2d2a-4f61-a26c-6397e3169d38"
+      ],
+      "name": "group_3_0"
+    },
+    {
+      "joint_settings": [
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.01,
+          "stiffness": 0.4
+        },
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.01,
+          "stiffness": 0.4
+        }
+      ],
+      "joints": [
+        "HairJoint-49aba0e8-6a83-47ea-9815-8f6a5c5011f4",
+        "HairJoint-339a9df3-f3b7-4ac0-a2ac-4beee1db40bc"
+      ],
+      "name": "group_4_0"
+    },
+    {
+      "joint_settings": [
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.0298350528,
+          "stiffness": 0.797697365
+        },
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.0298350528,
+          "stiffness": 0.797697365
+        }
+      ],
+      "joints": [
+        "HairJoint-d0ad1cb1-a563-4a34-9909-75e7e2d389d4",
+        "HairJoint-a39a88ff-cc9b-490a-8c17-af03ede48e69"
+      ],
+      "name": "group_5_0"
+    },
+    {
+      "joint_settings": [
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.0251545683,
+          "stiffness": 0.8
+        },
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.0251545683,
+          "stiffness": 0.8
+        }
+      ],
+      "joints": [
+        "HairJoint-ae3025ea-7a15-4b14-b090-b06fd78b1f63",
+        "HairJoint-167fcdf0-79dc-43c6-8e43-5e998fa080f7"
+      ],
+      "name": "group_6_0"
+    },
+    {
+      "joint_settings": [
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.01,
+          "stiffness": 0.4
+        },
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.01,
+          "stiffness": 0.4
+        }
+      ],
+      "joints": [
+        "HairJoint-6813f7c8-fd84-41ff-8372-ac83eaf2910c",
+        "HairJoint-1e5424e1-c68a-4f59-8efe-3c358d085041"
+      ],
+      "name": "group_7_0"
+    },
+    {
+      "joint_settings": [
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.01,
+          "stiffness": 0.8
+        },
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.01,
+          "stiffness": 0.8
+        }
+      ],
+      "joints": [
+        "HairJoint-e61a81b6-23bf-408c-b807-2ba06ec8435e",
+        "HairJoint-df0106a2-645a-4bf7-89e5-4d5b46ceadf8"
+      ],
+      "name": "group_8_0"
+    },
+    {
+      "joint_settings": [
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.01,
+          "stiffness": 0.8
+        },
+        {
+          "drag": 0.4,
+          "gravity_dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "gravity_power": 0.0,
+          "hit_radius": 0.01,
+          "stiffness": 0.8
+        }
+      ],
+      "joints": [
+        "HairJoint-b527190d-90df-4e57-9a86-3b3808e32454",
+        "HairJoint-4f7293a0-9c06-4bdc-952a-52532b800cae"
+      ],
+      "name": "group_9_0"
+    }
+  ]
+}

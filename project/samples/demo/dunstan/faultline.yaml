@@ -1,0 +1,57 @@
+# The first Faultline, in seven separate beats. It was replaced by faultline.attack.yaml + faultline.ultimate.yaml, one movement; kept because tests and the handbook use it as an example of a plan.
+version: 1
+id: dunstan_faultline
+duration_ticks: 246
+default_pose_fps: 60
+caster: left_0
+target: right_0
+tracks:
+  clips:
+    - t: 0
+      actor: caster
+      clip: dunstan_faultline
+      duration: 245
+      root_motion: false
+      speed_curve: [[0,0],[0.11,0.087],[0.32,0.26],[0.416,0.323],[0.48,0.385],[0.60,0.494],[0.686,0.615],[0.78,0.745],[1,1]]
+      left_steps: [[0,-0.05,-0.32,0],[66,-0.05,-0.32,0.16],[99,0.91,-0.31,0],[108,0.91,-0.31,0.15],[126,0.64,-0.18,0],[135,0.64,-0.18,0.18],[151,0.83,0.25,0.17],[166,0.79,-0.21,0],[221,0.79,-0.21,0.14],[244,-0.05,-0.32,0]]
+      right_steps: [[0,-0.10,0.27,0],[83,-0.10,0.27,0.10],[99,0.23,0.36,0],[105,0.23,0.36,0.16],[122,1.10,0.33,0],[128,1.10,0.33,0.19],[143,0.78,-0.35,0],[148,0.78,-0.35,0.20],[165,1.09,0.36,0],[193,1.09,0.36,0.17],[221,-0.10,0.27,0]]
+  pose:
+    - {t: 0, actor: caster, open: 0.28, root: [0,0,0]}
+    - {t: 36, actor: caster, root: [0,0,0]}
+    - {t: 79, actor: caster, root: [0.08,0,0], ease: ease_in_out}
+    - {t: 102, actor: caster, root: [0.64,0,0], turn: -23, ease: ease_in}
+    - {t: 118, actor: caster, root: [0.78,0,0], turn: -32, ease: ease_out}
+    - {t: 133, actor: caster, root: [0.73,0,0], turn: -69, ease: flow}
+    - {t: 151, actor: caster, root: [0.74,0,0], turn: -215, ease: flow}
+    - {t: 168, actor: caster, root: [0.93,0,0], turn: -377, ease: flow}
+    - {t: 184, actor: caster, root: [0.91,0,0], turn: -401, ease: ease_out}
+    - {t: 204, actor: caster, root: [0.73,0,0], turn: -376, ease: ease_in_out}
+    - {t: 245, actor: caster, root: [0,0,0], turn: -360, ease: ease_in_out}
+  weapon:
+    - {t: 0, actor: caster, grip_mode: two_handed, blade_trail: false}
+    - {t: 93, actor: caster, blade_trail: true}
+    - {t: 110, actor: caster, blade_trail: false}
+    - {t: 155, actor: caster, blade_trail: true}
+    - {t: 178, actor: caster, blade_trail: false}
+  camera:
+    - {t: 0, space: viewpoint, eye: [0.28,1.16,4.6], aim: [-0.52,1.25,0], fov: 37, cut: true}
+    - {t: 35, space: viewpoint, eye: [-0.45,0.54,4.95], aim: [0,1.44,0], fov: 39, blend_ticks: 42, ease: ease_in_out}
+    - {t: 102, shake: {amp: 0.055, decay_ticks: 12, freq: 30}}
+    - {t: 108, space: viewpoint, eye: [-0.38,3.08,4.43], aim: [0,1.01,0], fov: 38, blend_ticks: 26, ease: ease_in_out}
+    - {t: 154, space: viewpoint, eye: [-0.82,1.24,4.05], aim: [0.29,1.08,0], fov: 38, blend_ticks: 16, ease: ease_out}
+    - {t: 168, shake: {amp: 0.08, decay_ticks: 18, freq: 28}}
+    - {t: 185, space: viewpoint, eye: [0,1.13,4.72], aim: [0,1.05,0], fov: 35, blend_ticks: 47, ease: ease_in_out}
+  timing:
+    - {t: 0, pose_fps: 60}
+    - {t: 102, pose_fps: 60, hitstop_ticks: 4}
+    - {t: 168, pose_fps: 60, hitstop_ticks: 8}
+  vfx:
+    - {t: 102, type: hit_spark, style: slice_burst, angle_deg: -64, at: target.chest, scale: 0.82, duration: 12, color: [1,0.66,0.2,1]}
+    - {t: 111, type: vfx_burst, name: scrape, style: dust, at: target.root, duration: 23, scale: 0.55}
+    - {t: 137, type: vfx_burst, name: pivot, style: dust, at: caster.root, duration: 25, scale: 0.38}
+    - {t: 168, type: hit_spark, style: slice_burst, angle_deg: 8, at: target.chest, scale: 1.24, duration: 19, color: [1,0.69,0.21,1]}
+    - {t: 168, type: flash, alpha: 0.22, duration: 3, color: [1,0.79,0.46,1]}
+    - {t: 180, type: vfx_burst, name: brake, style: dust, at: caster.root, duration: 24, scale: 0.38}
+  events:
+    - {t: 102, type: hit_frame, id: slam, source: caster, target: target, hit_index: 1, share: 0.4, attack: 1, strength: 1.0, hitstop_ticks: 4, target_reaction: hit_heavy, knockback: 0.08}
+    - {t: 168, type: hit_frame, id: sweep, source: caster, target: target, hit_index: 2, share: 0.6, attack: 1, strength: 1.3, hitstop_ticks: 8, target_reaction: hit_heavy, knockback: 0.52}

@@ -1,0 +1,185 @@
+# Lumina choreography: 4v4 AoE ultimate
+# left_1 (top-mid slot) dashes in with afterimages, charges, then releases an ultimate: a ground
+# magic circle ignites under all four right-team slots (right_0..right_3) with vertical cel
+# energy pillars; on the shared hit tick every target reacts in sync — right_0/right_1 flinch
+# heavy, right_2/right_3 are KO'd — under a 2-frame Sakuga black & white impact frame.
+# Elevated diamond framing + active-turn camera focus onto the ultimate caster.
+# See SCHEMA.md in this folder for the full track field reference.
+# Ticks are 60Hz integers. Pose keyframes are STICKY per bone: bones not listed in
+# a keyframe keep their previously keyed value. Bone values are Euler degrees (YXZ)
+# in the VRM normalized-humanoid space (T-pose rest, +Y up, character faces +Z).
+version: 1
+id: cinematic_ultimate_4v4
+duration_ticks: 210
+default_pose_fps: 15
+caster: left_0
+target: right_0
+formation: diamond_4v4
+
+# Approach block — left_1 dashes from its staggered slot to 1.9 m in front of the
+# enemy formation (FSM dash_to_target, afterimages + dust), charges, unleashes, then leaps
+# back to its home slot (return block).
+approach:
+  actor: left_1
+  toward: target
+  ticks: 16
+  arc: 0.2
+  gap: 1.9
+  afterimage: true
+  dust: true
+return:
+  actor: left_1
+  ticks: 14
+  arc: 0.25
+  afterimage: true
+
+tracks:
+  timing:
+    - {t: 0,   pose_fps: 12}
+    - {t: 20,  pose_fps: 15}
+    - {t: 36,  pose_fps: 24}
+    - {t: 64,  pose_fps: 12, hold_ticks: 6}
+    - {t: 78,  pose_fps: 24}
+    - {t: 94,  pose_fps: 24, hitstop_ticks: 8}
+    - {t: 110, pose_fps: 12}
+    - {t: 150, pose_fps: 15}
+
+  pose:
+    # ---------------- left_1: the ultimate caster (top-mid slot) ----------------
+    - {t: 0, actor: left_1, root: [0.0, 0.0, 0.0], open: 1.0}
+    # Brake the approach with a planted lead foot, then unwind into the clip.
+    - t: 16
+      actor: left_1
+      root: [0.0, -0.11, 0.0]
+      ease: ease_out
+      bones:
+        hips: [0, -18, 0]
+        spine: [13, 8, 0]
+        leftUpperLeg: [-43, 0, -6]
+        leftLowerLeg: [62, 0, 0]
+        rightUpperLeg: [-10, 0, 6]
+        rightLowerLeg: [34, 0, 0]
+    - t: 20
+      root: [0.0, -0.07, 0.0]
+      actor: left_1
+      ease: ease_out
+      open: 0.65
+      bones:
+        spine: [5, 0, 0]
+        chest: [3, 0, 0]
+        rightUpperArm: [0, 22, 48]
+        rightLowerArm: [0, 60, 0]
+        leftUpperArm: [0, -18, 36]
+        leftLowerArm: [0, -40, 0]
+    - t: 34
+      actor: left_1
+      ease: ease_in_out
+      root: [0, 0, 0]
+      bones:
+        hips: [0, 0, 0]
+        leftUpperLeg: [-12, 0, -3]
+        leftLowerLeg: [15, 0, 0]
+        rightUpperLeg: [7, 0, 3]
+        rightLowerLeg: [8, 0, 0]
+    # charge: blade raised, body coiled, low stance
+    - t: 40
+      actor: left_1
+      ease: ease_in_out
+      open: 0.5
+      bones:
+        spine: [-8, 0, 0]
+        chest: [-5, 0, 0]
+        head: [8, 0, 0]
+        rightUpperArm: [-150, 10, 20]
+        rightLowerArm: [0, 30, 0]
+        leftUpperArm: [-20, -25, 40]
+        leftLowerArm: [0, -50, 0]
+        leftUpperLeg: [-25, 0, -4]
+        rightUpperLeg: [18, 0, 4]
+        leftLowerLeg: [35, 0, 0]
+        rightLowerLeg: [25, 0, 0]
+    - t: 64
+      actor: left_1
+      ease: ease_in
+      open: 0.45
+      smear: 0.5
+      bones:
+        rightUpperArm: [-160, 6, 14]
+        rightLowerArm: [0, 10, 0]
+    # release: the ultimate swings down as the sigil ignites
+    - t: 78
+      actor: left_1
+      ease: step
+      open: 0.35
+      smear: 1.0
+      bones:
+        spine: [22, 0, 0]
+        chest: [12, 0, 0]
+        head: [-14, 0, 0]
+        rightUpperArm: [30, 14, 30]
+        rightLowerArm: [0, 5, 0]
+        leftUpperArm: [10, -14, 24]
+        leftLowerArm: [0, -20, 0]
+    - t: 94
+      actor: left_1
+      ease: ease_out
+      open: 0.5
+      bones:
+        spine: [10, 0, 0]
+        rightUpperArm: [10, 18, 36]
+        rightLowerArm: [0, 25, 0]
+    # Ease out of the swing after the impact hold.
+    - t: 108
+      actor: left_1
+      ease: ease_out
+      bones:
+        spine: [6, -7, 0]
+        chest: [2, 10, 0]
+        head: [-4, 0, 0]
+        leftUpperLeg: [-8, 0, -3]
+        rightUpperLeg: [6, 0, 3]
+        leftLowerLeg: [10, 0, 0]
+        rightLowerLeg: [8, 0, 0]
+    - {t: 210, actor: left_1, ease: ease_out, open: 1.0}
+
+  clips:
+    # Commercial-safe CC0 mocap (KayKit Character Animations) — the charge and the
+    # ultimate release; `lumina-compile validate-choreography --commercial-only` passes.
+    - {t: 36, actor: left_1, clip: 2h_greatsword_cleave, duration: 24, from: 0.1, to: 0.6, root_scale: 0.2, blend_ticks: 4}
+    - {t: 64, actor: left_1, clip: 2h_greatsword_cleave, duration: 30, from: 0.55, to: 0.98, root_scale: 0.3, blend_ticks: 3,
+       speed_curve: [[0.0, 0.0], [0.3, 0.28], [0.47, 0.47], [0.75, 0.55], [1.0, 1.0]]}
+    - {t: 110, actor: left_1, clip: idle_ready, duration: 14, from: 0.0, to: 0.35, blend_ticks: 10}
+
+  weapon:
+    - {t: 30, actor: left_1, grip_mode: one_handed, finger_preset: sword_grip, blade_trail: false, blade_follow: forearm, blade_tilt_deg: 20}
+    - {t: 70, actor: left_1, blade_trail: true}
+    - {t: 96, actor: left_1, blade_trail: false}
+
+  # The ultimate AoE — a ground magic circle + vertical cel pillars under every right
+  # team slot; on the shared hit tick (t + hit_tick = 94) right_0/right_1 flinch heavy and
+  # right_2/right_3 are KO'd, all in sync under the Sakuga impact frame the stage adds.
+  aoe_sigils:
+    - t: 78
+      id: sigil_ultimate
+      target_slots: [right_0, right_1, right_2, right_3]
+      hit_tick: 16
+      reaction: hit_heavy
+      ko_slots: [right_2, right_3]
+      radius: 1.15
+      pillar_height: 3.4
+      color: [0.62, 0.78, 1.0, 1.0]
+      hitstop_ticks: 8
+
+  events:
+    - {t: 78, type: sfx_cue, cue: aoe_charge, actor: left_1}
+    - {t: 94, type: sfx_cue, cue: aoe_impact, actor: left_1}
+
+  camera:
+    - {t: 0, space: neutral_25d, pitch_deg: -19, distance: 11.1, height: 1, fov: 23, z_flatten: 0.32}
+    # Low three-quarter view. Track the actual attacker independently of the caster role.
+    - {t: 18, space: viewpoint, eye_slot: left_1, eye: [1.35, 1.1, 2.3], aim_slot: left_1, aim: [0, 1.23, 0], fov: 28, z_flatten: 0, cut: true}
+    - {t: 34, space: viewpoint, eye_slot: left_1, eye: [1.3, 1.3, 2.5], aim_slot: left_1, aim: [0, 1.35, 0], fov: 27, blend_ticks: 20, ease: ease_in_out}
+    # Reverse toward the enemy line, then cut high to show the area of effect.
+    - {t: 62, space: viewpoint, eye_slot: left_1, eye: [-1.45, 2.75, -1.55], aim_slot: right_0, aim: [0, 0.87, 0], fov: 40, cut: true}
+    - {t: 80, space: viewpoint, eye: [-0.9, 7.6, 4.2], aim: [1.8, 0.35, 0], fov: 37, cut: true}
+    - {t: 112, space: neutral_25d, pitch_deg: -19, distance: 11.1, height: 1, fov: 23, z_flatten: 0.32, blend_ticks: 30, ease: ease_in_out}

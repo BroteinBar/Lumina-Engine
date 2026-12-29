@@ -1,0 +1,12 @@
+# A buff / power-up aura: flame tongues rising around the actor, the existing ember aura burst, a
+# rune ring underfoot and a power-up cue.
+version: 1
+id: buff_aura
+description: Rising cel aura flames, embers and a rune ring under the actor.
+params:
+  color: {type: color, default: [1.0, 0.75, 0.3, 1.0]}
+layers:
+  - {at: 0, type: flipbook, sheet: aura_flames, at_anchor: "@caster.root", size: [1.15, 1.95], orient: upright, fps: 20, loop: true, duration: 48, color: "$color", glow: 0.6, alpha: 0.55}
+  - {at: 0, type: vfx_burst, name: "@id_aura", at_anchor: "@caster.root", style: aura, color: "$color", scale: 1.3, duration: 46}
+  - {at: 0, type: decal, style: rune_ring, at_anchor: "@caster.root", radius: 1.0, glow: 0.6, glow_color: "$color", spin: 0.03, duration: 48, grow_ticks: 8, fade_ticks: 10, follow: true}
+  - {at: 0, type: sfx, cue: power_up, actor: "@caster"}

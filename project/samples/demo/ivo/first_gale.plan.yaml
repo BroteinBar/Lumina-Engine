@@ -1,0 +1,15 @@
+# The blade column tracks the leading wing tip.
+version: 1
+id: ivo_first_gale
+name: First Gale
+intent: Ivo lifts on a downstroke, banks back and dives to send two currents into a single hit.
+only_him: His wings brake the dive as the two cuts cross ahead of him.
+studied: {skill: Crosswind, teaches: Let the movement create the shape of the effect.}
+hand: right
+beats:
+  - {name: mantle, kind: load, seconds: 0.35, sees: "He dips, drawing the wings high above the cape.", push: front foot, weight: [0.5, 0.23], chest: [10, 36], blade: [low right, back right], movement: {said: "A man bends his knees and draws both shoulders back, hands low."}, camera: low three-quarter front, effects: [wings fanning]}
+  - {name: unfurl, kind: leap, seconds: 0.97, sees: "A hard downstroke lifts him into a bank with wings spread.", push: rear foot, weight: [0.23, 0.32], chest: [36, 42], blade: [back right, high right], movement: {said: "He springs up, feet trailing, and leans back."}, camera: low angle on the spread, effects: [dust, wind ring]}
+  - {name: downbeat, kind: blow, seconds: 0.63, sees: "Two wind cuts leave the staggered tips and meet at the target’s chest.", push: momentum, weight: [0.32, 0.76], chest: [42, -22], blade: [high right, low front], movement: {said: "He turns his right shoulder sharply forward as he dives."}, camera: side view of both actors, effects: [paired wind cuts, dust wake, target impact], hits: 1}
+  - {name: brake, kind: land, seconds: 0.48, sees: "The wings pull back and his boots touch down.", push: gravity, weight: [0.76, 0.76], chest: [-22, -22], blade: [low front, low front], movement: {said: "He drops both feet under him and bends his knees."}, camera: ease wide, effects: [landing dust]}
+  - {name: recoil, kind: hold, seconds: 0.15, sees: "The tips settle after his feet.", push: front foot, weight: [0.76, 0.72], chest: [-22, -22], blade: [low front, low front], movement: {said: "He absorbs the landing."}, camera: wide, effects: [dissipating dust]}
+  - {name: fold, kind: exit, seconds: 0.85, sees: "He settles back and folds the outer feathers last.", push: front foot, weight: [0.72, 0.5], chest: [-22, 10], blade: [low front, low right], movement: {said: "He straightens slowly into a relaxed guard."}, camera: ease to battle view, effects: none, because: Leave the feather motion readable.}

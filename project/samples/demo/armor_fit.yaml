@@ -1,0 +1,28 @@
+# Inspect rigid plates in isolation. Hold each extreme for comparison.
+version: 1
+id: armor_fit
+duration_ticks: 240
+default_pose_fps: 60
+caster: left_0
+target: right_0
+tracks:
+  pose:
+    - {t: 0, actor: caster, turn: 90, open: 0, bones: {leftUpperArm: [0, 0, -72], rightUpperArm: [0, 0, 72]}}
+    - {t: 16, actor: caster}
+    # Gorget, pauldrons and upper arms
+    - {t: 40, actor: caster, ease: ease_in_out, bones: {neck: [8, 26, 0], leftUpperArm: [0, -18, 17], rightUpperArm: [0, 18, -17]}}
+    - {t: 56, actor: caster}
+    # Fold the elbows in front of the breastplate
+    - {t: 84, actor: caster, ease: ease_in_out, bones: {neck: [0, 0, 0], leftUpperArm: [0, -53, -33], rightUpperArm: [0, 53, 33], leftLowerArm: [0, -94, 0], rightLowerArm: [0, 94, 0]}}
+    - {t: 100, actor: caster}
+    # Waist overlap and front hip clearance
+    - {t: 126, actor: caster, ease: ease_in_out, root: [0, -0.12, 0], bones: {spine: [12, 12, 0], chest: [8, 18, 0], leftUpperLeg: [-34, 0, 0], rightUpperLeg: [-34, 0, 0], leftLowerLeg: [60, 0, 0], rightLowerLeg: [60, 0, 0]}}
+    - {t: 145, actor: caster}
+    # Inspect the back of the knee and greave from the side
+    - {t: 175, actor: caster, ease: ease_in_out, root: [0, 0, 0], bones: {spine: [0, 0, 0], chest: [0, 0, 0], leftUpperLeg: [-52, 0, 0], rightUpperLeg: [0, 0, 0], leftLowerLeg: [93, 0, 0], rightLowerLeg: [0, 0, 0]}}
+    - {t: 196, actor: caster}
+    - {t: 224, actor: caster, ease: ease_in_out, bones: {leftUpperLeg: [0, 0, 0], leftLowerLeg: [0, 0, 0], leftUpperArm: [0, 0, -72], rightUpperArm: [0, 0, 72], leftLowerArm: [0, 0, 0], rightLowerArm: [0, 0, 0]}}
+  camera:
+    - {t: 0, space: viewpoint, eye_slot: caster, aim_slot: caster, eye: [0, 1.1, 3.8], aim: [0, 1, 0], fov: 36, cut: true}
+    - {t: 53, space: viewpoint, eye_slot: caster, aim_slot: caster, eye: [2.4, 1.35, 2.95], aim: [0, 1, 0], fov: 36, cut: true}
+    - {t: 142, space: viewpoint, eye_slot: caster, aim_slot: caster, eye: [-3.75, 1, -0.85], aim: [0, 1, 0], fov: 36, cut: true}

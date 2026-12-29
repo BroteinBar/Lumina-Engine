@@ -1,0 +1,31 @@
+{
+ "model": "Qwen-Image 2.1 Turbo int8, 8 steps, cfg 1.0, euler/simple, 1024 x 1024, no LoRA",
+ "drawn": "2026-12-26 with lumina-compile draw-art",
+ "never": "text, letters, watermark, logo, signature, several people, several views, weapon, object in the hands, cropped feet, cropped head, hands hidden, crossed arms, photo, 3d render, blurry",
+ "picked": {
+  "front": {
+   "from": null,
+   "prompt": "Full body character reference picture of one person: a tall slim adult man of about thirty with pale olive skin, grey eyes, a long straight nose and chin length straight black hair parted in the middle, with two large feathered wings on his back, rust red near the shoulders and cream at the tips, half opened to the sides. Wearing a long sleeveless cream tabard with a rust red border that hangs to the shins in front and behind, over a dark olive long-sleeved tunic to the knees, a short rust red shoulder cape closed at the throat with a round bronze clasp, a narrow bronze belt, dark olive trousers and soft dark brown boots. Standing upright and relaxed, seen exactly from the front, looking at the viewer, feet a little apart, both arms straight and held away from the body so that they hang at about forty degrees, both hands empty, open and fully visible. The whole figure from the top of the head to the soles fits in the picture with some room around it. Plain light grey background, even light. polished modern Japanese anime mobile game character art, large expressive anime eyes with bright detailed irises, small nose and mouth, appealing youthful adult face, slightly large head, crisp thin ink outlines, two-tone cel shading with hard shadow edges, rich clear colours.",
+   "seed": 2,
+   "picture": "front_2"
+  },
+  "back": {
+   "from": "front.png",
+   "prompt": "The same person in the same clothes and the same pose, seen exactly from behind: the back of the head, the back and the heels. The face is not visible. The two feathered wings grow from between the shoulder blades through a slit in the short cape and are half opened to the sides. The tabard hangs to the shins. Full body from head to soles, arms held away from the body, hands empty. Plain light grey background, even light. polished modern Japanese anime mobile game character art, large expressive anime eyes with bright detailed irises, small nose and mouth, appealing youthful adult face, slightly large head, crisp thin ink outlines, two-tone cel shading with hard shadow edges, rich clear colours.",
+   "seed": 1,
+   "picture": "back_1"
+  },
+  "side": {
+   "from": "front.png",
+   "prompt": "The same person in the same clothes, standing upright, seen exactly from their left side in strict profile, facing the left edge of the picture. The arm hangs straight down at the side. One feathered wing is folded behind the back. Full body from head to soles, hands empty. Plain light grey background, even light. polished modern Japanese anime mobile game character art, large expressive anime eyes with bright detailed irises, small nose and mouth, appealing youthful adult face, slightly large head, crisp thin ink outlines, two-tone cel shading with hard shadow edges, rich clear colours.",
+   "seed": 1,
+   "picture": "side_1"
+  },
+  "face": {
+   "from": "front.png",
+   "prompt": "A close portrait of the same person: head and neck only, seen exactly from the front, head level, looking straight at the viewer, both eyes and both brows visible. A serious, thoughtful look, mouth closed. Plain light grey background, even light. polished modern Japanese anime mobile game character art, large expressive anime eyes with bright detailed irises, small nose and mouth, appealing youthful adult face, slightly large head, crisp thin ink outlines, two-tone cel shading with hard shadow edges, rich clear colours.",
+   "seed": 1,
+   "picture": "face_1"
+  }
+ }
+}

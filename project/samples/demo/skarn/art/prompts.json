@@ -1,0 +1,31 @@
+{
+ "model": "Qwen-Image 2.1 Turbo int8, 8 steps, cfg 1.0, euler/simple, 1024 x 1024, no LoRA",
+ "drawn": "2026-12-26 with lumina-compile draw-art",
+ "never": "text, letters, watermark, logo, signature, several people, several views, weapon, object in the hands, cropped feet, cropped head, hands hidden, crossed arms, photo, 3d render, blurry, human, person, clothes, saddle, wings, horns, two legs",
+ "picked": {
+  "front": {
+   "from": null,
+   "prompt": "Full body reference picture of one creature: a sturdy four-legged beast the size of a bear, a mix of a badger and a crocodile lizard, with a high powerful body on long sturdy legs, a short thick neck, a long blunt head with a heavy lower jaw, small orange eyes, four strong clawed legs and a long thick tail. smooth slate blue hide with a pale sand coloured belly and throat, one single row of eight large blunt grey stone plates with green moss on top along the middle of the spine from the neck to the tail, three dull dark claws on every foot. It stands on all four legs, seen exactly from its left side in strict profile, facing the left edge of the picture. All four legs are straight, apart from each other and fully visible, the tail is stretched straight out behind, the mouth is closed. The whole body fits in the picture with some room around it. Plain light grey background, even light. polished modern Japanese anime mobile game monster art, crisp thin ink outlines, two-tone cel shading with hard shadow edges, rich clear colours.",
+   "seed": 2,
+   "picture": "front_2"
+  },
+  "head_on": {
+   "from": "front.png",
+   "prompt": "The same creature in the same colours, standing on all its feet, seen exactly from the front, its head towards the viewer, the body behind the head.  The whole body fits in the picture. Plain light grey background, even light. polished modern Japanese anime mobile game monster art, crisp thin ink outlines, two-tone cel shading with hard shadow edges, rich clear colours.",
+   "seed": 1,
+   "picture": "head_on_1"
+  },
+  "behind": {
+   "from": "front.png",
+   "prompt": "The same creature in the same colours, standing on all its feet, seen exactly from behind, the tail towards the viewer.  The whole body fits in the picture. Plain light grey background, even light. polished modern Japanese anime mobile game monster art, crisp thin ink outlines, two-tone cel shading with hard shadow edges, rich clear colours.",
+   "seed": 1,
+   "picture": "behind_1"
+  },
+  "above": {
+   "from": "front.png",
+   "prompt": "The same creature in the same colours, seen exactly from straight above like on a map, the head at the top of the picture and the tail at the bottom, the feet showing on both sides of the body. The single row of grey stone plates runs along the middle of the back from the neck to the tail. The long tail is straight. The whole body fits in the picture. Plain light grey background, even light. polished modern Japanese anime mobile game monster art, crisp thin ink outlines, two-tone cel shading with hard shadow edges, rich clear colours.",
+   "seed": 1,
+   "picture": "above_1"
+  }
+ }
+}

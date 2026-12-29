@@ -1,0 +1,19 @@
+# A cel hit burst (Effekseer "ToonHit", CC0, by Tktk) on the target, with a heavy cue. Without the
+# Effekseer plugin a built-in layered impact stands in.
+version: 1
+id: toon_hit_burst
+description: Toon spark burst on the target (Effekseer), built-in impact as fallback.
+params:
+  color: {type: color, default: [1.0, 1.0, 1.0, 1.0]}
+  scale: {type: number, default: 0.15}
+layers:
+  - at: 0
+    type: effekseer
+    effect: res://samples/fx/effekseer/02_Tktk03/ToonHit.efkefc
+    at_anchor: "@target.chest"
+    scale: "$scale"
+    color: "$color"
+    start_frame: 13             # past the effect's lead-in: the burst is already open on contact
+    duration: 32
+    fallback: {type: hit_impact, strength: 1.4, duration: 16}
+  - {at: 0, type: sfx, cue: impact_heavy, actor: "@target"}

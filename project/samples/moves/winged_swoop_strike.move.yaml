@@ -1,0 +1,47 @@
+# Winged swoop strike: flare wings high to gain altitude, dive forward jaws-first into the
+# target, then beat back up to hover.
+version: 1
+id: winged_swoop_strike
+kind: attack
+striker: head
+params:
+  target_distance: [2.8, 3.4]
+  bite_height: 0.85
+  look: 1.0
+initial: {rise: 0.35, flap: 0, curl: 8, pitch: 4, lunge: 0, extend: 0, jaw: 0}
+contact: {phase: strike, at: 0.75}
+phases:
+  - name: flare
+    duration: [0.22, 0.38]
+    ease: in_out
+    commit: {rise: [0.8, 1.0], lunge: [0.7, 1.0]}
+    keys:
+      rise: [0.65, 0.85]
+      lunge: [-0.15, -0.22]
+      flap: [38, 48]
+      curl: 14
+      pitch: [-10, -16]
+      jaw: [22, 30]
+  - name: strike
+    duration: [0.1, 0.16]
+    ease: snap
+    commit: {rise: [0.8, 1.0], lunge: [0.7, 1.0]}
+    keys:
+      rise: [0.12, 0.2]
+      lunge: [0.75, 0.95]
+      flap: [-32, -42]
+      curl: -6
+      pitch: [14, 22]
+      extend: 1.0
+      jaw: 0
+  - name: pull_up
+    duration: [0.24, 0.4]
+    ease: in_out
+    keys:
+      rise: 0.35
+      lunge: 0
+      flap: 0
+      curl: 8
+      pitch: 4
+      extend: 0
+      jaw: 0

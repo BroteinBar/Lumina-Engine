@@ -1,0 +1,9 @@
+version: 1
+id: victory_pose
+display_name: "Victory pose"
+source: ../../raw/motions/kaykit_cc0/Rig_Medium_Special.glb
+animation: Skeletons_Taunt_Longer
+fps: 60
+unit_scale: 1.0
+license: "CC0-1.0"
+attribution: "KayKit Character Animations (The Complete KayKit Collection v6) by Kay Lousberg, CC0-1.0 (https://kaylousberg.itch.io/)"

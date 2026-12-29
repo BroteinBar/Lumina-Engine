@@ -1,0 +1,12 @@
+# lumina-compile pack-hero hero.pack.yaml --out ilka.zip
+version: 1
+id: ilka
+name: Ilka
+pack: 1
+license: ../LICENSE.md
+character: hero
+weapon: blades
+style: light_quick
+idle: {move: ilka_idle, after_action: true}
+skills:
+  crosswind: {play: play/end.yaml, motions: attack/motions}

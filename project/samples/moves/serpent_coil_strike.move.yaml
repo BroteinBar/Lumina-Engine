@@ -1,0 +1,54 @@
+# Serpentine coil and strike: rear back in an undulating S-coil with jaws wide, snap the head
+# straight forward into the target, then draw back into a swaying guard.
+version: 1
+id: serpent_coil_strike
+kind: attack
+striker: head
+params:
+  target_distance: [2.2, 2.8]
+  bite_height: 0.95
+  wave_freq: 1.4
+  look: 1.0
+initial: {crouch: 0.0, lunge: 0.0, pitch: 0, lean: 0, wave: 12, extend: 0, jaw: 0}
+contact: {phase: strike, at: 0.75}
+phases:
+  - name: coil
+    duration: [0.22, 0.38]
+    ease: in_out
+    commit: {lunge: [0.7, 1.0], lean: [0.8, 1.0]}
+    keys:
+      crouch: 0.12
+      lunge: [-0.22, -0.32]
+      pitch: [-12, -18]
+      lean: [-14, -20]
+      coil: [-22, -30]
+      wave: 18
+      jaw: [32, 42]
+  - name: hold
+    duration: {range: [0.04, 0.12], by: weight}
+    ease: hold
+  - name: strike
+    duration: [0.06, 0.1]
+    ease: snap
+    commit: {lunge: [0.7, 1.0], lean: [0.8, 1.0]}
+    keys:
+      crouch: 0.04
+      lunge: [0.65, 0.85]
+      pitch: [8, 14]
+      lean: [18, 26]
+      coil: [10, 16]
+      wave: 6
+      extend: 1.0
+      jaw: 0
+  - name: recover
+    duration: [0.26, 0.42]
+    ease: in_out
+    keys:
+      crouch: 0.0
+      lunge: 0.0
+      pitch: 0
+      lean: 0
+      coil: 0
+      wave: 12
+      extend: 0
+      jaw: 0

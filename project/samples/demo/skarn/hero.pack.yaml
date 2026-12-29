@@ -1,0 +1,11 @@
+# lumina-compile pack-hero hero.pack.yaml --out skarn.zip
+version: 1
+id: skarn
+name: Skarn
+pack: 1
+license: ../LICENSE.md
+character: bundle
+style: heavy_deliberate
+idle: {move: skarn_idle, after_action: true}
+skills:
+  hunt: {play: staged/end.yaml, motions: bundle/moves}

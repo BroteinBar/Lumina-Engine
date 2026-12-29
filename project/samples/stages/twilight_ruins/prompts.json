@@ -1,0 +1,49 @@
+{
+  "model": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+  "text_encoder": "qwen3vl_8b_int8_convrot.safetensors",
+  "vae": "qwen_image_2.1_vae_bf16.safetensors",
+  "steps": 8,
+  "sigmas": "1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0",
+  "layers": [
+    {
+      "name": "sky_far",
+      "size": [
+        2048,
+        896
+      ],
+      "seed": 20261213,
+      "alpha_requested": false,
+      "prompt": "A wide panoramic twilight sky over a distant mountain range. The upper half is a deep indigo sky fading to violet, streaked with long luminous coral and gold cloud bands lit from below by a sun that has just set behind the mountains in the centre. Along the bottom third, layered blue-violet mountain silhouettes recede into atmospheric haze, with the faint shapes of a ruined castle and broken towers on a far ridge. A glowing warm horizon band sits behind the mountains. hand-painted anime background art in the style of a 2D fighting game stage, clean painterly brushwork, flat cel colour areas with soft gradients, crisp silhouettes, no characters, no people, no text, no watermark"
+    },
+    {
+      "name": "ruins_mid",
+      "size": [
+        2048,
+        768
+      ],
+      "seed": 20261214,
+      "alpha_requested": true,
+      "prompt": "This is an RGBA format image with transparency. A horizontal band of ancient stone ruins: broken columns of different heights, a collapsed archway, crumbling wall fragments and overgrown ivy, all standing on a thin strip of rocky ground along the bottom edge, painted in muted blue-grey stone with warm coral rim light from a sunset behind them. hand-painted anime background art in the style of a 2D fighting game stage, clean painterly brushwork, flat cel colour areas with soft gradients, crisp silhouettes, no characters, no people, no text, no watermark. The image has an alpha channel and a transparent background."
+    },
+    {
+      "name": "floor_stone",
+      "size": [
+        1024,
+        1024
+      ],
+      "seed": 20261215,
+      "alpha_requested": false,
+      "prompt": "A seamless top-down view of an ancient stone arena floor: large worn flagstones in warm grey and lavender tones with thin dark mortar lines, subtle cracks, small patches of moss, soft painted texture, evenly lit with no strong shadows, tileable texture. hand-painted anime background art in the style of a 2D fighting game stage, clean painterly brushwork, flat cel colour areas with soft gradients, crisp silhouettes, no characters, no people, no text, no watermark"
+    },
+    {
+      "name": "foreground",
+      "size": [
+        2048,
+        512
+      ],
+      "seed": 20261216,
+      "alpha_requested": true,
+      "prompt": "This is an RGBA format image with transparency. A low foreground strip of dark silhouetted rubble, broken stone blocks and tufts of grass along the bottom edge, deep violet-black with a thin warm rim light, framing the bottom of a scene. hand-painted anime background art in the style of a 2D fighting game stage, clean painterly brushwork, flat cel colour areas with soft gradients, crisp silhouettes, no characters, no people, no text, no watermark. The image has an alpha channel and a transparent background."
+    }
+  ]
+}

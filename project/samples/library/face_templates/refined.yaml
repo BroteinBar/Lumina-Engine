@@ -1,0 +1,9 @@
+version: 1
+face_shape:
+  face_width: -0.025
+  chin_width: -0.045
+  mouth_width: -0.055
+  eye_width: 0.03
+face_art:
+  eye_template: soft
+  brow_template: arched

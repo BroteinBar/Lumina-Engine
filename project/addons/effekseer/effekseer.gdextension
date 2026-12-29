@@ -1,0 +1,11 @@
+[configuration]
+entry_symbol = "effekseer_library_init"
+compatibility_minimum = 4.2
+
+[libraries]
+; Lumina ships the platforms it builds for. linux.x86_64 and android.arm64 are Lumina's patched fork
+; (third_party/effekseer_godot4: frame-exact manual update and a host-set shader clock); windows.x86_64
+; is upstream 1.70e.10: it plays on the engine's frame clock and cannot open 1.80 effects until rebuilt.
+windows.x86_64 = "res://addons/effekseer/bin/windows/libeffekseer.x86_64.dll"
+linux.x86_64 = "res://addons/effekseer/bin/linux/libeffekseer.x86_64.so"
+android.arm64 = "res://addons/effekseer/bin/android/libeffekseer.arm64.so"

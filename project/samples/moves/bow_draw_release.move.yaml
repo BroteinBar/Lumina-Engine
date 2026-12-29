@@ -1,0 +1,63 @@
+# Bow draw and release: the body turns side-on, the bow hand extends along the aim line while
+# the draw hand pulls the string back to the cheek, holds aim, then releases with crisp recoil.
+version: 1
+id: bow_draw_release
+kind: attack
+striker: weapon
+path: draw
+params:
+  target_distance: 4.5
+  aim_height: [1.02, 1.1]
+  stance_depth: [0.42, 0.54]
+  foot_pivot: 0.45
+  look: 0.95
+initial: {extend: 0.0, draw: 0.0, swing: -18, roll: 6, cock: 0, crouch: 0.04, yaw: -16, coil: -8}
+contact: {phase: release, at: 0.2}
+phases:
+  - name: raise
+    duration: [0.14, 0.24]
+    ease: in_out
+    keys:
+      extend: 0.92
+      draw: 0.12
+      swing: [-2, 4]
+      roll: [4, 10]
+      yaw: [-32, -40]
+      coil: [-12, -18]
+      crouch: [0.06, 0.1]
+  - name: draw
+    duration: [0.22, 0.42]
+    ease: in_out
+    keys:
+      extend: 1.0
+      draw: 1.0
+      swing: {range: [-1, 3], by: -precision}
+      yaw: [-36, -44]
+      coil: [-16, -24]
+      lean: [-3, -6]
+      crouch: [0.08, 0.12]
+  - name: hold
+    duration: {range: [0.06, 0.18], by: precision}
+    ease: hold
+  - name: release
+    duration: [0.06, 0.1]
+    ease: snap
+    keys:
+      extend: 0.96
+      draw: 1.0
+      cock: [12, 18]
+      coil: [-8, -14]
+      lean: [0, 3]
+  - name: recover
+    duration: [0.24, 0.4]
+    ease: in_out
+    keys:
+      extend: 0.0
+      draw: 0.0
+      swing: -18
+      roll: 6
+      cock: 0
+      yaw: -16
+      coil: -8
+      lean: 0
+      crouch: 0.04

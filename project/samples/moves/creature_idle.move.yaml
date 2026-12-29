@@ -1,0 +1,22 @@
+# A creature's battle idle, looping: a slow breath through the body and a panting jaw.
+id: creature_idle
+kind: idle
+striker: none
+loop: true
+params: {target_distance: 2.5, look: 0.6, foot_pivot: 0.0}
+initial: {crouch: 0.03, jaw: 4, lean: 0}
+phases:
+  - name: inhale
+    duration: [0.8, 1.2]
+    ease: in_out
+    keys:
+      crouch: 0.01
+      lean: -1.5
+      jaw: [7, 10]
+  - name: exhale
+    duration: [0.8, 1.2]
+    ease: in_out
+    keys:
+      crouch: 0.03
+      lean: 0
+      jaw: 4

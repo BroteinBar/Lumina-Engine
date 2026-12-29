@@ -1,0 +1,9 @@
+# Skarn: the creature. Four legs, a heavy tail, no hands.
+version: 1
+id: skarn
+who: "a sturdy four-legged beast the size of a bear, a mix of a badger and a crocodile lizard, with a high powerful body on long sturdy legs, a short thick neck, a long blunt head with a heavy lower jaw, small orange eyes, four strong clawed legs and a long thick tail"
+wears: "smooth slate blue hide with a pale sand coloured belly and throat, three rows of blunt grey stone plates with green moss between them along the spine from the neck to the tail, three dull dark claws on every foot"
+style: "polished modern Japanese anime mobile game monster art, crisp thin ink outlines, two-tone cel shading with hard shadow edges, rich clear colours"
+body: "It stands on all four legs, seen exactly from its left side in strict profile, facing the left edge of the picture. All four legs are straight, apart from each other and fully visible, the tail is stretched straight out behind, the mouth is closed."
+never: "human, person, clothes, saddle, wings, horns, two legs"
+above: "The three rows of grey stone plates run along the middle of the back from the neck to the tail. The long tail is straight."

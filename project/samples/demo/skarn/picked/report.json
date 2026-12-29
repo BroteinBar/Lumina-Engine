@@ -1,0 +1,41 @@
+{
+ "bones": 39,
+ "id": "skarn",
+ "look_at": "body/review.png",
+ "outline": {
+  "1": 0.694,
+  "2": 0.635,
+  "3": 0.519,
+  "4": 0.704
+ },
+ "paint": {
+  "back": {
+   "fits": 0.977,
+   "seed": 1
+  },
+  "front": {
+   "fits": 0.991,
+   "seed": 1
+  },
+  "left": {
+   "fits": 0.991,
+   "seed": 3
+  },
+  "right": {
+   "fits": 0.932,
+   "seed": 3
+  },
+  "top": {
+   "fits": 0.966,
+   "seed": 1
+  }
+ },
+ "sculpt": 4,
+ "size_m": [
+  0.954,
+  0.895,
+  2.6
+ ],
+ "triangles": 40000,
+ "use": "base_rig: body/skarn.glb in a creature recipe"
+}

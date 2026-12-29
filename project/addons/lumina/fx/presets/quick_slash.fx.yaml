@@ -1,0 +1,15 @@
+# A light, fast combo cut: a thin crescent and a small cross-flash impact with a micro-shake. No
+# screen-wide flash, so a chain of these reads crisp instead of strobing.
+version: 1
+id: quick_slash
+description: Thin crescent with a light impact, for combo strings.
+params:
+  color: {type: color, default: [0.7, 0.9, 1.0, 1.0]}
+  edge_color: {type: color, default: [0.25, 0.5, 1.0, 1.0]}
+  ink_color: {type: color, default: [0.04, 0.08, 0.3, 1.0]}
+  scale: {type: number, default: 1.0}
+layers:
+  - {at: 0, type: slash_arc, actor: "@caster", color: "$color", edge_color: "$edge_color", ink_color: "$ink_color", width: "$scale*0.34", duration: 8, dissolve_ticks: 7, intensity: 1.6}
+  - {at: 0, type: sfx, cue: slash_light, actor: "@caster"}
+  - {at: 3, type: hit_impact, at_anchor: "@target.chest", strength: 1.0, color: [1.0, 0.92, 0.6, 1.0], ink_color: "$ink_color", duration: 12}
+  - {at: 3, type: sfx, cue: impact_light, actor: "@target"}

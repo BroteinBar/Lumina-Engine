@@ -1,0 +1,8 @@
+version: 1
+face_shape:
+  chin_width: -0.05
+  cheek_taper: 0.05
+  chin_length: 0.035
+face_art:
+  eye_template: sharp
+  brow_template: straight

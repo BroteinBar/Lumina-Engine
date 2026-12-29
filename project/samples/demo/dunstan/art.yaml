@@ -1,0 +1,10 @@
+# Dunstan: the armored warrior. Broad, heavy plates over cloth, joints that must work, a heavy weapon.
+version: 1
+id: dunstan
+who: "a very tall, massively broad and heavily built adult man of about forty, a veteran knight with a thick neck, huge shoulders, fair freckled skin, dark blue eyes, a strong square jaw with short copper red stubble, a small scar through the left eyebrow and copper red hair cropped very short"
+wears: "a complete heavy bulky plate armor of brushed dark steel, every plate edged with a broad moss green enamel border: a huge thick barrel shaped one-piece breastplate, a high steel gorget round the neck, two oversized round dome shaped shoulder guards, thick upper arm plates, round elbow guards, massive forearm guards and steel gauntlets, broad thigh plates hanging from the belt, big round knee guards, heavy shin guards and broad steel boots, over a thick quilted dark green padded coat that shows only at the inside of the joints, with a wide black leather belt"
+back: "A thick one-piece steel back plate with a broad moss green border, the same oversized round shoulder guards, the quilted dark green coat between the plates."
+side: "The barrel shaped breastplate, one oversized round shoulder guard, the round elbow guard, the massive forearm guard, the big round knee guard and the heavy shin guard are seen from the side."
+face: "A steady, confident look, mouth closed."
+style: "polished modern Japanese anime mobile game character art, expressive anime eyes with detailed irises, ruggedly handsome adult face, slightly large head, crisp thin ink outlines, two-tone cel shading with hard shadow edges, rich clear colours"
+never: "helmet, spikes, skulls, cape, layered shoulder strips"
